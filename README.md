@@ -1,0 +1,228 @@
+# fashion-catalog-skills
+
+**Fashion product-photo skills for coding agents.** Turn phone photos of garments into
+catalog photos (on a model, ghost mannequin, model replacement, clean background) with
+the agent you already use (Claude Code, Codex CLI or Gemini CLI), and publish them to
+your store through an open MCP contract.
+
+[Español](README.es.md) · [MCP contract](docs/mcp-contract.md) · [Recipes](recipes/) · [Evals](evals/) · [Changelog](CHANGELOG.md)
+
+## Why this repo
+
+- **Subscription first.** Generate with your agent's own image tool, for example Codex
+  on a ChatGPT plan, with no API key. Paid APIs are only a fallback.
+- **Recipes as data, shared with a production app.** Prompts are versioned JSON,
+  rendered by a tiny dependency-free renderer. v1.0 renders word for word the prompts
+  of a fashion store's AI studio that is live in production, checked by 117 parity
+  tests.
+- **Open MCP upload contract.** Any store can implement four tools to receive images by
+  model code or barcode, per color group, in order, with an explicit `replace` or
+  `append`. Image bytes go to a signed URL with `curl`; they never pass through the
+  model.
+- **Evals across providers.** The same recipe and inputs on gpt-image-2 and Nano
+  Banana, scored by automatic checks and an LLM judge. *(Scaffold in v1.0.)*
+- **Marketplace-aware.** Presets will follow public guides from Amazon Fashion and
+  Zalando. *(Planned.)*
+
+## Skills
+
+| Skill | Turns | Into |
+| --- | --- | --- |
+| [`img-real-model`](skills/img-real-model/SKILL.md) | a garment photo | a fictional model wearing it |
+| [`img-floating-3d`](skills/img-floating-3d/SKILL.md) | a garment photo | a ghost-mannequin photo |
+| [`img-replace-model`](skills/img-replace-model/SKILL.md) | an on-model photo | the same photo with a fictional model |
+| [`img-remove-bg`](skills/img-remove-bg/SKILL.md) | a product photo | the garment on a plain background |
+
+Every skill has three modes: **generate** (save locally), **upload existing** (a path,
+the last N files in Downloads, or a folder) and **generate and publish**. Before
+publishing it shows the files, their order and the cover, and waits for a yes.
+
+### Garment to model: `img-real-model`
+
+| Input | Result |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Garment photo (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="On-model result (placeholder)"> |
+
+<details>
+<summary>Reproduce</summary>
+
+```bash
+node renderer/cli.mjs img-real-model --json \
+  --var model_sex=female --var model_age_group=young \
+  --var model_skin_tone=medium --var model_hair_length=long \
+  --var view=front --var background=#FFFFFF
+```
+
+Recipe `img-real-model@1.0.0` · model: _TBD_ · aspect ratio `4:5` · inputs: garment
+photo, model reference.
+</details>
+
+### Ghost mannequin: `img-floating-3d`
+
+| Input | Result |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Garment photo (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Ghost-mannequin result (placeholder)"> |
+
+<details>
+<summary>Reproduce</summary>
+
+```bash
+node renderer/cli.mjs img-floating-3d --json --var view=front --var background=#FFFFFF
+```
+
+Recipe `img-floating-3d@1.0.0` · model: _TBD_ · aspect ratio `4:5` · input: garment
+photo.
+</details>
+
+### Replace the model: `img-replace-model`
+
+| Input | Result |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="On-model photo (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Replaced-model result (placeholder)"> |
+
+<details>
+<summary>Reproduce</summary>
+
+```bash
+node renderer/cli.mjs img-replace-model --json --variant full-swap
+```
+
+Recipe `img-replace-model@1.0.0#full-swap` · model: _TBD_ · keeps input framing ·
+inputs: on-model photo, model reference.
+</details>
+
+### Clean background: `img-remove-bg`
+
+| Input | Result |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Product photo (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Clean-background result (placeholder)"> |
+
+<details>
+<summary>Reproduce</summary>
+
+```bash
+node renderer/cli.mjs img-remove-bg --json --var background=#FFFFFF
+```
+
+Recipe `img-remove-bg@1.0.0` · model: _TBD_ · keeps input framing · input: product
+photo.
+</details>
+
+### gpt-image-2 vs Nano Banana
+
+_Same inputs, same recipe version, several samples each. Coming with the first eval
+run._
+
+| Recipe | gpt-image-2 | Nano Banana |
+| --- | --- | --- |
+| `img-real-model` | _TBD_ | _TBD_ |
+| `img-floating-3d` | _TBD_ | _TBD_ |
+| `img-replace-model` | _TBD_ | _TBD_ |
+| `img-remove-bg` | _TBD_ | _TBD_ |
+
+### Approximate cost per image
+
+| Route | Cost |
+| --- | --- |
+| Codex CLI on a ChatGPT plan | included in the plan, within its limits |
+| Gemini app, then upload mode | included in the plan, within its limits |
+| OpenAI API (gpt-image-2) | _TBD_ |
+| Gemini API (Nano Banana) | _TBD_ |
+
+## Install
+
+Requires Node.js 20 or newer (for the renderer and helper scripts). No other
+dependencies.
+
+**Claude Code** (plugin):
+
+```
+/plugin marketplace add <owner>/fashion-catalog-skills
+/plugin install fashion-catalog-skills@fashion-catalog-skills
+```
+
+**Codex CLI** (skills): clone the repo, then link the skills into `~/.codex/skills`:
+
+```bash
+./scripts/install-codex.sh
+```
+
+**Gemini CLI** (extension):
+
+```bash
+gemini extensions install https://github.com/<owner>/fashion-catalog-skills
+```
+
+Claude Code and Gemini CLI have no built-in image output. The skills then use an
+image-generation MCP server if you have one connected, or hand you the prompt to
+generate in the ChatGPT or Gemini app and continue with the upload mode.
+
+## Recipes
+
+A recipe is a JSON document ([schema](schema/recipe.schema.json)): a prompt template
+with named variables, shared fragments (`{{>garment_fidelity_rules}}`), lookup tables,
+parameters (aspect ratio, size), the recommended model per provider, variants, and a
+semantic version with its changelog. Shared text lives in
+[`recipes/shared/`](recipes/shared/).
+
+```bash
+node renderer/cli.mjs --list
+node renderer/cli.mjs img-real-model --describe
+node renderer/cli.mjs img-floating-3d --var view=back --adjust keep_color --rejected
+```
+
+From code:
+
+```js
+import { renderPrompt } from "fashion-catalog-skills";
+import { loadRecipeSet } from "fashion-catalog-skills/load";
+
+const { prompt, images, params } = renderPrompt(await loadRecipeSet("img-floating-3d"), {
+  variables: { view: "front" },
+  modifiers: { adjustments: ["keep_color"], instruction: "keep the hood down" }
+});
+```
+
+**Modifiers** for retries: `adjustments` (preset corrections such as `keep_garment`
+or `natural_face`, plus the store owner's own words, quoted and ranked below the
+garment rules) and `rejected_attempt` (the rejected image goes last as an example of
+what to avoid).
+
+**Versioning.** Any change to the rendered text bumps a recipe's version. Pin a
+version and you get the same prompt, byte for byte. v1.1 adds a pose and expression
+catalog with seeded, reproducible shot lists, validated with the evals before release.
+
+## MCP contract
+
+[`docs/mcp-contract.md`](docs/mcp-contract.md) defines four tools a store can
+implement: `get_image_recipe`, `find_product({ modelCode } | { barcode })`,
+`request_product_image_upload` (signed URL) and `attach_product_images` (ordered, per
+color group, `replace` or `append`). When a store MCP is connected, the skills ask it
+for the recipe so they render exactly what the store has pinned; otherwise they use
+their bundled copy.
+
+## Development
+
+```bash
+npm test               # parity, renderer and skill bundle tests
+npm run bundle         # copy recipes and scripts into each skill folder
+node evals/run.mjs --plan
+```
+
+See [AGENTS.md](AGENTS.md) for the repository rules.
+
+## Credits
+
+- The README layout (input and result side by side, with a folded reproducible
+  command per skill) is inspired by
+  [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) (MIT).
+- Planned presets draw on the public
+  [Amazon Fashion Clothing Image Style Guide](https://m.media-amazon.com/images/G/65/SG3P/LISTING_GUIDES/Amazon_Fashion_Clothing_Image_Style_Guide.pdf)
+  and the [Zalando apparel image guide](https://partner.zalando.com/university/article/apparel-image-guide).
+
+All example images in this repository are our own. Photos of other brands' products
+are never used, not even as inputs.
+
+## License
+
+[MIT](LICENSE)

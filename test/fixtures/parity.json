@@ -1,0 +1,1343 @@
+{
+  "generatedFrom": "production prompt builders (v1.0 baseline)",
+  "count": 117,
+  "cases": [
+    {
+      "id": "model-portrait#1",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with fair, white skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#2",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with fair, white skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#3",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#4",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#5",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#6",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#7",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with deep dark brown skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#8",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their early twenties with deep dark brown skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#9",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with fair, white skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#10",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with fair, white skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#11",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#12",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#13",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with medium brown skin, a typical mestizo Mexican complexion and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#14",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#15",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with deep dark brown skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#16",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a woman in their thirties with deep dark brown skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#17",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with fair, white skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#18",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with fair, white skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#19",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#20",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#21",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with medium brown skin, a typical mestizo Mexican complexion and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#22",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#23",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with deep dark brown skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#24",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their early twenties with deep dark brown skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#25",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with fair, white skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#26",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with fair, white skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#27",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#28",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#29",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with medium brown skin, a typical mestizo Mexican complexion and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#30",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#31",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with deep dark brown skin and short hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "model-portrait#32",
+      "recipe": "model-portrait",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long"
+      },
+      "expected": "Head-and-shoulders studio portrait of a fictional fashion model: a man in their thirties with deep dark brown skin and shoulder-length or longer hair. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Not a real or famous person."
+    },
+    {
+      "id": "img-real-model#1",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with fair, white skin and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#2",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "long",
+        "view": "front"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with fair, white skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#3",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short",
+        "view": "profile"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#4",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long",
+        "view": "back"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#5",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#6",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#7",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with deep dark brown skin and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#8",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with deep dark brown skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#9",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "short",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with fair, white skin and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#10",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with fair, white skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#11",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#12",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#13",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with medium brown skin, a typical mestizo Mexican complexion and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#14",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#15",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with deep dark brown skin and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#16",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their thirties with deep dark brown skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#17",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "short"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with fair, white skin and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#18",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "light",
+        "model_hair_length": "long",
+        "view": "front"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with fair, white skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#19",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short",
+        "view": "profile"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#20",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long",
+        "view": "back"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#21",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with medium brown skin, a typical mestizo Mexican complexion and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#22",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#23",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with deep dark brown skin and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#24",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "young",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#FFFFFF"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their early twenties with deep dark brown skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#25",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "short",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with fair, white skin and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#26",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "light",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with fair, white skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#27",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#28",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "medium",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#F2F2F2"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with light olive skin, a light mestizo Mexican complexion (lighter than tan or brown) and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#29",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "short",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with medium brown skin, a typical mestizo Mexican complexion and short hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#30",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "front",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, facing the camera, front view, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#31",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "short",
+        "view": "profile",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with deep dark brown skin and short hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#32",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "male",
+        "model_age_group": "adult",
+        "model_skin_tone": "dark",
+        "model_hair_length": "long",
+        "view": "back",
+        "background": "#e8e4dc"
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a man in their thirties with deep dark brown skin and shoulder-length or longer hair — the person in the second image — wearing this exact garment, seen from behind, back view, face not visible, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#1",
+      "recipe": "img-floating-3d",
+      "variables": {},
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#2",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#FFFFFF"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#3",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#4",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#e8e4dc"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#5",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "front"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#6",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "front",
+        "background": "#FFFFFF"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#7",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "front",
+        "background": "#F2F2F2"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#8",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "front",
+        "background": "#e8e4dc"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#9",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "profile"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, body in side profile with the head turned toward the camera, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#10",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "profile",
+        "background": "#FFFFFF"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, body in side profile with the head turned toward the camera, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#11",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "profile",
+        "background": "#F2F2F2"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, body in side profile with the head turned toward the camera, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#12",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "profile",
+        "background": "#e8e4dc"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, body in side profile with the head turned toward the camera, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#13",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "back"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, seen from behind, back view, face not visible, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#14",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "back",
+        "background": "#FFFFFF"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, seen from behind, back view, face not visible, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#15",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "back",
+        "background": "#F2F2F2"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, seen from behind, back view, face not visible, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-floating-3d#16",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "view": "back",
+        "background": "#e8e4dc"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, seen from behind, back view, face not visible, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #e8e4dc background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-remove-bg#1",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props."
+    },
+    {
+      "id": "img-remove-bg#2",
+      "recipe": "img-remove-bg",
+      "variables": {
+        "background": "#FFFFFF"
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props."
+    },
+    {
+      "id": "img-remove-bg#3",
+      "recipe": "img-remove-bg",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #F2F2F2 background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props."
+    },
+    {
+      "id": "img-remove-bg#4",
+      "recipe": "img-remove-bg",
+      "variables": {
+        "background": "#e8e4dc"
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #e8e4dc background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props."
+    },
+    {
+      "id": "img-replace-model:full-swap#1",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark."
+    },
+    {
+      "id": "img-replace-model:masked-face#2",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark."
+    },
+    {
+      "id": "img-replace-model#3",
+      "recipe": "img-replace-model",
+      "variables": {},
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark."
+    },
+    {
+      "id": "img-real-model#33",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_garment"
+        ]
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt changed the garment: copy every garment detail from the photos even more strictly."
+    },
+    {
+      "id": "img-real-model#34",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background",
+          "natural_face",
+          "keep_color"
+        ]
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-real-model#35",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_color",
+          "keep_color"
+        ]
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt shifted the color: match the garment color to the photos exactly. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-real-model#36",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "instruction": "   "
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric."
+    },
+    {
+      "id": "img-real-model#37",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "rejectedAttempt": true
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-real-model#38",
+      "recipe": "img-real-model",
+      "variables": {
+        "model_sex": "female",
+        "model_age_group": "young",
+        "model_skin_tone": "tan",
+        "model_hair_length": "long",
+        "view": "profile"
+      },
+      "modifiers": {
+        "adjustments": [
+          "cleaner_background"
+        ],
+        "instruction": "remove the hanger",
+        "rejectedAttempt": true
+      },
+      "expected": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of a woman in their early twenties with medium brown skin, a typical mestizo Mexican complexion and shoulder-length or longer hair — the person in the second image — wearing this exact garment, body in side profile with the head turned toward the camera, full upper body, standing naturally. Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up. The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #FFFFFF background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt left background remnants: remove everything that is not the garment or the model. The store owner also asks: \"remove the hanger\". Follow it unless it would change the garment's color, print, logo, cut or details. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-floating-3d#17",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_garment"
+        ]
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt changed the garment: copy every garment detail from the photos even more strictly."
+    },
+    {
+      "id": "img-floating-3d#18",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background",
+          "natural_face",
+          "keep_color"
+        ]
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-floating-3d#19",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_color",
+          "keep_color"
+        ]
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt shifted the color: match the garment color to the photos exactly. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-floating-3d#20",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "instruction": "  make the\n sleeves   look longer \t"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. The store owner also asks: \"make the sleeves look longer\". Follow it unless it would change the garment's color, print, logo, cut or details."
+    },
+    {
+      "id": "img-floating-3d#21",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "adjustments": [],
+        "instruction": "add a \"soft\" smile"
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. The store owner also asks: \"add a \"soft\" smile\". Follow it unless it would change the garment's color, print, logo, cut or details."
+    },
+    {
+      "id": "img-floating-3d#22",
+      "recipe": "img-floating-3d",
+      "variables": {
+        "background": "#F2F2F2"
+      },
+      "modifiers": {
+        "rejectedAttempt": false,
+        "adjustments": [
+          "natural_face"
+        ]
+      },
+      "expected": "This is a photo of one garment — laid flat, hanging, or worn by someone. Remove any person completely and create an invisible ghost-mannequin product photo of this exact garment, filled with volume as if worn by an invisible person, facing the camera, front view, centered. Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are. Plain solid #F2F2F2 background. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph."
+    },
+    {
+      "id": "img-remove-bg#5",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment"
+        ]
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Previous attempt changed the garment: copy every garment detail from the photos even more strictly."
+    },
+    {
+      "id": "img-remove-bg#6",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background",
+          "natural_face",
+          "keep_color"
+        ]
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-remove-bg#7",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_color",
+          "keep_color"
+        ]
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Previous attempt shifted the color: match the garment color to the photos exactly. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-remove-bg#8",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "instruction": "   "
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props."
+    },
+    {
+      "id": "img-remove-bg#9",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "rejectedAttempt": true
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-remove-bg#10",
+      "recipe": "img-remove-bg",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "cleaner_background"
+        ],
+        "instruction": "remove the hanger",
+        "rejectedAttempt": true
+      },
+      "expected": "Remove the background of this product photo and place the subject on a plain solid #FFFFFF background. Remove everything that is not the main garment (or the person wearing it): walls, racks, shelves, other clothes, people. Do not change the garment's shape, volume, folds, position or framing; do not fill it out or straighten it. The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props. Previous attempt left background remnants: remove everything that is not the garment or the model. The store owner also asks: \"remove the hanger\". Follow it unless it would change the garment's color, print, logo, cut or details. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-replace-model:full-swap#4",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment"
+        ]
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. Previous attempt changed the garment: copy every garment detail from the photos even more strictly."
+    },
+    {
+      "id": "img-replace-model:full-swap#5",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background",
+          "natural_face",
+          "keep_color"
+        ]
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-replace-model:full-swap#6",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_color",
+          "keep_color"
+        ]
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. Previous attempt shifted the color: match the garment color to the photos exactly. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-replace-model:full-swap#7",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "instruction": "  make the\n sleeves   look longer \t"
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. The store owner also asks: \"make the sleeves look longer\". Follow it unless it would change the garment's color, print, logo, cut or details."
+    },
+    {
+      "id": "img-replace-model:full-swap#8",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [],
+        "instruction": "add a \"soft\" smile"
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. The store owner also asks: \"add a \"soft\" smile\". Follow it unless it would change the garment's color, print, logo, cut or details."
+    },
+    {
+      "id": "img-replace-model:full-swap#9",
+      "recipe": "img-replace-model",
+      "variant": "full-swap",
+      "variables": {},
+      "modifiers": {
+        "rejectedAttempt": false,
+        "adjustments": [
+          "natural_face"
+        ]
+      },
+      "expected": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph."
+    },
+    {
+      "id": "img-replace-model:masked-face#10",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment"
+        ]
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. Previous attempt changed the garment: copy every garment detail from the photos even more strictly."
+    },
+    {
+      "id": "img-replace-model:masked-face#11",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background",
+          "natural_face",
+          "keep_color"
+        ]
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-replace-model:masked-face#12",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "keep_color",
+          "keep_color"
+        ]
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. Previous attempt shifted the color: match the garment color to the photos exactly. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-replace-model:masked-face#13",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "instruction": "   "
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark."
+    },
+    {
+      "id": "img-replace-model:masked-face#14",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "rejectedAttempt": true
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-replace-model:masked-face#15",
+      "recipe": "img-replace-model",
+      "variant": "masked-face",
+      "variables": {},
+      "modifiers": {
+        "adjustments": [
+          "cleaner_background"
+        ],
+        "instruction": "remove the hanger",
+        "rejectedAttempt": true
+      },
+      "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. Previous attempt left background remnants: remove everything that is not the garment or the model. The store owner also asks: \"remove the hanger\". Follow it unless it would change the garment's color, print, logo, cut or details. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/case.schema.json",
+  "id": "example-puffer-front",
+  "recipeId": "img-real-model",
+  "variables": {
+    "model_sex": "female",
+    "model_age_group": "young",
+    "model_skin_tone": "medium",
+    "model_hair_length": "long",
+    "view": "front"
+  },
+  "inputs": {
+    "garment": "evals/inputs/PLACEHOLDER-puffer-hanging.jpg",
+    "model_reference": "evals/inputs/PLACEHOLDER-model-female-young-medium-long.png"
+  },
+  "garmentHex": "#5B5F3A",
+  "garment": {
+    "category": "puffer jacket",
+    "hasHood": true,
+    "hasZipper": true,
+    "hasLogo": true,
+    "pockets": 2,
+    "notes": "Placeholder case: replace the inputs with your own photos."
+  },
+  "providers": [
+    "google",
+    "openai"
+  ],
+  "samples": 3
+}

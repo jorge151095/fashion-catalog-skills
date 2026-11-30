@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schema/shared.schema.json",
+  "kind": "modifiers",
+  "version": "1.0.0",
+  "order": [
+    "adjustments",
+    "rejected_attempt"
+  ],
+  "separator": " ",
+  "modifiers": {
+    "adjustments": {
+      "description": "Corrections for a regeneration: fixed sentences picked from a list, plus the store owner's own words. Their words are quoted and ranked below the garment rules, so a request like \"make it red\" must not recolour stock.",
+      "table": {
+        "keep_garment": "Previous attempt changed the garment: copy every garment detail from the photos even more strictly.",
+        "cleaner_background": "Previous attempt left background remnants: remove everything that is not the garment or the model.",
+        "natural_face": "Previous attempt looked artificial: make the face, skin and hair look like an unretouched real photograph.",
+        "keep_color": "Previous attempt shifted the color: match the garment color to the photos exactly."
+      },
+      "maxItems": 4,
+      "instruction": {
+        "template": "The store owner also asks: \"{{instruction}}\". Follow it unless it would change the garment's color, print, logo, cut or details.",
+        "normalize": "collapse_whitespace",
+        "maxLength": 602
+      }
+    },
+    "rejected_attempt": {
+      "description": "For a retry: the rejected attempt is attached as the LAST image only as an example of what went wrong. The edit still starts from the first image and copies nothing from the rejected one.",
+      "text": "The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image.",
+      "appendsImage": {
+        "role": "rejected_attempt",
+        "position": "last"
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema/checklist.schema.json",
+  "recipeId": "img-floating-3d",
+  "recipeVersions": "^1.0.0",
+  "passScore": 0.8,
+  "checks": [
+    {
+      "id": "aspect_ratio",
+      "kind": "auto",
+      "description": "Output aspect ratio matches the recipe.",
+      "weight": 1,
+      "required": true,
+      "params": {
+        "expected": "4:5",
+        "tolerance": 0.02
+      }
+    },
+    {
+      "id": "min_resolution",
+      "kind": "auto",
+      "description": "Large enough for a product gallery.",
+      "weight": 0.5,
+      "params": {
+        "minWidth": 1000,
+        "minHeight": 1000
+      }
+    },
+    {
+      "id": "background_color",
+      "kind": "auto",
+      "description": "Corners match the requested background color.",
+      "weight": 1,
+      "required": true,
+      "params": {
+        "background": "variable",
+        "sample": "corners",
+        "tolerance": 5
+      }
+    },
+    {
+      "id": "garment_color",
+      "kind": "auto",
+      "description": "Main garment color stays within tolerance of the input.",
+      "weight": 2,
+      "required": true,
+      "params": {
+        "reference": "garmentHex",
+        "maxDeltaE": 4
+      }
+    },
+    {
+      "id": "judge_garment_fidelity",
+      "kind": "judge",
+      "criterion": "garment_fidelity",
+      "description": "Judge criterion garment_fidelity (see evals/rubric/judge.md).",
+      "weight": 3,
+      "minScore": 4,
+      "required": true
+    },
+    {
+      "id": "judge_ghost_volume",
+      "kind": "judge",
+      "criterion": "ghost_volume",
+      "description": "Judge criterion ghost_volume (see evals/rubric/judge.md).",
+      "weight": 2,
+      "minScore": 4,
+      "required": true
+    },
+    {
+      "id": "judge_pressed",
+      "kind": "judge",
+      "criterion": "pressed",
+      "description": "Judge criterion pressed (see evals/rubric/judge.md).",
+      "weight": 1,
+      "minScore": 3
+    },
+    {
+      "id": "judge_no_text",
+      "kind": "judge",
+      "criterion": "no_text",
+      "description": "Judge criterion no_text (see evals/rubric/judge.md).",
+      "weight": 1,
+      "minScore": 5,
+      "required": true
+    }
+  ]
+}

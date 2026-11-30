@@ -1,0 +1,231 @@
+# fashion-catalog-skills
+
+**Skills de fotografía de producto de moda para agentes de código.** Convierte fotos de
+celular de prendas en fotos de catálogo (con modelo, maniquí invisible, cambio de
+modelo, fondo limpio) con el agente que ya usas (Claude Code, Codex CLI o Gemini CLI)
+y publícalas en tu tienda mediante un contrato abierto de MCP.
+
+[English](README.md) · [Contrato MCP](docs/mcp-contract.md) · [Recetas](recipes/) · [Evals](evals/) · [Changelog](CHANGELOG.md)
+
+## Por qué este repo
+
+- **Primero la membresía.** Genera con la herramienta de imagen de tu propio agente,
+  por ejemplo Codex con un plan de ChatGPT, sin API key. Las APIs de pago son solo el
+  respaldo.
+- **Recetas como datos, compartidas con una app en producción.** Los prompts son JSON
+  versionado y los arma un renderer mínimo sin dependencias. La v1.0 produce palabra
+  por palabra los prompts del estudio de IA de una tienda de moda en producción, y lo
+  comprueban 117 pruebas de paridad.
+- **Contrato abierto de MCP para subir imágenes.** Cualquier tienda puede implementar
+  cuatro herramientas para recibir imágenes por código de modelo o código de barras,
+  por grupo de color, en orden, con `replace` o `append` explícito. Los bytes de la
+  imagen van a una URL firmada con `curl`: nunca pasan por el modelo.
+- **Evals entre proveedores.** La misma receta y las mismas entradas en gpt-image-2 y
+  Nano Banana, con checks automáticos y un LLM como juez. *(Estructura en la v1.0.)*
+- **Pensado para marketplaces.** Los presets seguirán las guías públicas de Amazon
+  Fashion y Zalando. *(Planeado.)*
+
+## Skills
+
+| Skill | Convierte | En |
+| --- | --- | --- |
+| [`img-real-model`](skills/img-real-model/SKILL.md) | una foto de la prenda | una persona modelo ficticia que la viste |
+| [`img-floating-3d`](skills/img-floating-3d/SKILL.md) | una foto de la prenda | una foto con maniquí invisible |
+| [`img-replace-model`](skills/img-replace-model/SKILL.md) | una foto con modelo | la misma foto con otra persona modelo, ficticia |
+| [`img-remove-bg`](skills/img-remove-bg/SKILL.md) | una foto de producto | la prenda sobre un fondo liso |
+
+Cada skill tiene tres modos: **generar** (guarda en local), **subir imágenes
+existentes** (una ruta, las últimas N de Descargas o una carpeta) y **generar y
+publicar**. Antes de publicar muestra los archivos, su orden y la portada, y espera
+tu confirmación.
+
+### Prenda a modelo: `img-real-model`
+
+| Entrada | Resultado |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Foto de la prenda (marcador)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Resultado con modelo (marcador)"> |
+
+<details>
+<summary>Reproducir</summary>
+
+```bash
+node renderer/cli.mjs img-real-model --json \
+  --var model_sex=female --var model_age_group=young \
+  --var model_skin_tone=medium --var model_hair_length=long \
+  --var view=front --var background=#FFFFFF
+```
+
+Receta `img-real-model@1.0.0` · modelo: _pendiente_ · proporción `4:5` · entradas: foto
+de la prenda, referencia de la modelo.
+</details>
+
+### Maniquí invisible: `img-floating-3d`
+
+| Entrada | Resultado |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Foto de la prenda (marcador)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Resultado con maniquí invisible (marcador)"> |
+
+<details>
+<summary>Reproducir</summary>
+
+```bash
+node renderer/cli.mjs img-floating-3d --json --var view=front --var background=#FFFFFF
+```
+
+Receta `img-floating-3d@1.0.0` · modelo: _pendiente_ · proporción `4:5` · entrada: foto
+de la prenda.
+</details>
+
+### Cambio de modelo: `img-replace-model`
+
+| Entrada | Resultado |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Foto con modelo (marcador)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Resultado con otra modelo (marcador)"> |
+
+<details>
+<summary>Reproducir</summary>
+
+```bash
+node renderer/cli.mjs img-replace-model --json --variant full-swap
+```
+
+Receta `img-replace-model@1.0.0#full-swap` · modelo: _pendiente_ · conserva el encuadre
+· entradas: foto con modelo, referencia de la modelo.
+</details>
+
+### Fondo limpio: `img-remove-bg`
+
+| Entrada | Resultado |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Foto de producto (marcador)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Resultado con fondo limpio (marcador)"> |
+
+<details>
+<summary>Reproducir</summary>
+
+```bash
+node renderer/cli.mjs img-remove-bg --json --var background=#FFFFFF
+```
+
+Receta `img-remove-bg@1.0.0` · modelo: _pendiente_ · conserva el encuadre · entrada:
+foto de producto.
+</details>
+
+### gpt-image-2 contra Nano Banana
+
+_Mismas entradas, misma versión de receta, varias muestras de cada uno. Llega con la
+primera corrida de evals._
+
+| Receta | gpt-image-2 | Nano Banana |
+| --- | --- | --- |
+| `img-real-model` | _pendiente_ | _pendiente_ |
+| `img-floating-3d` | _pendiente_ | _pendiente_ |
+| `img-replace-model` | _pendiente_ | _pendiente_ |
+| `img-remove-bg` | _pendiente_ | _pendiente_ |
+
+### Costo aproximado por imagen
+
+| Vía | Costo |
+| --- | --- |
+| Codex CLI con plan de ChatGPT | incluido en el plan, dentro de sus límites |
+| App de Gemini y luego modo de subida | incluido en el plan, dentro de sus límites |
+| API de OpenAI (gpt-image-2) | _pendiente_ |
+| API de Gemini (Nano Banana) | _pendiente_ |
+
+## Instalación
+
+Necesitas Node.js 20 o más reciente (para el renderer y los scripts de apoyo). No hay
+otras dependencias.
+
+**Claude Code** (plugin):
+
+```
+/plugin marketplace add <owner>/fashion-catalog-skills
+/plugin install fashion-catalog-skills@fashion-catalog-skills
+```
+
+**Codex CLI** (skills): clona el repo y enlaza los skills en `~/.codex/skills`:
+
+```bash
+./scripts/install-codex.sh
+```
+
+**Gemini CLI** (extensión):
+
+```bash
+gemini extensions install https://github.com/<owner>/fashion-catalog-skills
+```
+
+Claude Code y Gemini CLI no generan imágenes por sí mismos. En ese caso los skills
+usan un servidor MCP de generación de imágenes si tienes uno conectado, o te dan el
+prompt para generar en la app de ChatGPT o de Gemini y siguen con el modo de subida.
+
+## Recetas
+
+Una receta es un documento JSON ([esquema](schema/recipe.schema.json)): una plantilla
+de prompt con variables con nombre, fragmentos compartidos
+(`{{>garment_fidelity_rules}}`), tablas de valores, parámetros (proporción, tamaño), el
+modelo recomendado por proveedor, variantes y una versión semántica con su changelog.
+El texto compartido vive en [`recipes/shared/`](recipes/shared/).
+
+```bash
+node renderer/cli.mjs --list
+node renderer/cli.mjs img-real-model --describe
+node renderer/cli.mjs img-floating-3d --var view=back --adjust keep_color --rejected
+```
+
+Desde código:
+
+```js
+import { renderPrompt } from "fashion-catalog-skills";
+import { loadRecipeSet } from "fashion-catalog-skills/load";
+
+const { prompt, images, params } = renderPrompt(await loadRecipeSet("img-floating-3d"), {
+  variables: { view: "front" },
+  modifiers: { adjustments: ["keep_color"], instruction: "keep the hood down" }
+});
+```
+
+**Modificadores** para reintentos: `adjustments` (correcciones predefinidas como
+`keep_garment` o `natural_face`, más las palabras de quien administra la tienda, entre
+comillas y por debajo de las reglas de la prenda) y `rejected_attempt` (la imagen
+rechazada va al final como ejemplo de lo que hay que evitar).
+
+**Versionado.** Cualquier cambio en el texto que produce una receta sube su versión.
+Si fijas una versión, obtienes el mismo prompt byte por byte. La v1.1 agrega un
+catálogo de poses y expresiones con listas de tomas reproducibles a partir de una
+semilla, validadas con las evals antes de publicarse.
+
+## Contrato MCP
+
+[`docs/mcp-contract.md`](docs/mcp-contract.md) define cuatro herramientas que una
+tienda puede implementar: `get_image_recipe`, `find_product({ modelCode } | { barcode })`,
+`request_product_image_upload` (URL firmada) y `attach_product_images` (en orden, por
+grupo de color, `replace` o `append`). Con un MCP de tienda conectado, los skills le
+piden la receta para producir exactamente la versión que la tienda fijó; si no, usan
+la copia que traen incluida.
+
+## Desarrollo
+
+```bash
+npm test               # pruebas de paridad, del renderer y de los skills
+npm run bundle         # copia recetas y scripts dentro de cada skill
+node evals/run.mjs --plan
+```
+
+Las reglas del repositorio están en [AGENTS.md](AGENTS.md).
+
+## Créditos
+
+- El formato del README (entrada y resultado lado a lado, con el comando reproducible
+  plegado en cada skill) está inspirado en
+  [dlazy-ai/ecommerce-skills](https://github.com/dlazy-ai/ecommerce-skills) (MIT).
+- Los presets planeados se basan en la guía pública
+  [Amazon Fashion Clothing Image Style Guide](https://m.media-amazon.com/images/G/65/SG3P/LISTING_GUIDES/Amazon_Fashion_Clothing_Image_Style_Guide.pdf)
+  y en la [guía de imágenes de ropa de Zalando](https://partner.zalando.com/university/article/apparel-image-guide).
+
+Todas las imágenes de ejemplo de este repositorio son propias. Nunca se usan fotos de
+productos de otras marcas, ni siquiera como entrada.
+
+## Licencia
+
+[MIT](LICENSE)

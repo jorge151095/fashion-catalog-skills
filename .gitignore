@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+# Local generation output and eval runs
+catalog-output/
+evals/runs/*
+!evals/runs/.gitkeep
+# Eval input photos stay local until owned photos are added on purpose
+evals/inputs/*
+!evals/inputs/README.md

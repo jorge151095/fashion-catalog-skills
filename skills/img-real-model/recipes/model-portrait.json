@@ -1,0 +1,66 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "model-portrait",
+  "version": "1.0.0",
+  "title": "Fictional model portrait (supporting recipe)",
+  "description": "Generates the head-and-shoulders portrait of a fictional model that img-real-model and img-replace-model use as their model reference. Generate it once per identity and reuse it, so the same person appears in every shot.",
+  "inputs": {
+    "images": []
+  },
+  "variables": {
+    "model_sex": {
+      "type": "enum",
+      "values": ["female", "male"],
+      "table": "model_sex",
+      "required": true,
+      "description": "Sex of the fictional model."
+    },
+    "model_age_group": {
+      "type": "enum",
+      "values": ["young", "adult"],
+      "table": "model_age_group",
+      "required": true,
+      "description": "young = early twenties, adult = thirties."
+    },
+    "model_skin_tone": {
+      "type": "enum",
+      "values": ["light", "medium", "tan", "dark"],
+      "table": "model_skin_tone",
+      "required": true,
+      "description": "Skin tone of the fictional model. The phrases match how these tones read in Mexico; changing them changes every portrait."
+    },
+    "model_hair_length": {
+      "type": "enum",
+      "values": ["short", "long"],
+      "table": "model_hair_length",
+      "required": true,
+      "description": "Hair length of the fictional model."
+    }
+  },
+  "template": "Head-and-shoulders studio portrait of a fictional fashion model: {{>model_description}}. Natural, friendly expression, looking at the camera, plain light gray background, plain dark crew-neck top. Attractive fashion-model look with natural, healthy, even-toned skin and real texture — no moles, blemishes or marks; not plastic, airbrushed, waxy or glossy. {{>studio_style}} Not a real or famous person.",
+  "params": {
+    "aspectRatio": "1:1",
+    "size": "auto"
+  },
+  "models": {
+    "default": "google",
+    "google": {
+      "model": "gemini-3.1-flash-image",
+      "label": "Nano Banana (Gemini Flash Image)",
+      "access": ["api", "gemini-app"]
+    },
+    "openai": {
+      "model": "gpt-image-2",
+      "label": "gpt-image-2",
+      "access": ["codex-chatgpt-plan", "chatgpt-app", "api"]
+    }
+  },
+  "modifiers": [],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-30",
+      "changes": ["Initial recipe. Renders the same prompt text as the production builder it was copied from."]
+    }
+  ]
+}

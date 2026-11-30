@@ -1,0 +1,95 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "img-replace-model",
+  "version": "1.0.0",
+  "title": "Replace the model",
+  "description": "Replaces the person in an existing on-model photo with a fictional model, keeping the garment untouched. Two variants: a full swap of face and hair (the default, needs no mask) and a masked face swap that repaints only the facial features.",
+  "defaultVariant": "full-swap",
+  "variants": {
+    "full-swap": {
+      "title": "Full model swap (face and hair)",
+      "description": "Replaces the face and hair of the person in the first image with the person in the second image, with its priorities in order. Kept short on purpose: a longer version diluted the rules and set them against each other. Change it against a set of photos, with several generations each, never on one result.",
+      "inputs": {
+        "images": [
+          {
+            "role": "on_model_photo",
+            "required": true,
+            "description": "Photo of a person wearing the garment."
+          },
+          {
+            "role": "model_reference",
+            "required": true,
+            "description": "Head-and-shoulders portrait of the fictional model (see the model-portrait recipe)."
+          }
+        ]
+      },
+      "template": "Replace only the face and hair of the person in the first image with the person in the second image. Follow these rules in order of priority:\n\n1. The clothes stay exactly as they are in the first image — same shape, collar, colour, logo, folds and shading. Never redraw or reshape any part of them, not even to fit the new neck.\n2. The new head has the same size as the original head in the first image; ignore the scale of the second image, which is a close-up.\n3. The neck joins the face and the existing collar naturally, with soft, realistic shadows and no visible seam.\n4. Light the face to match the lighting already on the clothes: same direction, contrast and colour. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed or glossy.\n\nKeep everything else unchanged: body, hands, pose, framing and background. No text, no watermark.",
+      "models": {
+        "default": "google",
+        "google": {
+          "model": "gemini-3.1-flash-image",
+          "label": "Nano Banana (Gemini Flash Image)",
+          "access": ["api", "gemini-app"]
+        },
+        "openai": {
+          "model": "gpt-image-2",
+          "label": "gpt-image-2",
+          "access": ["codex-chatgpt-plan", "chatgpt-app", "api"]
+        }
+      },
+      "modifiers": ["adjustments", "rejected_attempt"]
+    },
+    "masked-face": {
+      "title": "Masked face swap (features only)",
+      "description": "Only the eyes, brows, nose, mouth and cheeks are inside the mask: the photo keeps its hair, jaw, neck and skin tone, so the face is anonymized without a seam where the new skin meets the old. Needs an inpainting model that accepts a mask; on providers without masks, use full-swap.",
+      "inputs": {
+        "images": [
+          {
+            "role": "on_model_photo",
+            "required": true,
+            "description": "Photo (or a crop around the face) of a person wearing the garment."
+          },
+          {
+            "role": "model_reference",
+            "required": true,
+            "description": "Head-and-shoulders portrait of the fictional model."
+          }
+        ],
+        "mask": {
+          "required": true,
+          "description": "White over the eyes, eyebrows, nose, mouth and cheeks; black elsewhere. Same size as the on-model photo."
+        }
+      },
+      "template": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark.",
+      "models": {
+        "default": "fal",
+        "fal": {
+          "model": "fal-ai/flux-kontext-lora/inpaint",
+          "label": "FLUX Kontext inpaint (fal)",
+          "access": ["api"],
+          "notes": "Takes the mask and the reference image. The rejected_attempt modifier does not apply on this path: the model accepts no extra image."
+        },
+        "google": {
+          "model": "gemini-3.1-flash-image",
+          "label": "Nano Banana (Gemini Flash Image)",
+          "access": ["api", "gemini-app"],
+          "notes": "Fallback: redraws the same crop; the caller applies the mask to the result."
+        }
+      },
+      "modifiers": ["adjustments", "rejected_attempt"]
+    }
+  },
+  "variables": {},
+  "params": {
+    "aspectRatio": null,
+    "size": "auto",
+    "notes": "No aspect ratio is requested: the output keeps the framing of the input photo."
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-30",
+      "changes": ["Initial recipe with the full-swap and masked-face variants. Renders the same prompt text as the production builders it was copied from."]
+    }
+  ]
+}

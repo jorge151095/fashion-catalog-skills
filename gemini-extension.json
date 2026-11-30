@@ -1,0 +1,6 @@
+{
+  "name": "fashion-catalog-skills",
+  "version": "1.0.0",
+  "description": "Fashion product-photo skills: garment to model, ghost mannequin, model replacement and clean background.",
+  "contextFileName": "GEMINI.md"
+}

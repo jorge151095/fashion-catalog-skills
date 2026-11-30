@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400" role="img" aria-label="Input photo placeholder">
+  <rect width="320" height="400" fill="#F2F2F2"/>
+  <rect x="8" y="8" width="304" height="384" fill="none" stroke="#B5B5B5" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="160" y="196" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#777" text-anchor="middle">Input photo</text>
+  <text x="160" y="224" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#999" text-anchor="middle">placeholder</text>
+</svg>

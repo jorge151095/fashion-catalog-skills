@@ -1,0 +1,16 @@
+{
+  "name": "fashion-catalog-skills",
+  "version": "1.0.0",
+  "description": "Fashion product-photo skills: garment to model, ghost mannequin, model replacement and clean background, with versioned prompt recipes and an open MCP contract for uploading to a store.",
+  "author": {
+    "name": "Jorge Hernández"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fashion",
+    "e-commerce",
+    "product-photography",
+    "image-generation",
+    "mcp"
+  ]
+}

@@ -1,0 +1,114 @@
+export type ImageRole = string;
+
+export interface RecipeVariable {
+  type: "enum" | "string";
+  values?: string[];
+  table?: string;
+  default?: string;
+  required?: boolean;
+  pattern?: string;
+  description: string;
+}
+
+export interface ProviderModel {
+  model: string;
+  label: string;
+  access: Array<"api" | "codex-chatgpt-plan" | "chatgpt-app" | "gemini-app">;
+  notes?: string;
+}
+
+export type Models = { default: string } & Record<string, ProviderModel | string>;
+
+export interface RecipeParams {
+  aspectRatio?: string | null;
+  size?: string;
+  notes?: string;
+}
+
+export interface RecipeInputs {
+  images: Array<{ role: ImageRole; required: boolean; description: string }>;
+  mask?: { required: boolean; description: string };
+}
+
+export interface RecipeBody {
+  title: string;
+  description?: string;
+  inputs?: RecipeInputs;
+  variables?: Record<string, RecipeVariable>;
+  template: string;
+  params?: RecipeParams;
+  models: Models;
+  modifiers?: string[];
+}
+
+export interface Recipe extends Partial<RecipeBody> {
+  id: string;
+  version: string;
+  title: string;
+  description: string;
+  defaultVariant?: string;
+  variants?: Record<string, RecipeBody>;
+  changelog: Array<{ version: string; date: string; changes: string[] }>;
+}
+
+export interface FragmentsDocument {
+  kind: "fragments";
+  version: string;
+  fragments: Record<string, { text: string; description?: string }>;
+  tables: Record<string, Record<string, string>>;
+}
+
+export interface ModifiersDocument {
+  kind: "modifiers";
+  version: string;
+  order: string[];
+  separator: string;
+  modifiers: {
+    adjustments?: {
+      description?: string;
+      table: Record<string, string>;
+      maxItems?: number;
+      instruction: { template: string; normalize?: "collapse_whitespace" | "none"; maxLength?: number };
+    };
+    rejected_attempt?: {
+      description?: string;
+      text: string;
+      appendsImage?: { role: ImageRole; position: "last" };
+    };
+  };
+}
+
+export interface RecipeSet {
+  recipe: Recipe;
+  fragments: FragmentsDocument;
+  modifiers: ModifiersDocument;
+}
+
+export interface RenderOptions {
+  variant?: string;
+  variables?: Record<string, string>;
+  modifiers?: {
+    adjustments?: string[];
+    instruction?: string;
+    rejectedAttempt?: boolean;
+  };
+}
+
+export interface RenderResult {
+  recipeId: string;
+  version: string;
+  variant: string | null;
+  prompt: string;
+  variables: Record<string, string>;
+  modifiers: string[];
+  images: ImageRole[];
+  mask: boolean;
+  params: RecipeParams;
+  models: Models;
+}
+
+export class RecipeError extends Error {}
+
+export function renderPrompt(set: RecipeSet, options?: RenderOptions): RenderResult;
+export function resolveVariant(recipe: Recipe, variant?: string): Recipe & RecipeBody & { variant: string | null };
+export function validateRecipe(recipe: Recipe, fragments: FragmentsDocument): string[];

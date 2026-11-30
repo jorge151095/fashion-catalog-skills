@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fashion-catalog-skills/schema/shared.schema.json",
+  "title": "Shared recipe documents",
+  "description": "recipes/shared/fragments.json (reusable prompt text and lookup tables) and recipes/shared/modifiers.json (optional text appended to any recipe that accepts it).",
+  "type": "object",
+  "required": ["kind", "version"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "enum": ["fragments", "modifiers"] },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": { "const": "fragments" },
+        "fragments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string", "description": "Template text; may use {{variables}} and {{>fragments}}." },
+              "description": { "type": "string", "description": "Why the text exists. Keep the reason with the rule so nobody deletes it by accident." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "tables": {
+          "type": "object",
+          "description": "Value-to-text maps used by enum variables with a `table`.",
+          "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } }
+        }
+      },
+      "required": ["fragments", "tables"]
+    },
+    {
+      "properties": {
+        "kind": { "const": "modifiers" },
+        "order": { "type": "array", "items": { "type": "string" }, "description": "Order in which modifiers are applied." },
+        "separator": { "type": "string" },
+        "modifiers": {
+          "type": "object",
+          "properties": {
+            "adjustments": {
+              "type": "object",
+              "required": ["table", "instruction"],
+              "properties": {
+                "description": { "type": "string" },
+                "table": { "type": "object", "additionalProperties": { "type": "string" } },
+                "maxItems": { "type": "integer", "minimum": 0 },
+                "instruction": {
+                  "type": "object",
+                  "required": ["template"],
+                  "properties": {
+                    "template": { "type": "string", "description": "Uses {{instruction}} for the normalized free text. Omitted when the text is empty after normalizing." },
+                    "normalize": { "enum": ["collapse_whitespace", "none"] },
+                    "maxLength": { "type": "integer", "minimum": 1 }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "rejected_attempt": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "description": { "type": "string" },
+                "text": { "type": "string" },
+                "appendsImage": {
+                  "type": "object",
+                  "properties": { "role": { "type": "string" }, "position": { "const": "last" } },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["order", "separator", "modifiers"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "fashion-catalog-skills",
+  "version": "1.0.0",
+  "description": "Fashion product-photo skills for coding agents, with versioned prompt recipes as data and an open MCP contract for uploading to a store.",
+  "license": "MIT",
+  "author": "Jorge Hernández",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./renderer/index.d.ts", "default": "./renderer/index.mjs" },
+    "./load": "./renderer/load.mjs",
+    "./recipes/*": "./recipes/*",
+    "./schema/*": "./schema/*",
+    "./package.json": "./package.json"
+  },
+  "bin": { "fcs-render": "renderer/cli.mjs" },
+  "files": ["renderer/", "recipes/", "schema/", "docs/mcp-contract.md", "CHANGELOG.md"],
+  "scripts": {
+    "test": "node --test test/",
+    "bundle": "node scripts/bundle-skills.mjs",
+    "check:bundle": "node scripts/bundle-skills.mjs --check",
+    "render": "node renderer/cli.mjs",
+    "evals:plan": "node evals/run.mjs --plan"
+  },
+  "keywords": ["fashion", "e-commerce", "product-photography", "prompt", "recipes", "agent-skills", "mcp", "claude-code", "codex", "gemini-cli"]
+}

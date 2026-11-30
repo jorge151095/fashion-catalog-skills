@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/shared.schema.json",
+  "kind": "fragments",
+  "version": "1.0.0",
+  "fragments": {
+    "model_description": {
+      "text": "a {{model_sex}} {{model_age_group}} with {{model_skin_tone}} and {{model_hair_length}}",
+      "description": "One-line description of the fictional model, built from four descriptors."
+    },
+    "body_proportion_rules": {
+      "text": "Real human scale: adult head, shoulder and torso proportions, with the shoulders about two and a half heads wide and the torso in natural proportion to the head, as in a real photo of a person. Never enlarge the head or face against the body, and never make the body small for the head. Take only the person's identity (face, hair, skin) from the second image, not its scale; it is a close-up.",
+      "description": "The model reference is a head-and-shoulders close-up; without this rule its scale leaks into the full-body shot as an oversized face."
+    },
+    "worn_fit_rules": {
+      "text": "The model is actually wearing the garment, not standing behind a flat cutout of it: it wraps around the torso, its shoulder seams sit on the model's shoulders, both arms are inside the sleeves, and the fabric follows the body and pose with natural folds, drape and volume. Size it to the model's body; the shape it has on a hanger or laid flat is not its fit. Only the garments the model wears under it may show at the open neckline, cuffs and hem.",
+      "description": "Fidelity rules alone made the model paste the hanger silhouette in front of the person. A hanging or flat garment shows the design, not the fit, so the try-on has to be asked for."
+    },
+    "pressed_garment_rules": {
+      "text": "Present the garment freshly steamed and pressed: no creases, crumples, wrinkles, fold lines or hanger marks from the photos. Puffer and quilted panels are evenly filled and lofty, with smooth rounded volume. These creases are not details of the design; seams, quilting lines and stitching stay exactly where they are.",
+      "description": "Without it the model copies the creases a phone photo of a hanging garment carries, as if they were part of the design."
+    },
+    "garment_fidelity_rules": {
+      "text": "The garment must stay exactly the same as in the photos: identical color and shade, fabric texture, quilting or stitching pattern, seam lines, cut, length, sleeve length, collar and neckline, hood, zipper and zipper pull, buttons, number and position of pockets, cuffs, hem, trims, labels, tags and logos (same size and position). Do not add, remove, move or redesign any detail, and do not invent parts the photos do not show. No text, no watermark, no props.",
+      "description": "Repeated in every garment prompt: fidelity is what the store sells."
+    },
+    "studio_style": {
+      "text": "Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric.",
+      "description": "Shared photographic style."
+    }
+  },
+  "tables": {
+    "model_sex": {
+      "female": "woman",
+      "male": "man"
+    },
+    "model_age_group": {
+      "young": "in their early twenties",
+      "adult": "in their thirties"
+    },
+    "model_skin_tone": {
+      "light": "fair, white skin",
+      "medium": "light olive skin, a light mestizo Mexican complexion (lighter than tan or brown)",
+      "tan": "medium brown skin, a typical mestizo Mexican complexion",
+      "dark": "deep dark brown skin"
+    },
+    "model_hair_length": {
+      "short": "short hair",
+      "long": "shoulder-length or longer hair"
+    },
+    "view": {
+      "front": "facing the camera, front view",
+      "profile": "body in side profile with the head turned toward the camera",
+      "back": "seen from behind, back view, face not visible"
+    }
+  }
+}

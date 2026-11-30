@@ -1,0 +1,12 @@
+{
+  "name": "fashion-catalog-skills",
+  "owner": { "name": "Jorge Hernández" },
+  "plugins": [
+    {
+      "name": "fashion-catalog-skills",
+      "source": "./",
+      "description": "Fashion product-photo skills with versioned prompt recipes and an open MCP upload contract.",
+      "version": "1.0.0"
+    }
+  ]
+}
