@@ -23,7 +23,7 @@ To *use* the skills, install them instead (see README.md).
 - v1.0.x recipes must render exactly the production prompts captured in
   `test/fixtures/parity.json`. Do not edit that file to make a test pass. A recipe
   change that alters the text is a new minor version, with new fixtures for it.
-- No dependencies in `renderer/` or the skill scripts: Node 20 standard library only.
+- No dependencies in `renderer/` or the skill scripts: Node 26 (LTS) standard library only.
 - No credentials, customer data, internal URLs or store names anywhere. No photos of
   other brands' products, not even as test inputs.
 

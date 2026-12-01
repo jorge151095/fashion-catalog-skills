@@ -133,13 +133,13 @@ primera corrida de evals._
 
 ## Instalación
 
-Necesitas Node.js 20 o más reciente (para el renderer y los scripts de apoyo). No hay
+Necesitas Node.js 26 (LTS) o más reciente (para el renderer y los scripts de apoyo). No hay
 otras dependencias.
 
 **Claude Code** (plugin):
 
 ```
-/plugin marketplace add <owner>/fashion-catalog-skills
+/plugin marketplace add jorge151095/fashion-catalog-skills
 /plugin install fashion-catalog-skills@fashion-catalog-skills
 ```
 
@@ -152,7 +152,7 @@ otras dependencias.
 **Gemini CLI** (extensión):
 
 ```bash
-gemini extensions install https://github.com/<owner>/fashion-catalog-skills
+gemini extensions install https://github.com/jorge151095/fashion-catalog-skills
 ```
 
 Claude Code y Gemini CLI no generan imágenes por sí mismos. En ese caso los skills

@@ -5,7 +5,7 @@
   "license": "MIT",
   "author": "Jorge Hernández",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=26" },
   "exports": {
     ".": { "types": "./renderer/index.d.ts", "default": "./renderer/index.mjs" },
     "./load": "./renderer/load.mjs",

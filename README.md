@@ -131,13 +131,13 @@ run._
 
 ## Install
 
-Requires Node.js 20 or newer (for the renderer and helper scripts). No other
+Requires Node.js 26 (LTS) or newer (for the renderer and helper scripts). No other
 dependencies.
 
 **Claude Code** (plugin):
 
 ```
-/plugin marketplace add <owner>/fashion-catalog-skills
+/plugin marketplace add jorge151095/fashion-catalog-skills
 /plugin install fashion-catalog-skills@fashion-catalog-skills
 ```
 
@@ -150,7 +150,7 @@ dependencies.
 **Gemini CLI** (extension):
 
 ```bash
-gemini extensions install https://github.com/<owner>/fashion-catalog-skills
+gemini extensions install https://github.com/jorge151095/fashion-catalog-skills
 ```
 
 Claude Code and Gemini CLI have no built-in image output. The skills then use an
