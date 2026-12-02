@@ -52,6 +52,23 @@ test("user text is inserted literally, never expanded", async () => {
   assert.ok(prompt.includes('"keep {{>studio_style}} and {{background}}"'));
 });
 
+test("sections follow whether a variable has a value", async () => {
+  const set = await loadRecipeSet("img-recolor");
+  const main = renderPrompt(set, { variables: { target_color: "#112233" } });
+  assert.ok(main.prompt.startsWith("Change only the main fabric color of the garment in this image"));
+  assert.equal(main.variables.garment_description, undefined);
+  const named = renderPrompt(set, { variables: { target_color: "#112233", garment_description: " the \n vest " } });
+  assert.ok(named.prompt.includes('describes as "the vest" (leave every other garment'));
+  assert.ok(!named.prompt.includes("main fabric color"));
+  assert.equal(named.variables.garment_description, "the vest");
+});
+
+test("variable maxLength and required color", async () => {
+  const set = await loadRecipeSet("img-recolor");
+  assert.throws(() => renderPrompt(set, { variables: { target_color: "#112233", garment_description: "x".repeat(121) } }), /longer than 120/);
+  assert.throws(() => renderPrompt(set, { variables: {} }), /target_color/);
+});
+
 test("variants: default and unknown", async () => {
   const set = await loadRecipeSet("img-replace-model");
   assert.equal(renderPrompt(set).variant, "full-swap");

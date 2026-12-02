@@ -16,7 +16,7 @@ const setFor = async (id) => {
 
 test("fixtures cover every recipe", async () => {
   const ids = new Set(fixtures.cases.map((c) => c.recipe));
-  for (const id of ["img-real-model", "img-floating-3d", "img-replace-model", "img-remove-bg", "model-portrait"]) {
+  for (const id of ["img-real-model", "img-floating-3d", "img-replace-model", "img-remove-bg", "img-recolor", "model-portrait"]) {
     assert.ok(ids.has(id), `no fixture for ${id}`);
   }
   assert.equal(fixtures.cases.length, fixtures.count);

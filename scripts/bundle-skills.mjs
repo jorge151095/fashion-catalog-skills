@@ -17,7 +17,8 @@ export const SKILLS = {
   "img-real-model": ["img-real-model", "model-portrait"],
   "img-floating-3d": ["img-floating-3d"],
   "img-replace-model": ["img-replace-model", "model-portrait"],
-  "img-remove-bg": ["img-remove-bg"]
+  "img-remove-bg": ["img-remove-bg"],
+  "img-recolor": ["img-recolor"]
 };
 
 const GENERATED_DIRS = ["recipes", "scripts", "references"];

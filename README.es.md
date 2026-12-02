@@ -2,7 +2,7 @@
 
 **Skills de fotografía de producto de moda para agentes de código.** Convierte fotos de
 celular de prendas en fotos de catálogo (con modelo, maniquí invisible, cambio de
-modelo, fondo limpio) con el agente que ya usas (Claude Code, Codex CLI o Gemini CLI)
+modelo, recoloreo, fondo limpio) con el agente que ya usas (Claude Code, Codex CLI o Gemini CLI)
 y publícalas en tu tienda mediante un contrato abierto de MCP.
 
 [English](README.md) · [Contrato MCP](docs/mcp-contract.md) · [Recetas](recipes/) · [Evals](evals/) · [Changelog](CHANGELOG.md)
@@ -15,7 +15,7 @@ y publícalas en tu tienda mediante un contrato abierto de MCP.
 - **Recetas como datos, compartidas con una app en producción.** Los prompts son JSON
   versionado y los arma un renderer mínimo sin dependencias. La v1.0 produce palabra
   por palabra los prompts del estudio de IA de una tienda de moda en producción, y lo
-  comprueban 117 pruebas de paridad.
+  comprueban 127 pruebas de paridad.
 - **Contrato abierto de MCP para subir imágenes.** Cualquier tienda puede implementar
   cuatro herramientas para recibir imágenes por código de modelo o código de barras,
   por grupo de color, en orden, con `replace` o `append` explícito. Los bytes de la
@@ -33,6 +33,7 @@ y publícalas en tu tienda mediante un contrato abierto de MCP.
 | [`img-floating-3d`](skills/img-floating-3d/SKILL.md) | una foto de la prenda | una foto con maniquí invisible |
 | [`img-replace-model`](skills/img-replace-model/SKILL.md) | una foto con modelo | la misma foto con otra persona modelo, ficticia |
 | [`img-remove-bg`](skills/img-remove-bg/SKILL.md) | una foto de producto | la prenda sobre un fondo liso |
+| [`img-recolor`](skills/img-recolor/SKILL.md) | una foto de la prenda | la misma prenda en otro color |
 
 Cada skill tiene tres modos: **generar** (guarda en local), **subir imágenes
 existentes** (una ruta, las últimas N de Descargas o una carpeta) y **generar y
@@ -110,6 +111,24 @@ Receta `img-remove-bg@1.0.0` · modelo: _pendiente_ · conserva el encuadre · e
 foto de producto.
 </details>
 
+### Recolorear: `img-recolor`
+
+| Entrada | Resultado |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Foto de la prenda (marcador)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Resultado recoloreado (marcador)"> |
+
+<details>
+<summary>Reproducir</summary>
+
+```bash
+node renderer/cli.mjs img-recolor --json --var target_color=#1F3A5F
+```
+
+Receta `img-recolor@1.0.0` · modelo: _pendiente_ · conserva el encuadre · entrada:
+foto de la prenda. Agrega `--var "garment_description=the hoodie"` cuando la foto
+muestra más de una prenda.
+</details>
+
 ### gpt-image-2 contra Nano Banana
 
 _Mismas entradas, misma versión de receta, varias muestras de cada uno. Llega con la
@@ -121,6 +140,7 @@ primera corrida de evals._
 | `img-floating-3d` | _pendiente_ | _pendiente_ |
 | `img-replace-model` | _pendiente_ | _pendiente_ |
 | `img-remove-bg` | _pendiente_ | _pendiente_ |
+| `img-recolor` | _pendiente_ | _pendiente_ |
 
 ### Costo aproximado por imagen
 

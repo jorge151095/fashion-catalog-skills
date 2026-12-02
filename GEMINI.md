@@ -1,6 +1,6 @@
 # fashion-catalog-skills (Gemini CLI extension)
 
-This extension adds four fashion product-photo skills. Each one lives in
+This extension adds five fashion product-photo skills. Each one lives in
 `skills/<name>/SKILL.md` inside this extension's folder. Gemini CLI versions with
 Agent Skills support load them directly; on older versions, read the matching
 `SKILL.md` when the person asks for one of these tasks and follow it step by step.
@@ -11,6 +11,7 @@ Agent Skills support load them directly; on older versions, read the matching
 | `img-floating-3d` | make a ghost-mannequin (invisible mannequin) photo of a garment |
 | `img-replace-model` | replace the person in an on-model photo with a fictional model |
 | `img-remove-bg` | put a product photo on a plain solid background |
+| `img-recolor` | show a garment in another color the store sells |
 
 Every skill can also publish existing images (a path, the last N files in Downloads,
 or a folder) to a store whose MCP server implements `docs/mcp-contract.md`.

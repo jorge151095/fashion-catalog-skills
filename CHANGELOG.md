@@ -14,11 +14,13 @@ versions: [Semantic Versioning](https://semver.org/).
   per provider, variants, semantic version and changelog.
 - Dependency-free renderer (`renderer/`) with a command line (`fcs-render`).
 - Recipes `img-real-model`, `img-floating-3d`, `img-replace-model` (variants
-  `full-swap` and `masked-face`), `img-remove-bg`, and the supporting
+  `full-swap` and `masked-face`), `img-remove-bg`, `img-recolor`, and the supporting
   `model-portrait`, all 1.0.0, copied verbatim from a production app.
+- Template sections (`{{#var}}...{{/var}}`, `{{^var}}...{{/var}}`) and per-variable
+  `normalize` and `maxLength`, for optional text such as the recolor garment description.
 - Modifiers `adjustments` (preset corrections and the store owner's own words) and
   `rejected_attempt`.
-- Parity tests: 117 fixtures rendered by the production builders.
+- Parity tests: 127 fixtures rendered by the production builders.
 - Skills for each recipe, packaged as a Claude Code plugin, a Codex skill set and a
   Gemini CLI extension, with generate and upload-existing modes.
 - Open MCP contract (`docs/mcp-contract.md`): `get_image_recipe`, `find_product`,

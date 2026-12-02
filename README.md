@@ -1,7 +1,7 @@
 # fashion-catalog-skills
 
 **Fashion product-photo skills for coding agents.** Turn phone photos of garments into
-catalog photos (on a model, ghost mannequin, model replacement, clean background) with
+catalog photos (on a model, ghost mannequin, model replacement, recolor, clean background) with
 the agent you already use (Claude Code, Codex CLI or Gemini CLI), and publish them to
 your store through an open MCP contract.
 
@@ -13,7 +13,7 @@ your store through an open MCP contract.
   on a ChatGPT plan, with no API key. Paid APIs are only a fallback.
 - **Recipes as data, shared with a production app.** Prompts are versioned JSON,
   rendered by a tiny dependency-free renderer. v1.0 renders word for word the prompts
-  of a fashion store's AI studio that is live in production, checked by 117 parity
+  of a fashion store's AI studio that is live in production, checked by 127 parity
   tests.
 - **Open MCP upload contract.** Any store can implement four tools to receive images by
   model code or barcode, per color group, in order, with an explicit `replace` or
@@ -32,6 +32,7 @@ your store through an open MCP contract.
 | [`img-floating-3d`](skills/img-floating-3d/SKILL.md) | a garment photo | a ghost-mannequin photo |
 | [`img-replace-model`](skills/img-replace-model/SKILL.md) | an on-model photo | the same photo with a fictional model |
 | [`img-remove-bg`](skills/img-remove-bg/SKILL.md) | a product photo | the garment on a plain background |
+| [`img-recolor`](skills/img-recolor/SKILL.md) | a garment photo | the same garment in another color |
 
 Every skill has three modes: **generate** (save locally), **upload existing** (a path,
 the last N files in Downloads, or a folder) and **generate and publish**. Before
@@ -108,6 +109,24 @@ Recipe `img-remove-bg@1.0.0` · model: _TBD_ · keeps input framing · input: pr
 photo.
 </details>
 
+### Recolor: `img-recolor`
+
+| Input | Result |
+| --- | --- |
+| <img src="docs/images/placeholder-input.svg" width="240" alt="Garment photo (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="240" alt="Recolored result (placeholder)"> |
+
+<details>
+<summary>Reproduce</summary>
+
+```bash
+node renderer/cli.mjs img-recolor --json --var target_color=#1F3A5F
+```
+
+Recipe `img-recolor@1.0.0` · model: _TBD_ · keeps input framing · input: garment
+photo. Add `--var "garment_description=the hoodie"` when the photo shows more than
+one garment.
+</details>
+
 ### gpt-image-2 vs Nano Banana
 
 _Same inputs, same recipe version, several samples each. Coming with the first eval
@@ -119,6 +138,7 @@ run._
 | `img-floating-3d` | _TBD_ | _TBD_ |
 | `img-replace-model` | _TBD_ | _TBD_ |
 | `img-remove-bg` | _TBD_ | _TBD_ |
+| `img-recolor` | _TBD_ | _TBD_ |
 
 ### Approximate cost per image
 

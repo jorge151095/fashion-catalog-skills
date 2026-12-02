@@ -3,6 +3,9 @@
 // an MCP server) can render the same text. File loading lives in ./load.mjs.
 
 const TOKEN = /\{\{\s*(>?)\s*([A-Za-z0-9_]+)\s*\}\}/g;
+// {{#name}}...{{/name}} keeps its text when the variable has a value;
+// {{^name}}...{{/name}} keeps it when the variable has none. Not nestable.
+const SECTION = /\{\{\s*([#^])\s*([A-Za-z0-9_]+)\s*\}\}([\s\S]*?)\{\{\s*\/\s*\2\s*\}\}/g;
 const MAX_FRAGMENT_DEPTH = 8;
 
 export class RecipeError extends Error {
@@ -64,6 +67,25 @@ function resolveVariables(recipe, provided, tables) {
     if (typeof value !== "string") {
       throw new RecipeError(`Variable "${key}" must be a string.`);
     }
+    if (def.maxLength !== undefined && value.trim().length > def.maxLength) {
+      throw new RecipeError(`Variable "${key}" is longer than ${def.maxLength} characters.`);
+    }
+    if (def.normalize) {
+      const normalize = NORMALIZERS[def.normalize];
+      if (!normalize) throw new RecipeError(`Unknown normalizer "${def.normalize}".`);
+      const cleaned = normalize(value);
+      if (cleaned === "") {
+        // Empty after normalizing counts as not given.
+        if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".`);
+        continue;
+      }
+      if (def.pattern && !new RegExp(def.pattern).test(cleaned)) {
+        throw new RecipeError(`Variable "${key}" does not match ${def.pattern} (got "${cleaned}").`);
+      }
+      values[key] = cleaned;
+      text[key] = cleaned;
+      continue;
+    }
     if (def.type === "enum" && !def.values.includes(value)) {
       throw new RecipeError(`Variable "${key}" must be one of ${def.values.join(", ")} (got "${value}").`);
     }
@@ -88,9 +110,14 @@ function fill(template, text, fragments, depth, recipeId) {
   if (depth > MAX_FRAGMENT_DEPTH) {
     throw new RecipeError(`Fragments nest deeper than ${MAX_FRAGMENT_DEPTH} levels in "${recipeId}".`);
   }
-  // A single pass: substituted values are never scanned again, so user text that
-  // happens to contain "{{...}}" is inserted literally.
-  return template.replace(TOKEN, (_, isFragment, name) => {
+  // Sections are resolved on the template text before any value is inserted, and
+  // tokens in a single pass: substituted values are never scanned again, so user
+  // text that happens to contain "{{...}}" is inserted literally.
+  const resolved = template.replace(SECTION, (_, kind, name, inner) => {
+    const present = name in text;
+    return (kind === "#") === present ? inner : "";
+  });
+  return resolved.replace(TOKEN, (_, isFragment, name) => {
     if (isFragment) {
       const fragment = fragments?.[name];
       if (!fragment) throw new RecipeError(`Unknown fragment "${name}" in "${recipeId}".`);
@@ -231,6 +258,7 @@ export function validateRecipe(recipe, fragments) {
     }
     const used = new Set();
     const walk = (template, depth) => {
+      for (const [, , name] of template.matchAll(SECTION)) used.add(name);
       for (const [, isFragment, name] of template.matchAll(TOKEN)) {
         if (isFragment) {
           const fragment = fragments?.fragments?.[name];

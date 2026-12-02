@@ -7,6 +7,8 @@ export interface RecipeVariable {
   default?: string;
   required?: boolean;
   pattern?: string;
+  normalize?: "collapse_whitespace" | "none";
+  maxLength?: number;
   description: string;
 }
 

@@ -1,6 +1,6 @@
 {
   "generatedFrom": "production prompt builders (v1.0 baseline)",
-  "count": 117,
+  "count": 127,
   "cases": [
     {
       "id": "model-portrait#1",
@@ -1338,6 +1338,112 @@
         "rejectedAttempt": true
       },
       "expected": "Inside the masked area, replace the facial features — eyes, eyebrows, nose, mouth and cheeks — with those of the person in the reference image, so the face is no longer recognizable as the original person. Keep the skin tone, lighting, shadows, head shape, angle and size exactly as in this photo, so the new features blend into the surrounding skin with no visible edge. Keep the same gaze direction and a similar expression. Natural, attractive skin with real texture; no moles or blemishes; not airbrushed, waxy or glossy. Same sharpness and grain as the rest of the photo. Photorealistic, no text, no watermark. Previous attempt left background remnants: remove everything that is not the garment or the model. The store owner also asks: \"remove the hanger\". Follow it unless it would change the garment's color, print, logo, cut or details. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-recolor#1",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#C0392B"
+      },
+      "expected": "Change only the main fabric color of the garment in this image to the color #C0392B. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#2",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#1f3a5f",
+        "garment_description": "puffer jacket"
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"puffer jacket\" (leave every other garment and color as it is) in this image to the color #1f3a5f. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#3",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#000000",
+        "garment_description": "  the  red\n hoodie \t"
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"the red hoodie\" (leave every other garment and color as it is) in this image to the color #000000. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#4",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#C0392B",
+        "garment_description": "   "
+      },
+      "expected": "Change only the main fabric color of the garment in this image to the color #C0392B. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#5",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#1f3a5f",
+        "garment_description": "the \"long\" coat"
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"the \"long\" coat\" (leave every other garment and color as it is) in this image to the color #1f3a5f. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#6",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#000000",
+        "garment_description": "jacket {{>studio_style}}"
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"jacket {{>studio_style}}\" (leave every other garment and color as it is) in this image to the color #000000. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark."
+    },
+    {
+      "id": "img-recolor#7",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#2E7D32"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_color"
+        ]
+      },
+      "expected": "Change only the main fabric color of the garment in this image to the color #2E7D32. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark. Previous attempt shifted the color: match the garment color to the photos exactly."
+    },
+    {
+      "id": "img-recolor#8",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#2E7D32",
+        "garment_description": "vest"
+      },
+      "modifiers": {
+        "instruction": "  only the   sleeves "
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"vest\" (leave every other garment and color as it is) in this image to the color #2E7D32. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark. The store owner also asks: \"only the sleeves\". Follow it unless it would change the garment's color, print, logo, cut or details."
+    },
+    {
+      "id": "img-recolor#9",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#2E7D32"
+      },
+      "modifiers": {
+        "rejectedAttempt": true
+      },
+      "expected": "Change only the main fabric color of the garment in this image to the color #2E7D32. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
+    },
+    {
+      "id": "img-recolor#10",
+      "recipe": "img-recolor",
+      "variables": {
+        "target_color": "#2E7D32",
+        "garment_description": "vest"
+      },
+      "modifiers": {
+        "adjustments": [
+          "keep_garment",
+          "cleaner_background"
+        ],
+        "instruction": "keep the zipper silver",
+        "rejectedAttempt": true
+      },
+      "expected": "Change only the color of the garment the store owner describes as \"vest\" (leave every other garment and color as it is) in this image to the color #2E7D32. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark. Previous attempt changed the garment: copy every garment detail from the photos even more strictly. Previous attempt left background remnants: remove everything that is not the garment or the model. The store owner also asks: \"keep the zipper silver\". Follow it unless it would change the garment's color, print, logo, cut or details. The LAST image is a previous attempt that was rejected. Do not edit it and do not copy anything from it; it is only an example of what went wrong (see the store owner's request). Start again from the first image, and make the garment exactly as it is in the first image."
     }
   ]
 }

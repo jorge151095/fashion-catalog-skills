@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema/recipe.schema.json",
+  "id": "img-recolor",
+  "version": "1.0.0",
+  "title": "Recolor a garment",
+  "description": "Changes the color of one garment in a photo to a target color, keeping its shadows, folds, texture, quilting and shape, and leaving zippers, trims, logos, the person and the background as they are. For a color variant the store sells but has no photo of yet.",
+  "inputs": {
+    "images": [
+      {
+        "role": "product_photo",
+        "required": true,
+        "description": "Photo of the garment in another color, flat, hanging or worn."
+      }
+    ]
+  },
+  "variables": {
+    "target_color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "required": true,
+      "description": "The new color as a 6-digit hex."
+    },
+    "garment_description": {
+      "type": "string",
+      "normalize": "collapse_whitespace",
+      "maxLength": 120,
+      "description": "The store owner's own words for the garment to recolor, when the photo shows more than one (for example \"the hoodie\"). Omit to recolor the main garment. Quoted in the prompt as given."
+    }
+  },
+  "template": "Change only {{#garment_description}}the color of the garment the store owner describes as \"{{garment_description}}\" (leave every other garment and color as it is){{/garment_description}}{{^garment_description}}the main fabric color of the garment{{/garment_description}} in this image to the color {{target_color}}. Keep its shadows, folds, texture, quilting and shape. Do not change zippers, trims, logos, labels, the person, the skin or the background. No text, no watermark.",
+  "params": {
+    "aspectRatio": null,
+    "size": "auto",
+    "notes": "No aspect ratio is requested: the output keeps the framing of the input photo. A plain recolor of a single-color garment can be done locally for free; use this recipe when the garment has several colors, prints or complex lighting."
+  },
+  "models": {
+    "default": "google",
+    "google": {
+      "model": "gemini-3.1-flash-image",
+      "label": "Nano Banana (Gemini Flash Image)",
+      "access": ["api", "gemini-app"]
+    },
+    "openai": {
+      "model": "gpt-image-2",
+      "label": "gpt-image-2",
+      "access": ["codex-chatgpt-plan", "chatgpt-app", "api"]
+    }
+  },
+  "modifiers": ["adjustments", "rejected_attempt"],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "changes": ["Initial recipe. Renders the same prompt text as the production builder it was copied from."]
+    }
+  ]
+}

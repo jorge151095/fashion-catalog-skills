@@ -58,7 +58,7 @@
         "tolerance": { "type": "number", "description": "aspect_ratio: allowed relative error, e.g. 0.02. background_color: max color distance (CIEDE2000)." },
         "background": { "type": "string", "description": "background_color: \"variable\" to use the case's background variable, or a hex." },
         "sample": { "enum": ["corners", "border"], "description": "background_color: where to sample." },
-        "reference": { "type": "string", "description": "garment_color: case field holding the expected garment hex, or \"input\" to sample the input garment." },
+        "reference": { "type": "string", "description": "garment_color: case field holding the expected garment hex, \"variable:<name>\" to use a recipe variable (e.g. variable:target_color), or \"input\" to sample the input garment." },
         "maxDeltaE": { "type": "number", "description": "garment_color: max CIEDE2000 distance between garment colors." },
         "minWidth": { "type": "integer" },
         "minHeight": { "type": "integer" }
