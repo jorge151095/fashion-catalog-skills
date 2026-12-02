@@ -32,6 +32,9 @@ file's content type, byte size, sha256 and pixel size for the upload calls.
 
 Leave out views that were not generated.
 
+Recolored photos (`img-recolor`) show another color, so they never join this set:
+they go to the color group of their target color, as a set of their own.
+
 ## 2. Find the product
 
 Call `find_product` with exactly one of:
