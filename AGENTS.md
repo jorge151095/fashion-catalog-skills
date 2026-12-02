@@ -14,6 +14,9 @@ To *use* the skills, install them instead (see README.md).
   change the source and run `npm run bundle`.
 - `skill-src/shared/`: sources of the shared skill scripts and references.
 - `docs/mcp-contract.md`: the open MCP contract the skills expect from a store.
+- `docs/agent-rules/pr-review.md`: the pull request review standard.
+- `.agents/skills/`: skills for working on this repo (linked from `.claude/skills`),
+  not part of the published plugin.
 - `evals/`: evaluation layout, checklist schema and runner stub.
 
 ## Rules
