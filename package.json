@@ -4,25 +4,59 @@
   "description": "Fashion product-photo skills for coding agents, with versioned prompt recipes as data and an open MCP contract for uploading to a store.",
   "license": "MIT",
   "author": "Jorge Hernández",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jorge151095/fashion-catalog-skills.git"
+  },
+  "homepage": "https://github.com/jorge151095/fashion-catalog-skills#readme",
+  "bugs": {
+    "url": "https://github.com/jorge151095/fashion-catalog-skills/issues"
+  },
   "type": "module",
-  "engines": { "node": ">=26" },
+  "engines": {
+    "node": ">=26"
+  },
   "exports": {
-    ".": { "types": "./renderer/index.d.ts", "default": "./renderer/index.mjs" },
+    ".": {
+      "types": "./renderer/index.d.ts",
+      "default": "./renderer/index.mjs"
+    },
     "./load": "./renderer/load.mjs",
     "./shots": "./renderer/shots.mjs",
     "./recipes/*": "./recipes/*",
     "./schema/*": "./schema/*",
     "./package.json": "./package.json"
   },
-  "bin": { "fcs-render": "renderer/cli.mjs", "fcs-plan": "renderer/plan-cli.mjs" },
-  "files": ["renderer/", "recipes/", "schema/", "docs/mcp-contract.md", "CHANGELOG.md"],
+  "bin": {
+    "fcs-render": "renderer/cli.mjs",
+    "fcs-plan": "renderer/plan-cli.mjs"
+  },
+  "files": [
+    "renderer/",
+    "recipes/",
+    "schema/",
+    "docs/mcp-contract.md",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "test": "node --test test/",
     "bundle": "node scripts/bundle-skills.mjs",
     "check:bundle": "node scripts/bundle-skills.mjs --check",
+    "prepublishOnly": "npm test && npm run check:bundle",
     "render": "node renderer/cli.mjs",
     "plan": "node renderer/plan-cli.mjs",
     "evals:plan": "node evals/run.mjs --plan"
   },
-  "keywords": ["fashion", "e-commerce", "product-photography", "prompt", "recipes", "agent-skills", "mcp", "claude-code", "codex", "gemini-cli"]
+  "keywords": [
+    "fashion",
+    "e-commerce",
+    "product-photography",
+    "prompt",
+    "recipes",
+    "agent-skills",
+    "mcp",
+    "claude-code",
+    "codex",
+    "gemini-cli"
+  ]
 }
