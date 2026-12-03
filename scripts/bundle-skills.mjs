@@ -12,9 +12,12 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-/** Which recipes each skill bundles: its own, plus the portrait it may need. */
+/**
+ * Which recipes each skill bundles: its own, plus the ones its shot plan may need
+ * (the portrait for model shots, the ghost mannequin for packshots).
+ */
 export const SKILLS = {
-  "img-real-model": ["img-real-model", "model-portrait"],
+  "img-real-model": ["img-real-model", "model-portrait", "img-floating-3d"],
   "img-floating-3d": ["img-floating-3d"],
   "img-replace-model": ["img-replace-model", "model-portrait"],
   "img-remove-bg": ["img-remove-bg"],
@@ -34,11 +37,28 @@ export async function expectedFiles() {
   const sharedRefs = await readdir(path.join(ROOT, "skill-src/shared/references"));
   for (const [skill, recipes] of Object.entries(SKILLS)) {
     const base = `skills/${skill}`;
-    for (const id of recipes) files[`${base}/recipes/${id}.json`] = await read(`recipes/${id}.json`);
+    for (const id of recipes) {
+      files[`${base}/recipes/${id}.json`] = await read(`recipes/${id}.json`);
+      let versions = [];
+      try {
+        versions = (await readdir(path.join(ROOT, "recipes/versions", id))).filter((n) => n.endsWith(".json"));
+      } catch {
+        versions = [];
+      }
+      for (const name of versions) {
+        files[`${base}/recipes/versions/${id}/${name}`] = await read(`recipes/versions/${id}/${name}`);
+      }
+    }
+    files[`${base}/recipes/catalog/shots.json`] = await read("recipes/catalog/shots.json");
     files[`${base}/recipes/shared/fragments.json`] = await read("recipes/shared/fragments.json");
     files[`${base}/recipes/shared/modifiers.json`] = await read("recipes/shared/modifiers.json");
     files[`${base}/scripts/index.mjs`] = JS_BANNER + (await read("renderer/index.mjs"));
     files[`${base}/scripts/load.mjs`] = JS_BANNER + (await read("renderer/load.mjs"));
+    files[`${base}/scripts/shots.mjs`] = JS_BANNER + (await read("renderer/shots.mjs"));
+    files[`${base}/scripts/plan.mjs`] = (await read("renderer/plan-cli.mjs")).replace(
+      "#!/usr/bin/env node\n",
+      `#!/usr/bin/env node\n${JS_BANNER}`
+    );
     files[`${base}/scripts/render.mjs`] = (await read("renderer/cli.mjs")).replace(
       "#!/usr/bin/env node\n",
       `#!/usr/bin/env node\n${JS_BANNER}`
@@ -103,7 +123,7 @@ async function write() {
   for (const [rel, content] of Object.entries(files)) {
     const full = path.join(ROOT, rel);
     await mkdir(path.dirname(full), { recursive: true });
-    await writeFile(full, content, { mode: rel.endsWith("render.mjs") || rel.endsWith("list-images.mjs") ? 0o755 : 0o644 });
+    await writeFile(full, content, { mode: rel.endsWith("render.mjs") || rel.endsWith("plan.mjs") || rel.endsWith("list-images.mjs") ? 0o755 : 0o644 });
   }
   process.stdout.write(`Bundled ${Object.keys(SKILLS).length} skills (${Object.keys(files).length} files).\n`);
 }

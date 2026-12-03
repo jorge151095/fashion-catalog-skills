@@ -9,6 +9,7 @@
     "$schema": { "type": "string" },
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "recipeId": { "type": "string" },
+    "recipeVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Pin a recipe version (default: latest). Run the same case on two versions to compare them." },
     "variant": { "type": "string" },
     "variables": { "type": "object", "additionalProperties": { "type": "string" } },
     "modifiers": { "type": "object" },

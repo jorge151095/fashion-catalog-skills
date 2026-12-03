@@ -4,9 +4,11 @@
 
 const TOKEN = /\{\{\s*(>?)\s*([A-Za-z0-9_]+)\s*\}\}/g;
 // {{#name}}...{{/name}} keeps its text when the variable has a value;
-// {{^name}}...{{/name}} keeps it when the variable has none. Not nestable.
+// {{^name}}...{{/name}} keeps it when the variable has none. Sections on different
+// variables may nest; a section may not nest inside one on the same variable.
 const SECTION = /\{\{\s*([#^])\s*([A-Za-z0-9_]+)\s*\}\}([\s\S]*?)\{\{\s*\/\s*\2\s*\}\}/g;
 const MAX_FRAGMENT_DEPTH = 8;
+const MAX_SECTION_PASSES = 8;
 
 export class RecipeError extends Error {
   constructor(message) {
@@ -113,10 +115,16 @@ function fill(template, text, fragments, depth, recipeId) {
   // Sections are resolved on the template text before any value is inserted, and
   // tokens in a single pass: substituted values are never scanned again, so user
   // text that happens to contain "{{...}}" is inserted literally.
-  const resolved = template.replace(SECTION, (_, kind, name, inner) => {
-    const present = name in text;
-    return (kind === "#") === present ? inner : "";
-  });
+  // Each pass resolves the outermost sections; nested ones surface in the next pass.
+  let resolved = template;
+  for (let pass = 0; pass < MAX_SECTION_PASSES; pass++) {
+    const next = resolved.replace(SECTION, (_, kind, name, inner) => {
+      const present = name in text;
+      return (kind === "#") === present ? inner : "";
+    });
+    if (next === resolved) break;
+    resolved = next;
+  }
   return resolved.replace(TOKEN, (_, isFragment, name) => {
     if (isFragment) {
       const fragment = fragments?.[name];

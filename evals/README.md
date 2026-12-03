@@ -39,6 +39,11 @@ evals/
 
 Judge a prompt change on several generations of several cases, never on one result.
 
+To compare recipe versions, pin `recipeVersion` in two copies of a case (for example
+`img-real-model` 1.0.0 with `view=back` and 1.1.0 with `pose=back_view`). Checks with
+`onlyWithVariable` or `onlyWithoutVariable` run only on the cases they fit: the posed
+criteria `pose_match` and `garment_unobstructed` apply only when a pose is set.
+
 ## Inputs
 
 Only photos you own or have permission to use. Never photos of other brands'

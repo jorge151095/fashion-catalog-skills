@@ -1,0 +1,691 @@
+{
+  "$schema": "../../schema/catalog.schema.json",
+  "kind": "shot-catalog",
+  "version": "1.1.0",
+  "description": "Shots, poses, expressions, framings, backdrops, base styling, the input-photo guide and the shot lists the planner (renderer/shots.mjs) builds a product's photo set from. Keys are English; labels are for people.",
+  "features": {
+    "garmentType": {
+      "type": "enum",
+      "values": [
+        "jacket",
+        "hoodie",
+        "vest",
+        "sweatshirt",
+        "other"
+      ],
+      "label": "Garment type",
+      "detect": "Sleeves and how it closes: a vest has no sleeves; a hoodie or sweatshirt is knit and pulled over; a jacket is an outer layer."
+    },
+    "closure": {
+      "type": "enum",
+      "values": [
+        "zip",
+        "buttons",
+        "none"
+      ],
+      "label": "Front closure",
+      "detect": "A full-length zipper or a row of buttons down the front. A quarter zip counts as zip only if it opens to show a lining."
+    },
+    "hasHood": {
+      "type": "boolean",
+      "label": "Hood",
+      "detect": "A hood attached at the collar, up or down."
+    },
+    "hasPockets": {
+      "type": "boolean",
+      "label": "Front pockets",
+      "detect": "Hand pockets on the front that hands can go into."
+    },
+    "hasKangarooPocket": {
+      "type": "boolean",
+      "label": "Kangaroo pocket",
+      "detect": "One pouch pocket across the front belly, open at both sides."
+    },
+    "hasHighCollar": {
+      "type": "boolean",
+      "label": "High collar",
+      "detect": "A stand-up or funnel collar."
+    },
+    "hasLogo": {
+      "type": "boolean",
+      "label": "Logo or chest detail",
+      "detect": "A logo, patch or detail on the chest or shoulder."
+    },
+    "hasSleeveDetail": {
+      "type": "boolean",
+      "label": "Sleeve or side detail",
+      "detect": "A print, panel, pocket or logo on a sleeve or side."
+    },
+    "isActivewear": {
+      "type": "boolean",
+      "label": "Activewear",
+      "detect": "Technical or sports fabric and cut. Ask: do not infer from color."
+    },
+    "hasFeatureDemo": {
+      "type": "boolean",
+      "label": "Packable or detachable part",
+      "detect": "Packs into its own pocket, or has a detachable hood or sleeves. Ask: rarely visible in a photo."
+    }
+  },
+  "poses": {
+    "front_hands_in_pockets": {
+      "label": "Front, hands in pockets",
+      "class": "front",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "hasPockets": true
+        }
+      ]
+    },
+    "front_relaxed_arms": {
+      "label": "Front, arms relaxed",
+      "class": "front",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": []
+    },
+    "open_front_show_lining": {
+      "label": "Open, showing the lining",
+      "class": "open_lining",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "closure": "zip"
+        },
+        {
+          "closure": "buttons"
+        }
+      ],
+      "requiresInput": [
+        "open_lining"
+      ]
+    },
+    "three_quarter_hand_in_hair": {
+      "label": "Three-quarter, hand in hair",
+      "class": "three_quarter",
+      "facing": "three_quarter",
+      "showsFullGarment": true,
+      "defaultFraming": "thigh_up",
+      "compatibleWith": []
+    },
+    "hand_at_collar": {
+      "label": "Hand at the collar or zipper",
+      "class": "front",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "hasHighCollar": true
+        },
+        {
+          "closure": "zip"
+        }
+      ]
+    },
+    "hood_up_adjusting": {
+      "label": "Hood up, adjusting it",
+      "class": "hood",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "hasHood": true
+        }
+      ]
+    },
+    "side_profile_head_to_camera": {
+      "label": "Side profile, head to camera",
+      "class": "profile",
+      "facing": "side",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": []
+    },
+    "back_view": {
+      "label": "Back",
+      "class": "back",
+      "facing": "back",
+      "showsFullGarment": true,
+      "faceVisible": false,
+      "defaultFraming": "knee_up",
+      "compatibleWith": []
+    },
+    "back_look_over_shoulder": {
+      "label": "Back, looking over the shoulder",
+      "class": "back",
+      "facing": "back",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": []
+    },
+    "over_shoulder_closeup": {
+      "label": "Close-up over the shoulder, logo visible",
+      "class": "closeup",
+      "facing": "three_quarter",
+      "showsFullGarment": false,
+      "defaultFraming": "chest_up_closeup",
+      "compatibleWith": [
+        {
+          "hasLogo": true
+        }
+      ]
+    },
+    "jacket_over_shoulder": {
+      "label": "Jacket carried over the shoulder",
+      "class": "carried",
+      "facing": "front",
+      "showsFullGarment": false,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "garmentType": "jacket"
+        }
+      ],
+      "supported": false,
+      "unsupportedReason": "The model is not wearing the garment, which contradicts the worn-fit rules every img-real-model prompt carries. Needs its own recipe."
+    },
+    "arm_raised_sleeve_detail": {
+      "label": "Arm raised, sleeve or side detail",
+      "class": "sleeve_detail",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "hasSleeveDetail": true
+        },
+        {
+          "garmentType": "vest"
+        }
+      ]
+    },
+    "hands_in_kangaroo_pocket": {
+      "label": "Hands in the kangaroo pocket",
+      "class": "front",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "knee_up",
+      "compatibleWith": [
+        {
+          "hasKangarooPocket": true
+        }
+      ]
+    },
+    "full_body_stance": {
+      "label": "Full body, weight on one leg",
+      "class": "full_body",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "full_body",
+      "compatibleWith": []
+    },
+    "dynamic_crouch": {
+      "label": "Dynamic crouch or movement",
+      "class": "movement",
+      "facing": "front",
+      "showsFullGarment": true,
+      "defaultFraming": "full_body",
+      "compatibleWith": [
+        {
+          "isActivewear": true
+        }
+      ]
+    }
+  },
+  "modelFreeShots": {
+    "ghost_packshot_front": {
+      "label": "Ghost mannequin, front",
+      "class": "packshot",
+      "compatibleWith": [],
+      "source": {
+        "recipe": "img-floating-3d",
+        "version": "1.0.0",
+        "variables": {
+          "view": "front"
+        },
+        "backdropAsBackground": true
+      }
+    },
+    "packshot_back": {
+      "label": "Ghost mannequin, back",
+      "class": "packshot",
+      "compatibleWith": [],
+      "source": {
+        "recipe": "img-floating-3d",
+        "version": "1.0.0",
+        "variables": {
+          "view": "back"
+        },
+        "backdropAsBackground": true
+      }
+    },
+    "macro_zip": {
+      "label": "Macro of the zipper",
+      "class": "macro",
+      "compatibleWith": [
+        {
+          "closure": "zip"
+        }
+      ],
+      "requiresInput": [
+        "closeup_fabric_zip"
+      ],
+      "source": {
+        "input": "closeup_fabric_zip"
+      }
+    },
+    "macro_fabric": {
+      "label": "Macro of the fabric",
+      "class": "macro",
+      "compatibleWith": [],
+      "requiresInput": [
+        "closeup_fabric_zip"
+      ],
+      "source": {
+        "input": "closeup_fabric_zip"
+      }
+    },
+    "macro_logo": {
+      "label": "Macro of the logo",
+      "class": "macro",
+      "compatibleWith": [
+        {
+          "hasLogo": true
+        }
+      ],
+      "requiresInput": [
+        "logo_closeup"
+      ],
+      "source": {
+        "input": "logo_closeup"
+      }
+    },
+    "feature_demo": {
+      "label": "Feature demo (packed, detached hood)",
+      "class": "feature",
+      "compatibleWith": [
+        {
+          "hasFeatureDemo": true
+        }
+      ],
+      "requiresInput": [
+        "feature_demo"
+      ],
+      "source": {
+        "input": "feature_demo"
+      }
+    },
+    "color_lineup": {
+      "label": "All colors together",
+      "class": "lineup",
+      "compatibleWith": [],
+      "supported": false,
+      "unsupportedReason": "Planned for 1.2: combining several garments risks changing their colors, so it waits for the evals.",
+      "source": {
+        "input": "color_lineup"
+      }
+    }
+  },
+  "expressions": {
+    "soft_smile": {
+      "label": "Soft smile",
+      "default": true
+    },
+    "open_smile": {
+      "label": "Open smile"
+    },
+    "calm_closed_mouth": {
+      "label": "Calm, mouth closed"
+    },
+    "looking_off_camera": {
+      "label": "Looking off camera"
+    },
+    "serious_editorial": {
+      "label": "Serious (editorial)",
+      "presets": [
+        "editorial"
+      ],
+      "supported": false,
+      "unsupportedReason": "Only for an editorial preset, not part of 1.1."
+    }
+  },
+  "framings": {
+    "knee_up": {
+      "label": "Head to knee",
+      "default": true
+    },
+    "thigh_up": {
+      "label": "Head to mid-thigh"
+    },
+    "full_body": {
+      "label": "Full body"
+    },
+    "chest_up_closeup": {
+      "label": "Chest-up close-up"
+    }
+  },
+  "backdrops": {
+    "light_gray_vignette": {
+      "label": "Light gray, soft vignette",
+      "default": true,
+      "hex": "#EDEDED"
+    },
+    "pure_white": {
+      "label": "Pure white",
+      "hex": "#FFFFFF"
+    },
+    "cool_light_gray": {
+      "label": "Cool light gray",
+      "hex": "#E6E9EC"
+    },
+    "outdoor_location": {
+      "label": "Outdoor location",
+      "presets": [
+        "editorial",
+        "lifestyle"
+      ],
+      "supported": false,
+      "unsupportedReason": "Only for editorial or lifestyle presets, not part of 1.1."
+    }
+  },
+  "styling": {
+    "bottoms": "blue jeans",
+    "underlayer": "plain t-shirt",
+    "underlayerColor": {
+      "default": "white",
+      "rule": "Pick a color that contrasts with the garment (white unless the garment is white or very light, then heather gray or black) and keep it in every shot of the product."
+    },
+    "sameAcrossShots": [
+      "model identity",
+      "styling",
+      "backdrop"
+    ]
+  },
+  "inputPhotos": {
+    "optimal": 5,
+    "minimum": 3,
+    "shots": [
+      {
+        "id": "front_closed",
+        "label": "Front, closed",
+        "required": true,
+        "instructions": "Garment closed, laid flat or on a hanger, whole garment in frame, straight on."
+      },
+      {
+        "id": "back",
+        "label": "Back",
+        "required": true,
+        "instructions": "Same setup as the front, turned over."
+      },
+      {
+        "id": "closeup_fabric_zip",
+        "label": "Close-up of fabric and zipper",
+        "required": true,
+        "instructions": "Fill the frame with the fabric texture and, if it has one, the zipper and its pull. Sharp, no shadows."
+      },
+      {
+        "id": "open_lining",
+        "label": "Open, showing the lining",
+        "required": false,
+        "when": [
+          {
+            "closure": "zip"
+          },
+          {
+            "closure": "buttons"
+          }
+        ],
+        "instructions": "Open the front and spread it so the lining shows. Needed for any open pose: the lining is never invented."
+      },
+      {
+        "id": "logo_closeup",
+        "label": "Close-up of the logo",
+        "required": false,
+        "when": [
+          {
+            "hasLogo": true
+          }
+        ],
+        "instructions": "Logo or patch filling most of the frame, straight on."
+      },
+      {
+        "id": "hood",
+        "label": "Hood",
+        "required": false,
+        "when": [
+          {
+            "hasHood": true
+          }
+        ],
+        "instructions": "Hood spread out so its shape and lining show."
+      },
+      {
+        "id": "sleeve_detail",
+        "label": "Sleeve or side detail",
+        "required": false,
+        "when": [
+          {
+            "hasSleeveDetail": true
+          }
+        ],
+        "instructions": "The detail filling most of the frame."
+      },
+      {
+        "id": "feature_demo",
+        "label": "Feature demo",
+        "required": false,
+        "when": [
+          {
+            "hasFeatureDemo": true
+          }
+        ],
+        "instructions": "The garment packed into its pocket, or with the detachable part off."
+      }
+    ],
+    "lighting": [
+      "Constant artificial light: two LED lamps or panels of neutral white light (5000-5600 K) with a CRI of 90 or more, one on each side of the garment at 45 degrees. A light box works for close-ups.",
+      "Never mix lights: turn off warm bulbs and do not combine with window light.",
+      "Color reference: plain white or gray background. In the first photo of each color, put a white sheet or a gray card next to the garment.",
+      "Camera: no direct flash, no filters, no beauty or portrait mode. Lock the white balance if the phone allows it.",
+      "Quick check: compare the color on screen with the real garment. If it does not match, shoot that input photo again."
+    ],
+    "reminder": "Same lights, no window light, no filters; white or gray card in the first photo of each color."
+  },
+  "rules": {
+    "modelShotRecipe": {
+      "recipe": "img-real-model",
+      "version": "1.1.0"
+    },
+    "safePose": "front_relaxed_arms",
+    "maxSameExpressionRun": 2,
+    "cover": {
+      "facing": "front",
+      "showsFullGarment": true
+    },
+    "expressionFallbacks": [
+      "soft_smile",
+      "calm_closed_mouth",
+      "open_smile",
+      "looking_off_camera"
+    ]
+  },
+  "shotLists": {
+    "standard_9": {
+      "label": "Nine shots (designed for a hooded zip jacket)",
+      "slots": [
+        {
+          "slot": 1,
+          "cover": true,
+          "poses": [
+            "front_hands_in_pockets"
+          ],
+          "framing": "knee_up",
+          "expressions": [
+            "soft_smile"
+          ]
+        },
+        {
+          "slot": 2,
+          "poses": [
+            "open_front_show_lining"
+          ],
+          "framing": "knee_up",
+          "expressions": [
+            "open_smile",
+            "soft_smile"
+          ]
+        },
+        {
+          "slot": 3,
+          "poses": [
+            "three_quarter_hand_in_hair"
+          ],
+          "framing": "thigh_up",
+          "expressions": [
+            "soft_smile",
+            "looking_off_camera"
+          ]
+        },
+        {
+          "slot": 4,
+          "poses": [
+            "over_shoulder_closeup"
+          ],
+          "framing": "chest_up_closeup",
+          "expressions": [
+            "calm_closed_mouth"
+          ]
+        },
+        {
+          "slot": 5,
+          "poses": [
+            "hood_up_adjusting"
+          ],
+          "framing": "knee_up",
+          "expressions": [
+            "open_smile",
+            "soft_smile"
+          ]
+        },
+        {
+          "slot": 6,
+          "poses": [
+            "back_view"
+          ],
+          "framing": "knee_up",
+          "expressions": []
+        },
+        {
+          "slot": 7,
+          "poses": [
+            "side_profile_head_to_camera"
+          ],
+          "framing": "knee_up",
+          "expressions": [
+            "soft_smile",
+            "open_smile",
+            "looking_off_camera"
+          ]
+        },
+        {
+          "slot": 8,
+          "shots": [
+            "macro_zip",
+            "macro_fabric"
+          ]
+        },
+        {
+          "slot": 9,
+          "shots": [
+            "ghost_packshot_front"
+          ]
+        }
+      ],
+      "substitutions": [
+        {
+          "id": "no_hood",
+          "when": [
+            {
+              "hasHood": false
+            }
+          ],
+          "slot": 5,
+          "use": [
+            "hand_at_collar"
+          ]
+        },
+        {
+          "id": "closed_front",
+          "when": [
+            {
+              "closure": "none"
+            }
+          ],
+          "slot": 2,
+          "use": [
+            "hands_in_kangaroo_pocket"
+          ]
+        },
+        {
+          "id": "vest",
+          "when": [
+            {
+              "garmentType": "vest"
+            }
+          ],
+          "slot": 3,
+          "use": [
+            "arm_raised_sleeve_detail"
+          ]
+        },
+        {
+          "id": "male_jacket",
+          "when": [
+            {
+              "modelSex": "male",
+              "garmentType": "jacket"
+            }
+          ],
+          "slot": 3,
+          "options": [
+            "three_quarter_hand_in_hair",
+            "jacket_over_shoulder"
+          ]
+        },
+        {
+          "id": "activewear_movement",
+          "when": [
+            {
+              "isActivewear": true
+            }
+          ],
+          "slot": 7,
+          "use": [
+            "dynamic_crouch"
+          ]
+        },
+        {
+          "id": "activewear_feature",
+          "when": [
+            {
+              "isActivewear": true,
+              "hasFeatureDemo": true
+            }
+          ],
+          "insertAfter": 8,
+          "use": [
+            "feature_demo"
+          ]
+        }
+      ]
+    }
+  }
+}

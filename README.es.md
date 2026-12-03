@@ -37,8 +37,9 @@ y publícalas en tu tienda mediante un contrato abierto de MCP.
 
 Cada skill tiene tres modos: **generar** (guarda en local), **subir imágenes
 existentes** (una ruta, las últimas N de Descargas o una carpeta) y **generar y
-publicar**. Antes de publicar muestra los archivos, su orden y la portada, y espera
-tu confirmación.
+publicar**. Antes de publicar clasifica cada imagen en su toma, avisa si faltan tomas
+o hay repetidas, muestra los archivos en orden de subida con la portada primero y
+espera tu confirmación.
 
 ### Prenda a modelo: `img-real-model`
 
@@ -56,9 +57,43 @@ node renderer/cli.mjs img-real-model --json \
   --var view=front --var background=#FFFFFF
 ```
 
-Receta `img-real-model@1.0.0` · modelo: _pendiente_ · proporción `4:5` · entradas: foto
-de la prenda, referencia de la modelo.
+Receta `img-real-model@1.1.0` (sin pose produce exactamente la 1.0.0) · modelo:
+_pendiente_ · proporción `4:5` · entradas: foto de la prenda, referencia de la modelo.
 </details>
+
+#### Set completo: plan de tomas con semilla (v1.1)
+
+`img-real-model` puede planear la página completa de un producto en lugar de una sola
+foto. El agente detecta las características de la prenda (capucha, cierre, bolsillos,
+logo, ropa deportiva...), te pide confirmarlas y arma una lista de 9 tomas a partir
+del catálogo ([`recipes/catalog/shots.json`](recipes/catalog/shots.json)): poses
+etiquetadas con las prendas a las que les quedan, expresiones, encuadres, fondos,
+tomas sin modelo y el estilismo base (jeans azules y playera lisa en todas las tomas).
+
+| 1 · portada | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <img src="docs/images/placeholder-output.svg" width="80" alt="Frente (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Abierta (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Tres cuartos (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Frente relajado (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Capucha (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Espalda (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Perfil (marcador)"> | <img src="docs/images/placeholder-input.svg" width="80" alt="Detalle del cierre (marcador)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Packshot fantasma (marcador)"> |
+
+Las reglas son código con pruebas ([`renderer/shots.mjs`](renderer/shots.mjs)): la
+portada siempre es una toma de frente con la prenda completa, nunca se usa una pose
+que no le queda a la prenda, ninguna expresión aparece en más de 2 tomas seguidas, la
+misma semilla (el código de modelo) da la misma lista y, si faltan datos, se usa la
+pose segura de frente. Las prendas sin capucha, sin cierre o sin mangas reciben tomas
+sustitutas.
+
+```bash
+node renderer/plan-cli.mjs inputs --features '{"garmentType":"jacket","closure":"zip","hasHood":true}'
+node renderer/plan-cli.mjs plan --seed DEMO-01 \
+  --features '{"garmentType":"jacket","closure":"zip","hasHood":true,"hasPockets":true}'
+node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female \
+  --var model_age_group=young --var model_skin_tone=medium --var model_hair_length=long
+```
+
+**Fotos de entrada.** Lo óptimo son 5 por color y el mínimo 3 (frente cerrado,
+espalda y un detalle de la tela y el cierre). Toma las fotos con luz de 5000–5600 K y
+CRI 90+, nunca mezcles fuentes de luz, incluye una tarjeta blanca o gris y no uses
+filtros. La guía completa está en
+[`skill-src/shared/references/input-photo-guide.md`](skill-src/shared/references/input-photo-guide.md).
 
 ### Maniquí invisible: `img-floating-3d`
 
@@ -211,9 +246,10 @@ comillas y por debajo de las reglas de la prenda) y `rejected_attempt` (la image
 rechazada va al final como ejemplo de lo que hay que evitar).
 
 **Versionado.** Cualquier cambio en el texto que produce una receta sube su versión.
-Si fijas una versión, obtienes el mismo prompt byte por byte. La v1.1 agrega un
-catálogo de poses y expresiones con listas de tomas reproducibles a partir de una
-semilla, validadas con las evals antes de publicarse.
+La versión más reciente vive en `recipes/<id>.json` y las anteriores se quedan en
+[`recipes/versions/`](recipes/versions/). Si fijas una versión
+(`--recipe-version 1.0.0`, o el tercer argumento de `loadRecipeSet`), obtienes el
+mismo prompt byte por byte.
 
 ## Contrato MCP
 
@@ -227,7 +263,7 @@ la copia que traen incluida.
 ## Desarrollo
 
 ```bash
-npm test               # pruebas de paridad, del renderer y de los skills
+npm test               # pruebas de paridad, del renderer, del plan de tomas y de los skills
 npm run bundle         # copia recetas y scripts dentro de cada skill
 node evals/run.mjs --plan
 ```

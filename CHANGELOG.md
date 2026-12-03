@@ -5,6 +5,41 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-02
+
+### Added
+
+- Shot catalog `recipes/catalog/shots.json` (1.1.0) with its schema
+  (`schema/catalog.schema.json`): poses tagged with the garments they suit,
+  expressions, framings, backdrops, model-free shots, base styling, the input-photo
+  guide, the 9-shot list for a hooded zip jacket and substitutions per garment type.
+- Shot planner `renderer/shots.mjs` and its command line `fcs-plan`
+  (`renderer/plan-cli.mjs`): the cover is always a front-facing shot of the whole
+  garment, incompatible or unsupported poses are never used, no expression appears in
+  more than 2 shots in a row, the same seed gives the same list, and missing data
+  falls back to `front_relaxed_arms`. `checkShotSet` classifies a set of images
+  against a plan and reports missing, duplicate and extra shots and the upload order.
+- `img-real-model` 1.1.0: optional `pose`, `framing`, `expression`, `backdrop` and
+  `underlayer_color`. Without a pose it renders exactly 1.0.0.
+- Shared fragments 1.1.0: `posed_styling`, `pose_garment_priority` and the `pose`,
+  `framing`, `expression` and `backdrop` tables.
+- Earlier recipe versions are kept in `recipes/versions/<id>/<version>.json` and can
+  be pinned with `loadRecipeSet(id, dir, version)` or `--recipe-version`.
+- Nested template sections on different variables.
+- Skills: `img-real-model` gains a Full set mode (detect and confirm garment features,
+  plan, generate, check, publish); every skill classifies images into shots, warns
+  about missing or duplicate shots and shows the upload order (1 = cover) before
+  publishing. New references `shot-plan.md` and `input-photo-guide.md` (5 photos per
+  color optimal, 3 minimum, 5000–5600 K, CRI 90+, no mixed light, white or gray card,
+  no filters).
+- Evals: `recipeVersion` in cases, `onlyWithVariable` and `onlyWithoutVariable` in
+  checklists, judge criteria `pose_match` and `garment_unobstructed`, and a posed
+  example case.
+
+### Unchanged
+
+- Every 1.0.x recipe still renders the 127 parity fixtures byte for byte.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added

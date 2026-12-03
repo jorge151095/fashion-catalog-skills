@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/shared.schema.json",
   "kind": "fragments",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "fragments": {
     "model_description": {
       "text": "a {{model_sex}} {{model_age_group}} with {{model_skin_tone}} and {{model_hair_length}}",
@@ -26,6 +26,14 @@
     "studio_style": {
       "text": "Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric.",
       "description": "Shared photographic style."
+    },
+    "posed_styling": {
+      "text": "Under the garment the model wears blue jeans and a plain {{underlayer_color}} t-shirt; keep this styling identical in every shot of the product.",
+      "description": "Base styling from the shot catalog: same jeans and t-shirt in every shot, so only the pose and expression change. Added in 1.1.0."
+    },
+    "pose_garment_priority": {
+      "text": "The pose must never hide the zipper, logos, pockets or print. If it would hide any of them, keep the garment fully visible and simplify the pose.",
+      "description": "Garment fidelity outranks the pose: a pose is only a direction. Added in 1.1.0."
     }
   },
   "tables": {
@@ -51,6 +59,39 @@
       "front": "facing the camera, front view",
       "profile": "body in side profile with the head turned toward the camera",
       "back": "seen from behind, back view, face not visible"
+    },
+    "pose": {
+      "front_hands_in_pockets": "facing the camera, front view, with the garment closed and both hands in its pockets",
+      "front_relaxed_arms": "facing the camera, front view, with the arms relaxed at the sides",
+      "open_front_show_lining": "facing the camera, holding the garment open with both hands to show the lining and the top underneath",
+      "three_quarter_hand_in_hair": "with the body turned three-quarters and the face toward the camera, one hand in the hair and the head slightly tilted",
+      "hand_at_collar": "facing the camera, with one hand lightly at the collar or the zipper pull",
+      "hood_up_adjusting": "facing the camera, with the hood up and both hands adjusting its edge",
+      "side_profile_head_to_camera": "body in side profile with the head turned toward the camera",
+      "back_view": "seen from behind, back view, face not visible",
+      "back_look_over_shoulder": "seen from behind, looking back over the shoulder toward the camera",
+      "over_shoulder_closeup": "looking over the shoulder toward the camera, with the logo or detail on the chest or shoulder clearly visible",
+      "arm_raised_sleeve_detail": "facing the camera, with one arm extended to show the sleeve or side panel",
+      "hands_in_kangaroo_pocket": "facing the camera, front view, with both hands in the kangaroo pocket",
+      "full_body_stance": "standing with the weight on one leg",
+      "dynamic_crouch": "in a dynamic crouch, caught mid-movement"
+    },
+    "framing": {
+      "knee_up": "framed from the head to the knees",
+      "thigh_up": "framed from the head to mid-thigh",
+      "full_body": "framed full body, from head to feet",
+      "chest_up_closeup": "in a close-up from the chest up"
+    },
+    "expression": {
+      "soft_smile": "a soft, natural smile",
+      "open_smile": "an open, relaxed smile",
+      "calm_closed_mouth": "a calm expression with the mouth closed",
+      "looking_off_camera": "a relaxed expression, looking slightly away from the camera"
+    },
+    "backdrop": {
+      "light_gray_vignette": "Plain light gray studio background with a soft vignette.",
+      "pure_white": "Plain solid white (#FFFFFF) background.",
+      "cool_light_gray": "Plain cool light gray studio background."
     }
   }
 }

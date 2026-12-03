@@ -36,7 +36,8 @@ your store through an open MCP contract.
 
 Every skill has three modes: **generate** (save locally), **upload existing** (a path,
 the last N files in Downloads, or a folder) and **generate and publish**. Before
-publishing it shows the files, their order and the cover, and waits for a yes.
+publishing it classifies each image into its shot, warns about missing or duplicate
+shots, shows the files in upload order with the cover first, and waits for a yes.
 
 ### Garment to model: `img-real-model`
 
@@ -54,9 +55,42 @@ node renderer/cli.mjs img-real-model --json \
   --var view=front --var background=#FFFFFF
 ```
 
-Recipe `img-real-model@1.0.0` · model: _TBD_ · aspect ratio `4:5` · inputs: garment
-photo, model reference.
+Recipe `img-real-model@1.1.0` (without a pose it renders exactly 1.0.0) · model:
+_TBD_ · aspect ratio `4:5` · inputs: garment photo, model reference.
 </details>
+
+#### Full set: a seeded shot plan (v1.1)
+
+`img-real-model` can plan a whole product page instead of one photo. The agent
+detects the garment's features (hood, zipper, pockets, logo, activewear...), asks you
+to confirm them, and builds a 9-shot list from the shot catalog
+([`recipes/catalog/shots.json`](recipes/catalog/shots.json)): poses tagged with the
+garments they suit, expressions, framings, backdrops, model-free shots and the base
+styling (blue jeans and a plain t-shirt in every shot).
+
+| 1 · cover | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <img src="docs/images/placeholder-output.svg" width="80" alt="Front (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Open front (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Three-quarter (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Relaxed front (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Hood (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Back (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Side (placeholder)"> | <img src="docs/images/placeholder-input.svg" width="80" alt="Zip close-up (placeholder)"> | <img src="docs/images/placeholder-output.svg" width="80" alt="Ghost packshot (placeholder)"> |
+
+The rules are code with tests ([`renderer/shots.mjs`](renderer/shots.mjs)): the cover
+is always a front-facing shot of the whole garment, a pose that does not suit the
+garment is never used, no expression appears in more than 2 shots in a row, the same
+seed (the model code) gives the same list, and missing data falls back to the safe
+front pose. Garments without a hood, zipper or sleeves get substitute shots.
+
+```bash
+node renderer/plan-cli.mjs inputs --features '{"garmentType":"jacket","closure":"zip","hasHood":true}'
+node renderer/plan-cli.mjs plan --seed DEMO-01 \
+  --features '{"garmentType":"jacket","closure":"zip","hasHood":true,"hasPockets":true}'
+node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female \
+  --var model_age_group=young --var model_skin_tone=medium --var model_hair_length=long
+```
+
+**Input photos.** 5 per color is optimal, 3 the minimum (front closed, back, and a
+close-up of the fabric and zipper). Shoot under 5000–5600 K light with CRI 90+, never
+mix light sources, include a white or gray card, and do not use filters. The full
+guide is in
+[`skill-src/shared/references/input-photo-guide.md`](skill-src/shared/references/input-photo-guide.md).
 
 ### Ghost mannequin: `img-floating-3d`
 
@@ -208,9 +242,11 @@ or `natural_face`, plus the store owner's own words, quoted and ranked below the
 garment rules) and `rejected_attempt` (the rejected image goes last as an example of
 what to avoid).
 
-**Versioning.** Any change to the rendered text bumps a recipe's version. Pin a
-version and you get the same prompt, byte for byte. v1.1 adds a pose and expression
-catalog with seeded, reproducible shot lists, validated with the evals before release.
+**Versioning.** Any change to the rendered text bumps a recipe's version. The latest
+version lives in `recipes/<id>.json`; earlier ones stay in
+[`recipes/versions/`](recipes/versions/). Pin a version
+(`--recipe-version 1.0.0`, or the third argument of `loadRecipeSet`) and you get the
+same prompt, byte for byte.
 
 ## MCP contract
 
@@ -224,7 +260,7 @@ their bundled copy.
 ## Development
 
 ```bash
-npm test               # parity, renderer and skill bundle tests
+npm test               # parity, renderer, shot plan and skill bundle tests
 npm run bundle         # copy recipes and scripts into each skill folder
 node evals/run.mjs --plan
 ```

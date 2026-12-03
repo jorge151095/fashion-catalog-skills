@@ -35,7 +35,8 @@
         "background": "variable",
         "sample": "corners",
         "tolerance": 5
-      }
+      },
+      "onlyWithoutVariable": "pose"
     },
     {
       "id": "garment_color",
@@ -107,6 +108,26 @@
       "weight": 1,
       "minScore": 5,
       "required": true
+    },
+    {
+      "id": "judge_pose_match",
+      "kind": "judge",
+      "criterion": "pose_match",
+      "description": "Judge criterion pose_match (see evals/rubric/judge.md). Only for posed shots (v1.1).",
+      "weight": 2,
+      "minScore": 4,
+      "required": true,
+      "onlyWithVariable": "pose"
+    },
+    {
+      "id": "judge_garment_unobstructed",
+      "kind": "judge",
+      "criterion": "garment_unobstructed",
+      "description": "Judge criterion garment_unobstructed (see evals/rubric/judge.md). Only for posed shots (v1.1).",
+      "weight": 2,
+      "minScore": 4,
+      "required": true,
+      "onlyWithVariable": "pose"
     }
   ]
 }

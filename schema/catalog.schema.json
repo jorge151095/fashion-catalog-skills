@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fashion-catalog-skills/schema/catalog.schema.json",
+  "title": "Shot catalog",
+  "description": "recipes/catalog/shots.json: the poses, model-free shots, expressions, framings, backdrops, styling, input-photo guide and shot lists that renderer/shots.mjs plans a product's photo set from.",
+  "type": "object",
+  "required": ["kind", "version", "features", "poses", "modelFreeShots", "expressions", "framings", "backdrops", "styling", "inputPhotos", "rules", "shotLists"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "kind": { "const": "shot-catalog" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string" },
+    "features": {
+      "type": "object",
+      "description": "Garment features the agent detects in the input photos and confirms with the person.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "label", "detect"],
+        "properties": {
+          "type": { "enum": ["boolean", "enum"] },
+          "values": { "type": "array", "items": { "type": "string" } },
+          "label": { "type": "string" },
+          "detect": { "type": "string", "description": "How to recognise it in a photo." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "poses": { "type": "object", "additionalProperties": { "$ref": "#/$defs/pose" } },
+    "modelFreeShots": { "type": "object", "additionalProperties": { "$ref": "#/$defs/modelFreeShot" } },
+    "expressions": { "type": "object", "additionalProperties": { "$ref": "#/$defs/option" } },
+    "framings": { "type": "object", "additionalProperties": { "$ref": "#/$defs/option" } },
+    "backdrops": {
+      "type": "object",
+      "additionalProperties": {
+        "allOf": [{ "$ref": "#/$defs/option" }],
+        "properties": { "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "Solid color for recipes that only take a hex background." } }
+      }
+    },
+    "styling": { "type": "object" },
+    "inputPhotos": {
+      "type": "object",
+      "required": ["optimal", "minimum", "shots", "lighting", "reminder"],
+      "properties": {
+        "optimal": { "type": "integer", "minimum": 1 },
+        "minimum": { "type": "integer", "minimum": 1 },
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "required", "instructions"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "required": { "type": "boolean" },
+              "when": { "$ref": "#/$defs/conditions" },
+              "instructions": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "lighting": { "type": "array", "items": { "type": "string" } },
+        "reminder": { "type": "string" }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["modelShotRecipe", "safePose", "maxSameExpressionRun", "cover", "expressionFallbacks"],
+      "properties": {
+        "modelShotRecipe": {
+          "type": "object",
+          "required": ["recipe", "version"],
+          "properties": { "recipe": { "type": "string" }, "version": { "type": "string" } }
+        },
+        "safePose": { "type": "string" },
+        "maxSameExpressionRun": { "type": "integer", "minimum": 1 },
+        "cover": { "type": "object" },
+        "expressionFallbacks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "shotLists": { "type": "object", "additionalProperties": { "$ref": "#/$defs/shotList" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "conditions": {
+      "type": "array",
+      "description": "Any one condition may match; within a condition every key must equal the garment's feature (or modelSex). An empty list matches everything. Unknown features never match.",
+      "items": { "type": "object", "additionalProperties": { "type": ["string", "boolean"] } }
+    },
+    "support": {
+      "properties": {
+        "supported": { "type": "boolean", "description": "false keeps the entry documented but never planned." },
+        "unsupportedReason": { "type": "string" },
+        "presets": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" },
+        "default": { "type": "boolean" },
+        "hex": { "type": "string" },
+        "supported": { "type": "boolean" },
+        "unsupportedReason": { "type": "string" },
+        "presets": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "pose": {
+      "type": "object",
+      "required": ["label", "class", "facing", "showsFullGarment", "defaultFraming", "compatibleWith"],
+      "properties": {
+        "label": { "type": "string" },
+        "class": { "type": "string", "description": "Image class an agent sorts photos into (front, back, open_lining...)." },
+        "facing": { "enum": ["front", "three_quarter", "side", "back"] },
+        "showsFullGarment": { "type": "boolean" },
+        "faceVisible": { "type": "boolean" },
+        "defaultFraming": { "type": "string" },
+        "compatibleWith": { "$ref": "#/$defs/conditions" },
+        "requiresInput": { "type": "array", "items": { "type": "string" } },
+        "supported": { "type": "boolean" },
+        "unsupportedReason": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "modelFreeShot": {
+      "type": "object",
+      "required": ["label", "class", "compatibleWith", "source"],
+      "properties": {
+        "label": { "type": "string" },
+        "class": { "type": "string" },
+        "compatibleWith": { "$ref": "#/$defs/conditions" },
+        "requiresInput": { "type": "array", "items": { "type": "string" } },
+        "supported": { "type": "boolean" },
+        "unsupportedReason": { "type": "string" },
+        "source": {
+          "type": "object",
+          "description": "A recipe to generate it with, or the input photo it is.",
+          "properties": {
+            "recipe": { "type": "string" },
+            "version": { "type": "string" },
+            "variables": { "type": "object" },
+            "backdropAsBackground": { "type": "boolean" },
+            "input": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "shotList": {
+      "type": "object",
+      "required": ["label", "slots", "substitutions"],
+      "properties": {
+        "label": { "type": "string" },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slot"],
+            "properties": {
+              "slot": { "type": "integer", "minimum": 1 },
+              "cover": { "type": "boolean" },
+              "poses": { "type": "array", "items": { "type": "string" }, "description": "Pose options; the seed picks among the compatible ones." },
+              "shots": { "type": "array", "items": { "type": "string" }, "description": "Model-free shot options." },
+              "framing": { "type": "string" },
+              "expressions": { "type": "array", "items": { "type": "string" }, "description": "Expression options; the first is the recommended one." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "substitutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "when"],
+            "properties": {
+              "id": { "type": "string" },
+              "when": { "$ref": "#/$defs/conditions" },
+              "slot": { "type": "integer" },
+              "insertAfter": { "type": "integer" },
+              "use": { "type": "array", "items": { "type": "string" } },
+              "options": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

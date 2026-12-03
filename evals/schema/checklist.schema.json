@@ -27,6 +27,8 @@
         "description": { "type": "string" },
         "weight": { "type": "number", "minimum": 0 },
         "required": { "type": "boolean", "description": "A failed required check fails the image whatever the score." },
+        "onlyWithVariable": { "type": "string", "description": "Run the check only when the case sets this variable (e.g. pose)." },
+        "onlyWithoutVariable": { "type": "string", "description": "Run the check only when the case does not set this variable." },
         "params": { "type": "object" }
       },
       "allOf": [

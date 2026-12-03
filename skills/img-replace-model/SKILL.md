@@ -70,8 +70,9 @@ the new head the same size as the old one. On a rejection, retry with `--adjust`
 ## Publish
 
 With a store MCP connected, follow `references/publish-to-store.md`: find the product
-by model code or barcode, pick the color group, show the ordered list with the cover
-and the `replace` or `append` mode, wait for a yes, upload each file to its signed URL
+by model code or barcode, pick the color group, classify every image into its shot
+and order it from the shot plan (`references/shot-plan.md`), show the ordered list
+with the cover, what you detected in each image and the `replace` or `append` mode, wait for a yes, upload each file to its signed URL
 with `curl`, then attach them in order.
 
 Without a store MCP, stop after saving and tell the person where the files are.

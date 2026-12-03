@@ -1,16 +1,41 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { renderPrompt, validateRecipe, RecipeError } from "../renderer/index.mjs";
-import { listRecipeIds, loadRecipeSet } from "../renderer/load.mjs";
+import { listRecipeIds, listRecipeVersions, loadRecipeSet } from "../renderer/load.mjs";
 
 const model = { model_sex: "female", model_age_group: "young", model_skin_tone: "medium", model_hair_length: "long" };
 
-test("every recipe passes validation", async () => {
+test("every recipe version passes validation", async () => {
   for (const id of await listRecipeIds()) {
-    const { recipe, fragments } = await loadRecipeSet(id);
-    assert.deepEqual(validateRecipe(recipe, fragments), [], id);
-    assert.equal(recipe.id, id, "file name must match id");
+    for (const version of await listRecipeVersions(id)) {
+      const { recipe, fragments } = await loadRecipeSet(id, undefined, version);
+      assert.deepEqual(validateRecipe(recipe, fragments), [], `${id}@${version}`);
+      assert.equal(recipe.id, id, "file name must match id");
+      assert.equal(recipe.version, version);
+    }
   }
+});
+
+test("versions: latest by default, earlier ones pinned, unknown ones refused", async () => {
+  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0"]);
+  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.1.0");
+  const old = await loadRecipeSet("img-real-model", undefined, "1.0.0");
+  assert.equal(old.recipe.variables.pose, undefined);
+  await assert.rejects(loadRecipeSet("img-real-model", undefined, "0.9.0"), /no version 0.9.0/);
+  const posed = renderPrompt(await loadRecipeSet("img-real-model"), {
+    variables: { ...model, pose: "back_view" }
+  });
+  assert.ok(posed.prompt.includes("seen from behind, back view, face not visible, framed from the head to the knees."));
+  assert.ok(!posed.prompt.includes("smile"), "no expression on a back view");
+  assert.ok(posed.prompt.includes("Plain light gray studio background with a soft vignette."));
+  assert.throws(() => renderPrompt(old, { variables: { ...model, pose: "back_view" } }), /no variable "pose"/);
+});
+
+test("nested sections on different variables", async () => {
+  const set = await loadRecipeSet("img-real-model");
+  const withExpr = renderPrompt(set, { variables: { ...model, pose: "front_relaxed_arms", expression: "open_smile" } }).prompt;
+  assert.ok(withExpr.includes("framed from the head to the knees, with an open, relaxed smile (take the expression"));
+  assert.ok(!withExpr.includes("{{"), "no unresolved tags");
 });
 
 test("returns params, models and image order", async () => {

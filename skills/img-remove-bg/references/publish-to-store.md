@@ -22,15 +22,21 @@ The files come from one of three places:
 `scripts/list-images.mjs` lives in this skill's folder. Add `--json` to get each
 file's content type, byte size, sha256 and pixel size for the upload calls.
 
-**Order for a freshly generated set.** Unless the person says otherwise:
+**Classify and order.** Look at every image, generated or uploaded, assign its shot
+class (`front`, `open_lining`, `three_quarter`, `closeup`, `hood`, `back`, `profile`,
+`sleeve_detail`, `full_body`, `movement`, `macro`, `packshot`, `feature`) and tell the
+person what you detected in each one. Then decide the order from the shot plan, as
+`references/shot-plan.md` explains:
 
-1. Model photo, front view (the cover).
-2. Model photo, profile view.
-3. Model photo, back view.
-4. Ghost-mannequin front, then back.
-5. Clean-background photos.
+- If a plan exists for this product and color (or you can build one from the confirmed
+  garment features and the model code as seed), run `node scripts/plan.mjs check` and
+  use its order. Warn about every missing shot and every duplicate, and let the person
+  decide before publishing.
+- Without a plan, order by class: front (the cover), open lining, three-quarter,
+  close-up, hood, back, profile, other model shots, macros, packshots.
 
-Leave out views that were not generated.
+The cover (position 1) must be a front view that shows the whole garment. If no image
+qualifies, say so before publishing.
 
 Recolored photos (`img-recolor`) show another color, so they never join this set:
 they go to the color group of their target color, as a set of their own.
@@ -51,7 +57,8 @@ ask. Never guess a color from the image.
 Before uploading anything, show the person:
 
 - product (model code and title) and color group,
-- the numbered list of files with the cover marked (the list-images table),
+- the numbered list of files with the cover marked and the shot detected in each,
+- any missing or duplicate shots from the check,
 - the mode: `replace` (the color group's gallery becomes exactly this list) or
   `append` (added after the current images). Ask which one; there is no default.
 - how many images the color group has now (from `find_product`).

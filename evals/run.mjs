@@ -85,7 +85,7 @@ async function judge() {
 async function plan(cases) {
   const out = [];
   for (const c of cases) {
-    const set = await loadRecipeSet(c.recipeId);
+    const set = await loadRecipeSet(c.recipeId, undefined, c.recipeVersion);
     const rendered = renderPrompt(set, { variant: c.variant, variables: c.variables, modifiers: c.modifiers });
     const providers = c.providers ?? Object.keys(rendered.models).filter((k) => k !== "default");
     out.push({
@@ -112,6 +112,11 @@ async function run(runId, cases) {
       const image = path.join(caseDir, name);
       const checks = {};
       for (const check of checklist.checks) {
+        const has = (name) => c.variables?.[name] !== undefined;
+        if ((check.onlyWithVariable && !has(check.onlyWithVariable)) || (check.onlyWithoutVariable && has(check.onlyWithoutVariable))) {
+          checks[check.id] = { status: "skipped", detail: "does not apply to this case" };
+          continue;
+        }
         checks[check.id] = check.kind === "auto"
           ? await (AUTO[check.id] ?? (async () => ({ status: "not_implemented" })))({ image, params: check.params ?? {}, inputs: c.inputs, testCase: c })
           : await judge({ image, check, testCase: c });

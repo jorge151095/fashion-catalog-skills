@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/case.schema.json",
+  "id": "example-hooded-zip-back-v1-1",
+  "recipeId": "img-real-model",
+  "recipeVersion": "1.1.0",
+  "variables": {
+    "model_sex": "female",
+    "model_age_group": "young",
+    "model_skin_tone": "medium",
+    "model_hair_length": "long",
+    "pose": "back_view",
+    "framing": "knee_up"
+  },
+  "inputs": {
+    "garment": "evals/inputs/PLACEHOLDER-hooded-zip-jacket-back.jpg",
+    "model_reference": "evals/inputs/PLACEHOLDER-model-female-young-medium-long.png"
+  },
+  "garmentHex": "#2F3B4C",
+  "garment": {
+    "category": "hooded zip jacket",
+    "hasHood": true,
+    "hasZipper": true,
+    "hasLogo": false,
+    "pockets": 2,
+    "notes": "Placeholder case: replace the inputs with your own photos. Copy it with recipeVersion 1.0.0 and view=back instead of pose to compare v1.0 and v1.1."
+  },
+  "providers": [
+    "google",
+    "openai"
+  ],
+  "samples": 3
+}

@@ -23,3 +23,9 @@ person can generate in the Gemini app, then continue with the upload mode
 
 Render prompts with `node skills/<name>/scripts/render.mjs <recipe-id> --json`. Use
 the rendered prompt exactly as it is.
+
+For a full product page, `img-real-model` plans a seeded list of shots with
+`node skills/img-real-model/scripts/plan.mjs plan --seed <model code> --features '<json>'`.
+Confirm the detected garment features with the person first, and show the upload
+order (1 = cover) before publishing. See `references/shot-plan.md` and
+`references/input-photo-guide.md` in each skill.

@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/recipe.schema.json",
   "id": "img-real-model",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Garment to model photo",
-  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment.",
+  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment. Since 1.1.0 it takes a pose, framing, expression, backdrop and styling from the shot catalog; without a pose it renders exactly the 1.0.0 prompt.",
   "inputs": {
     "images": [
       {
@@ -21,47 +21,128 @@
   "variables": {
     "model_sex": {
       "type": "enum",
-      "values": ["female", "male"],
+      "values": [
+        "female",
+        "male"
+      ],
       "table": "model_sex",
       "required": true,
       "description": "Sex of the fictional model."
     },
     "model_age_group": {
       "type": "enum",
-      "values": ["young", "adult"],
+      "values": [
+        "young",
+        "adult"
+      ],
       "table": "model_age_group",
       "required": true,
       "description": "young = early twenties, adult = thirties."
     },
     "model_skin_tone": {
       "type": "enum",
-      "values": ["light", "medium", "tan", "dark"],
+      "values": [
+        "light",
+        "medium",
+        "tan",
+        "dark"
+      ],
       "table": "model_skin_tone",
       "required": true,
       "description": "Skin tone of the fictional model."
     },
     "model_hair_length": {
       "type": "enum",
-      "values": ["short", "long"],
+      "values": [
+        "short",
+        "long"
+      ],
       "table": "model_hair_length",
       "required": true,
       "description": "Hair length of the fictional model."
     },
     "view": {
       "type": "enum",
-      "values": ["front", "profile", "back"],
+      "values": [
+        "front",
+        "profile",
+        "back"
+      ],
       "table": "view",
       "default": "front",
-      "description": "Camera view of the model."
+      "description": "Camera view of the model. Used only when no pose is given (1.0.0 behaviour); a pose sets its own view."
     },
     "background": {
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$",
       "default": "#FFFFFF",
-      "description": "Solid background color as a 6-digit hex."
+      "description": "Solid background color as a 6-digit hex. Used only when no pose is given; with a pose, `backdrop` applies."
+    },
+    "pose": {
+      "type": "enum",
+      "values": [
+        "front_hands_in_pockets",
+        "front_relaxed_arms",
+        "open_front_show_lining",
+        "three_quarter_hand_in_hair",
+        "hand_at_collar",
+        "hood_up_adjusting",
+        "side_profile_head_to_camera",
+        "back_view",
+        "back_look_over_shoulder",
+        "over_shoulder_closeup",
+        "arm_raised_sleeve_detail",
+        "hands_in_kangaroo_pocket",
+        "full_body_stance",
+        "dynamic_crouch"
+      ],
+      "table": "pose",
+      "description": "Pose from the shot catalog (recipes/catalog/shots.json). Check garment compatibility with the shot planner before using one. Omit for the 1.0.0 prompt."
+    },
+    "framing": {
+      "type": "enum",
+      "values": [
+        "knee_up",
+        "thigh_up",
+        "full_body",
+        "chest_up_closeup"
+      ],
+      "table": "framing",
+      "default": "knee_up",
+      "description": "Framing of a posed shot."
+    },
+    "expression": {
+      "type": "enum",
+      "values": [
+        "soft_smile",
+        "open_smile",
+        "calm_closed_mouth",
+        "looking_off_camera"
+      ],
+      "table": "expression",
+      "description": "Expression of a posed shot. Omit for shots where the face is not visible, such as back_view."
+    },
+    "backdrop": {
+      "type": "enum",
+      "values": [
+        "light_gray_vignette",
+        "pure_white",
+        "cool_light_gray"
+      ],
+      "table": "backdrop",
+      "default": "light_gray_vignette",
+      "description": "Background of a posed shot. Keep it the same in every shot of a product."
+    },
+    "underlayer_color": {
+      "type": "string",
+      "normalize": "collapse_whitespace",
+      "maxLength": 30,
+      "pattern": "^[A-Za-z][A-Za-z -]*$",
+      "default": "white",
+      "description": "Color of the plain t-shirt under the garment, in plain words (e.g. white, heather gray). Pick one that contrasts with the garment and keep it in every shot."
     }
   },
-  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{view}}, full upper body, standing naturally. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} Plain solid {{background}} background. {{>garment_fidelity_rules}} {{>studio_style}}",
+  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{#pose}}{{pose}}, {{framing}}{{#expression}}, with {{expression}} (take the expression from this description, not from the second image){{/expression}}{{/pose}}{{^pose}}{{view}}, full upper body, standing naturally{{/pose}}. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} {{#pose}}{{>posed_styling}} {{>pose_garment_priority}} {{backdrop}}{{/pose}}{{^pose}}Plain solid {{background}} background.{{/pose}} {{>garment_fidelity_rules}} {{>studio_style}}",
   "params": {
     "aspectRatio": "4:5",
     "size": "auto"
@@ -71,20 +152,41 @@
     "google": {
       "model": "gemini-3.1-flash-image",
       "label": "Nano Banana (Gemini Flash Image)",
-      "access": ["api", "gemini-app"]
+      "access": [
+        "api",
+        "gemini-app"
+      ]
     },
     "openai": {
       "model": "gpt-image-2",
       "label": "gpt-image-2",
-      "access": ["codex-chatgpt-plan", "chatgpt-app", "api"]
+      "access": [
+        "codex-chatgpt-plan",
+        "chatgpt-app",
+        "api"
+      ]
     }
   },
-  "modifiers": ["adjustments", "rejected_attempt"],
+  "modifiers": [
+    "adjustments",
+    "rejected_attempt"
+  ],
   "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-02",
+      "changes": [
+        "Add optional pose, framing, expression, backdrop and underlayer_color variables from the shot catalog.",
+        "Posed shots add the base styling (blue jeans, plain t-shirt) and a rule that the pose never hides the zipper, logos, pockets or print.",
+        "Without a pose the prompt is byte-identical to 1.0.0."
+      ]
+    },
     {
       "version": "1.0.0",
       "date": "2026-11-30",
-      "changes": ["Initial recipe. Renders the same prompt text as the production builder it was copied from."]
+      "changes": [
+        "Initial recipe. Renders the same prompt text as the production builder it was copied from."
+      ]
     }
   ]
 }

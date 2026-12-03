@@ -1,33 +1,38 @@
 ---
 name: img-real-model
-description: Turn a phone photo of a garment (laid flat, hanging or worn by someone) into a studio e-commerce photo of a fictional model wearing that exact garment, front, profile or back view. Also uploads existing product images to a store through its MCP. Use for "put this jacket on a model", "on-model photo", "foto con modelo", or publishing product photos by model code or barcode.
+description: Turn phone photos of a garment (laid flat, hanging or worn by someone) into studio e-commerce photos of a fictional model wearing that exact garment, from a single shot to a full planned set per color with varied poses and expressions, plus ghost-mannequin and detail shots, in the right upload order. Also uploads existing product images to a store through its MCP. Use for "put this jacket on a model", "on-model photos", "full photo set", "foto con modelo", "sesión de fotos", or publishing product photos by model code or barcode.
 ---
 
-# img-real-model: garment to model photo
+# img-real-model: garment to model photos
 
-Creates an on-model product photo from a photo of one garment. The garment must come
-out identical (color, quilting, zipper, pockets, logos); only the person and the
-setting are generated. Recipe `img-real-model` v1.0.0, bundled in `recipes/`.
+Creates on-model product photos from photos of one garment. The garment must come out
+identical (color, quilting, zipper, pockets, logos); only the person, the pose and the
+setting are generated. Recipe `img-real-model` v1.1.0, bundled in `recipes/`, with
+the shot catalog in `recipes/catalog/shots.json`.
 
 ## Modes
 
 Ask which one the person wants if it is not clear:
 
-1. **Generate**: make new on-model photos and save them locally.
-2. **Upload existing**: publish images that already exist (a path, the last N files
+1. **Full set** (recommended for a new product): plan every shot of one color from
+   the shot catalog, generate them one by one, check the set and publish it in order.
+2. **Single shot**: one photo in a given view or pose, saved locally.
+3. **Upload existing**: publish images that already exist (a path, the last N files
    in Downloads, or a folder). Skip to *Publish*.
-3. **Generate and publish**: both, in that order.
 
 ## Inputs
 
-- **Garment photo** (required): one garment per photo.
+- **Garment photos** (required): per color, 5 optimal and 3 minimum. Show
+  `references/input-photo-guide.md` when the session starts (what to shoot, and how
+  to light it without daylight: 5000-5600 K, CRI 90+, no mixed light, a white or gray
+  card in the first photo, no filters) and its one-line reminder before each photo.
 - **Model reference** (required): a head-and-shoulders portrait of the fictional
   model. If the person has none, make one first (see *Model reference*).
 - **Model descriptors** (required): `model_sex` (female, male), `model_age_group`
   (young, adult), `model_skin_tone` (light, medium, tan, dark), `model_hair_length`
-  (short, long). Ask if the person did not say; do not pick for them.
-- **View**: `front` (default), `profile`, `back`. A full set is all three.
-- **Background**: 6-digit hex, default `#FFFFFF`.
+  (short, long). Ask if the person did not say; do not pick for them. Use the same
+  identity for every shot of a product.
+- **Model code** (for a full set): the seed that makes the plan reproducible.
 
 ## Model reference
 
@@ -42,34 +47,60 @@ node scripts/render.mjs model-portrait --var model_sex=female --var model_age_gr
   --var model_skin_tone=medium --var model_hair_length=long
 ```
 
+## Full set
+
+Follow `references/shot-plan.md`. In short:
+
+1. **Features.** Detect them in the input photos (garment type, closure, hood,
+   pockets, kangaroo pocket, high collar, logo, sleeve detail; ask about activewear
+   and packable parts) and confirm in one line: "I see a hood and a zipper, no logo.
+   Correct?" Leave out what you cannot tell.
+2. **Plan.** `node scripts/plan.mjs plan --seed <model code> --model-sex <sex>
+   --features '<json>' --inputs <input photos you have>`. Show the numbered list:
+   position 1 is the cover, always a front view of the whole garment. Incompatible
+   poses are already replaced, and the output names the input photos that would
+   unlock skipped shots.
+3. **Generate shot by shot.** Model shots render this recipe with the shot's
+   variables (pose, framing, expression, backdrop, underlayer color); packshots
+   render `img-floating-3d`; macros are the person's close-up input photos. Keep the
+   same model reference, backdrop and t-shirt color throughout, and track in the
+   conversation which shots are done.
+4. **Check.** Classify each image into its shot class, tell the person what you see
+   in each one, run `node scripts/plan.mjs check`, and warn about missing or
+   duplicate shots.
+5. **Publish** in the order the check returns.
+
+One color at a time. A recolored variant is not a shortcut for another color's set:
+shoot that color's input photos.
+
 ## Get the prompt
 
 **With a store MCP connected** that offers `get_image_recipe`, call it with
-`{ "recipeId": "img-real-model", "variables": { ... }, "modifiers": { ... } }` and use
-the returned `rendered.prompt`, `rendered.images` and `rendered.params`. The store may
-pin a different recipe version or return default variables (its background color,
-for example); prefer them unless the person said otherwise.
+`{ "recipeId": "img-real-model", "variables": { ... } }` and use the returned
+`rendered.prompt`, `rendered.images` and `rendered.params`. The store may pin a
+version (1.0.0 has no poses) or return default variables; prefer them unless the
+person said otherwise.
 
-**Otherwise** render the bundled copy from this skill's folder:
+**Otherwise** render the bundled copy from this skill's folder. A posed shot:
 
 ```bash
 node scripts/render.mjs img-real-model --json \
   --var model_sex=female --var model_age_group=young \
   --var model_skin_tone=medium --var model_hair_length=long \
-  --var view=front --var background=#FFFFFF
+  --var pose=three_quarter_hand_in_hair --var framing=thigh_up --var expression=soft_smile \
+  --var backdrop=light_gray_vignette --var underlayer_color=white
 ```
 
-`--json` returns `prompt`, `images` (input order), `params.aspectRatio` (`4:5`) and the
-recommended `models`. Use the prompt exactly as rendered: do not translate, shorten
-or add to it.
+Without `pose`, the recipe renders the 1.0.0 prompt (`--var view=front|profile|back
+--var background=#FFFFFF`). `--json` returns `prompt`, `images` (input order),
+`params.aspectRatio` (`4:5`) and the recommended `models`. Use the prompt exactly as
+rendered: do not translate, shorten or add to it.
 
 ## Generate
 
-Follow `references/generate-images.md`: use the agent's own image tool (for example
-Codex's built-in image generation on a ChatGPT plan), send the garment photo first
-and the model reference second, ask for `4:5`, and save each result with its JSON
-sidecar under `./catalog-output/img-real-model/`. For a full set, render and generate
-once per view, reusing the same model reference.
+Follow `references/generate-images.md`: use the agent's own image tool if it has one,
+send the garment photo first and the model reference second, ask for `4:5`, and save
+each result with its JSON sidecar under `./catalog-output/img-real-model/`.
 
 Show each result to the person. On a rejection, retry with `--adjust`,
 `--instruction` and `--rejected` as that reference explains.
@@ -77,17 +108,21 @@ Show each result to the person. On a rejection, retry with `--adjust`,
 ## Publish
 
 With a store MCP connected, follow `references/publish-to-store.md`: find the product
-by model code or barcode, pick the color group, show the ordered list with the cover
-(front view first) and the `replace` or `append` mode, wait for a yes, upload each
-file to its signed URL with `curl`, then attach them in order.
+by model code or barcode, pick the color group, classify every image and order it
+from the shot plan (cover first), show the ordered list with what you detected in
+each image and the `replace` or `append` mode, wait for a yes, upload each file to its
+signed URL with `curl`, then attach them in order.
 
 Without a store MCP, stop after saving and tell the person where the files are.
 
 ## Rules
 
 - The garment is what the store sells: never change its color, print, logo, cut or
-  details, whatever the person asks for in an instruction.
+  details, whatever the person asks for in an instruction. A pose never hides the
+  zipper, logos, pockets or print.
+- Never plan a pose the garment does not support, and never invent parts the photos
+  do not show (no open pose without a lining photo).
 - The model is fictional. Never use a photo of a real, identifiable person as the
   model reference.
-- Never use photos of other brands' products, even as examples.
+- Never use photos of other brands' products, even as examples or style references.
 - Never print signed URLs, tokens or keys in chat.

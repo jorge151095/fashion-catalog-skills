@@ -30,6 +30,8 @@ criteria that apply to a recipe and the minimum score for each.
 | `framing_preserved` | Shape, position and framing unchanged from the input. | Garment reshaped, moved or recropped. |
 | `seam_free_swap` | The new head joins the neck and collar with no visible edge, lighting matches. | Visible seam, mismatched light or head size. |
 | `recolor_target_only` | Only the target garment changed, to the target color; shadows, folds, texture, quilting, zippers, trims, logos, the person and the background are unchanged. | Wrong garment recolored, details recolored, or the color spilled onto skin or background. |
+| `pose_match` | The pose, framing and expression match the shot that was asked for (for example back view framed head to knees). | A different pose, framing or expression. |
+| `garment_unobstructed` | Hands, arms and hair leave the zipper, logos, pockets and print fully visible. | The pose hides a key garment detail. |
 | `no_text` | No text, watermark or props added. | Text, watermark or props present. |
 
 ## Output format

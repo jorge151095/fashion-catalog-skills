@@ -13,6 +13,7 @@ const USAGE = `Usage: render <recipe-id> [options]
 
 Options:
   --variant <name>        Recipe variant (e.g. full-swap, masked-face)
+  --recipe-version <x.y.z> Pin an earlier recipe version (default: latest)
   --var <key=value>       Variable, repeatable (e.g. --var view=back)
   --adjust <a,b,...>      Adjustments for a retry (keep_garment, cleaner_background,
                           natural_face, keep_color)
@@ -35,6 +36,7 @@ function parse(argv) {
     };
     switch (arg) {
       case "--variant": opts.variant = next(); break;
+      case "--recipe-version": opts.version = next(); break;
       case "--var": {
         const pair = next();
         const eq = pair.indexOf("=");
@@ -72,7 +74,7 @@ async function main() {
     process.exitCode = 2;
     return;
   }
-  const set = await loadRecipeSet(opts.id, dir);
+  const set = await loadRecipeSet(opts.id, dir, opts.version);
   if (opts.describe) {
     const { recipe } = set;
     const out = {
