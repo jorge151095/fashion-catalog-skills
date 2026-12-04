@@ -407,3 +407,23 @@ test("readClassification accepts the schema's shape and nothing else", () => {
   ];
   for (const value of bad) assert.throws(() => readClassification(catalog, value), PlanError, JSON.stringify(value).slice(0, 60));
 });
+
+test("shots.d.ts unions match the catalog", async () => {
+  const dts = await readText(new URL("../renderer/shots.d.ts", import.meta.url), "utf8");
+  const union = (name) => {
+    const match = dts.match(new RegExp(`export type ${name} =([^;]+);`));
+    assert.ok(match, name);
+    return [...match[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]).sort();
+  };
+  const sorted = (list) => [...list].sort();
+  assert.deepEqual(union("PhotoKind"), sorted(photoKinds(catalog)));
+  assert.deepEqual(union("PoseId"), sorted(Object.keys(catalog.poses)));
+  assert.deepEqual(union("Framing"), sorted(Object.keys(catalog.framings)));
+  assert.deepEqual(union("Expression"), sorted(Object.keys(catalog.expressions)));
+  assert.deepEqual(union("ModelFreeShotId"), sorted(Object.keys(catalog.modelFreeShots)));
+  assert.deepEqual(union("GarmentType"), sorted(catalog.features.garmentType.values));
+  assert.deepEqual(union("Closure"), sorted(catalog.features.closure.values));
+  for (const key of Object.keys(catalog.features)) assert.ok(dts.includes(`  ${key}?:`), key);
+  const shots = await import("../renderer/shots.mjs");
+  for (const name of Object.keys(shots)) assert.ok(new RegExp(`export (function|class|const) ${name}\\b`).test(dts), `${name} is typed`);
+});

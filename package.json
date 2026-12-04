@@ -22,7 +22,10 @@
       "default": "./renderer/index.mjs"
     },
     "./load": "./renderer/load.mjs",
-    "./shots": "./renderer/shots.mjs",
+    "./shots": {
+      "types": "./renderer/shots.d.ts",
+      "default": "./renderer/shots.mjs"
+    },
     "./recipes/*": "./recipes/*",
     "./schema/*": "./schema/*",
     "./package.json": "./package.json"

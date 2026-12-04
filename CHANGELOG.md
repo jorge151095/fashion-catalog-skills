@@ -19,6 +19,10 @@ versions: [Semantic Versioning](https://semver.org/).
   classified photo gives one pose, deterministic, compatible with the garment,
   preferring poses the product does not use yet, falling back to the safe pose.
   Close-ups of fabric or zipper and feature demos return `modelShot: false`.
+- TypeScript types for `./shots` (`renderer/shots.d.ts`): `ChoosePoseResult`
+  (`ModelShotChoice | NoModelShotChoice`), `ClassifyPhotoOutput`, `Classification`,
+  `ShotCatalog`, `ShotPlan` and the catalog id unions, checked against the catalog by
+  a test.
 - Shot catalog 1.2.0: each input photo kind has a `detect` hint, `modelShot`, its
   candidate `poses` in preference tiers, `implies` and `useAs`.
 - MCP contract 1.1: optional `poses` on `attach_product_images` and `pose` on every
