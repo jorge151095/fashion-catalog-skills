@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
  * (the portrait for model shots, the ghost mannequin for packshots).
  */
 export const SKILLS = {
-  "img-real-model": ["img-real-model", "model-portrait", "img-floating-3d"],
+  "img-real-model": ["img-real-model", "model-portrait", "img-floating-3d", "classify-photo"],
   "img-floating-3d": ["img-floating-3d"],
   "img-replace-model": ["img-replace-model", "model-portrait"],
   "img-remove-bg": ["img-remove-bg"],

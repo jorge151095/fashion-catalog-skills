@@ -47,19 +47,34 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "label", "required", "instructions"],
+            "required": ["id", "label", "required", "instructions", "detect", "modelShot"],
             "properties": {
               "id": { "type": "string" },
               "label": { "type": "string" },
               "required": { "type": "boolean" },
               "when": { "$ref": "#/$defs/conditions" },
-              "instructions": { "type": "string" }
+              "instructions": { "type": "string" },
+              "detect": { "type": "string", "description": "How to recognise this kind of photo; the classify-photo recipe uses it." },
+              "modelShot": { "type": "boolean", "description": "False when the photo cannot become a model shot because the whole garment is not visible; it is published as it is." },
+              "poses": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Candidate poses for a model shot made from this photo, in preference tiers.",
+                "items": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+              },
+              "useAs": { "type": "string", "description": "Model-free shot this photo is published as when modelShot is false." },
+              "implies": {
+                "type": "object",
+                "description": "Features this photo proves; choosePose uses them only when the caller does not know them.",
+                "additionalProperties": { "type": ["string", "boolean"] }
+              }
             },
             "additionalProperties": false
           }
         },
         "lighting": { "type": "array", "items": { "type": "string" } },
-        "reminder": { "type": "string" }
+        "reminder": { "type": "string" },
+        "choosePoseNote": { "type": "string" }
       }
     },
     "rules": {

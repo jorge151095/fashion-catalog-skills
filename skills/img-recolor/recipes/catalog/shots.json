@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/catalog.schema.json",
   "kind": "shot-catalog",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Shots, poses, expressions, framings, backdrops, base styling, the input-photo guide and the shot lists the planner (renderer/shots.mjs) builds a product's photo set from. Keys are English; labels are for people.",
   "features": {
     "garmentType": {
@@ -417,19 +417,47 @@
         "id": "front_closed",
         "label": "Front, closed",
         "required": true,
-        "instructions": "Garment closed, laid flat or on a hanger, whole garment in frame, straight on."
+        "instructions": "Garment closed, laid flat or on a hanger, whole garment in frame, straight on.",
+        "detect": "The whole garment seen from the front, closed.",
+        "modelShot": true,
+        "poses": [
+          [
+            "front_hands_in_pockets",
+            "hands_in_kangaroo_pocket",
+            "hand_at_collar"
+          ],
+          [
+            "front_relaxed_arms",
+            "full_body_stance"
+          ],
+          [
+            "three_quarter_hand_in_hair",
+            "side_profile_head_to_camera"
+          ]
+        ]
       },
       {
         "id": "back",
         "label": "Back",
         "required": true,
-        "instructions": "Same setup as the front, turned over."
+        "instructions": "Same setup as the front, turned over.",
+        "detect": "The whole garment seen from the back.",
+        "modelShot": true,
+        "poses": [
+          [
+            "back_view",
+            "back_look_over_shoulder"
+          ]
+        ]
       },
       {
         "id": "closeup_fabric_zip",
         "label": "Close-up of fabric and zipper",
         "required": true,
-        "instructions": "Fill the frame with the fabric texture and, if it has one, the zipper and its pull. Sharp, no shadows."
+        "instructions": "Fill the frame with the fabric texture and, if it has one, the zipper and its pull. Sharp, no shadows.",
+        "detect": "A close-up that fills the frame with fabric texture or the zipper; the whole garment is not visible.",
+        "modelShot": false,
+        "useAs": "macro_zip"
       },
       {
         "id": "open_lining",
@@ -443,7 +471,17 @@
             "closure": "buttons"
           }
         ],
-        "instructions": "Open the front and spread it so the lining shows. Needed for any open pose: the lining is never invented."
+        "instructions": "Open the front and spread it so the lining shows. Needed for any open pose: the lining is never invented.",
+        "detect": "The garment open with its lining showing.",
+        "modelShot": true,
+        "poses": [
+          [
+            "open_front_show_lining"
+          ]
+        ],
+        "implies": {
+          "closure": "zip"
+        }
       },
       {
         "id": "logo_closeup",
@@ -454,7 +492,17 @@
             "hasLogo": true
           }
         ],
-        "instructions": "Logo or patch filling most of the frame, straight on."
+        "instructions": "Logo or patch filling most of the frame, straight on.",
+        "detect": "A logo, patch or chest detail filling most of the frame.",
+        "modelShot": true,
+        "poses": [
+          [
+            "over_shoulder_closeup"
+          ]
+        ],
+        "implies": {
+          "hasLogo": true
+        }
       },
       {
         "id": "hood",
@@ -465,7 +513,17 @@
             "hasHood": true
           }
         ],
-        "instructions": "Hood spread out so its shape and lining show."
+        "instructions": "Hood spread out so its shape and lining show.",
+        "detect": "The hood spread out or up, as the main subject.",
+        "modelShot": true,
+        "poses": [
+          [
+            "hood_up_adjusting"
+          ]
+        ],
+        "implies": {
+          "hasHood": true
+        }
       },
       {
         "id": "sleeve_detail",
@@ -476,7 +534,17 @@
             "hasSleeveDetail": true
           }
         ],
-        "instructions": "The detail filling most of the frame."
+        "instructions": "The detail filling most of the frame.",
+        "detect": "A sleeve or side detail filling most of the frame.",
+        "modelShot": true,
+        "poses": [
+          [
+            "arm_raised_sleeve_detail"
+          ]
+        ],
+        "implies": {
+          "hasSleeveDetail": true
+        }
       },
       {
         "id": "feature_demo",
@@ -487,7 +555,10 @@
             "hasFeatureDemo": true
           }
         ],
-        "instructions": "The garment packed into its pocket, or with the detachable part off."
+        "instructions": "The garment packed into its pocket, or with the detachable part off.",
+        "detect": "The garment packed into its own pocket, or with a detachable part removed.",
+        "modelShot": false,
+        "useAs": "feature_demo"
       }
     ],
     "lighting": [
@@ -497,12 +568,13 @@
       "Camera: no direct flash, no filters, no beauty or portrait mode. Lock the white balance if the phone allows it.",
       "Quick check: compare the color on screen with the real garment. If it does not match, shoot that input photo again."
     ],
-    "reminder": "Same lights, no window light, no filters; white or gray card in the first photo of each color."
+    "reminder": "Same lights, no window light, no filters; white or gray card in the first photo of each color.",
+    "choosePoseNote": "choosePose maps a classified photo to a pose: `poses` lists candidates in preference tiers; `implies` fills features the photo itself proves when they are unknown; `modelShot: false` photos are published as they are (`useAs`), never turned into a model shot, because the whole garment is not visible."
   },
   "rules": {
     "modelShotRecipe": {
       "recipe": "img-real-model",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "safePose": "front_relaxed_arms",
     "maxSameExpressionRun": 2,

@@ -17,8 +17,8 @@ test("every recipe version passes validation", async () => {
 });
 
 test("versions: latest by default, earlier ones pinned, unknown ones refused", async () => {
-  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0"]);
-  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.1.0");
+  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0", "1.2.0"]);
+  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.2.0");
   const old = await loadRecipeSet("img-real-model", undefined, "1.0.0");
   assert.equal(old.recipe.variables.pose, undefined);
   await assert.rejects(loadRecipeSet("img-real-model", undefined, "0.9.0"), /no version 0.9.0/);
@@ -48,7 +48,33 @@ test("returns params, models and image order", async () => {
   assert.deepEqual(out.images, ["garment", "model_reference", "rejected_attempt"]);
   assert.deepEqual(out.modifiers, ["rejected_attempt"]);
   assert.equal(out.variables.view, "front");
-  assert.equal(out.variables.background, "#FFFFFF");
+  assert.equal(out.variables.background, undefined, "no default since 1.2.0");
+  assert.ok(out.prompt.includes("Plain solid #FFFFFF background."), "white when left out without a pose");
+  assert.deepEqual(out.output, { type: "image" });
+});
+
+test("img-real-model 1.2.0: a posed shot takes the background color, else the backdrop", async () => {
+  const latest = await loadRecipeSet("img-real-model");
+  const pinned = await loadRecipeSet("img-real-model", undefined, "1.1.0");
+  const posed = { ...model, pose: "front_relaxed_arms" };
+  const colored = renderPrompt(latest, { variables: { ...posed, background: "#1F3A5F" } }).prompt;
+  assert.ok(colored.includes("simplify the pose. Plain solid #1F3A5F background. "));
+  assert.ok(!colored.includes("vignette"));
+  const backdrop = renderPrompt(latest, { variables: posed }).prompt;
+  assert.equal(backdrop, renderPrompt(pinned, { variables: posed }).prompt, "no color: same as 1.1.0");
+  for (const view of ["front", "profile", "back"]) {
+    for (const background of [undefined, "#FFFFFF", "#123456"]) {
+      const variables = { ...model, view, ...(background ? { background } : {}) };
+      assert.equal(renderPrompt(latest, { variables }).prompt, renderPrompt(pinned, { variables }).prompt, `${view} ${background}`);
+    }
+  }
+});
+
+test("classify-photo returns JSON and names its output schema", async () => {
+  const out = renderPrompt(await loadRecipeSet("classify-photo"));
+  assert.deepEqual(out.output, { type: "json", schema: "schema/classify-photo.output.schema.json" });
+  assert.deepEqual(out.images, ["photo"]);
+  assert.equal(out.models.google.model, "gemini-2.5-flash");
 });
 
 test("rejects unknown and invalid variables", async () => {

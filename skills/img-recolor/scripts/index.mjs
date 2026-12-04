@@ -224,7 +224,8 @@ export function renderPrompt(set, options = {}) {
     images,
     mask: Boolean(effective.inputs?.mask?.required),
     params: effective.params ?? {},
-    models: effective.models ?? {}
+    models: effective.models ?? {},
+    output: effective.output ?? { type: "image" }
   };
 }
 

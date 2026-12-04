@@ -5,6 +5,34 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-03
+
+### Added
+
+- `classify-photo` 1.0.0: a vision-in, JSON-out recipe that says which input photo a
+  product photo is (`catalog.inputPhotos`) and which garment features it shows
+  (`catalog.features`, null when not visible; `isActivewear` and `hasFeatureDemo`
+  are always null). Output schema: `schema/classify-photo.output.schema.json`.
+  Recipes can now declare `output` (`image` or `json`), returned by `renderPrompt`.
+- `choosePose(catalog, { photo, features, modelSex, usedPoses, seed })` and
+  `readClassification(catalog, output)` in `./shots`, and `fcs-plan pose`: one
+  classified photo gives one pose, deterministic, compatible with the garment,
+  preferring poses the product does not use yet, falling back to the safe pose.
+  Close-ups of fabric or zipper and feature demos return `modelShot: false`.
+- Shot catalog 1.2.0: each input photo kind has a `detect` hint, `modelShot`, its
+  candidate `poses` in preference tiers, `implies` and `useAs`.
+- MCP contract 1.1: optional `poses` on `attach_product_images` and `pose` on every
+  returned image, so agents can avoid repeating poses.
+- Skills: `img-real-model` gains a one-shot-per-photo mode (classify, confirm,
+  choose the pose, render, publish with poses).
+
+### Changed
+
+- `img-real-model` 1.2.0: a posed shot uses the solid `background` color when one is
+  given, instead of the backdrop. `background` has no default any more; without a
+  pose the prompt still says #FFFFFF, byte-identical to 1.0.0. 1.1.0 is kept in
+  `recipes/versions/`.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added

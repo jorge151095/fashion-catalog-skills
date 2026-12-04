@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/recipe.schema.json",
   "id": "img-real-model",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "Garment to model photo",
-  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment. Since 1.1.0 it takes a pose, framing, expression, backdrop and styling from the shot catalog; without a pose it renders exactly the 1.0.0 prompt.",
+  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment. Since 1.1.0 it takes a pose, framing, expression, backdrop and styling from the shot catalog; since 1.2.0 a posed shot uses the solid background color when one is given. Without a pose it renders exactly the 1.0.0 prompt.",
   "inputs": {
     "images": [
       {
@@ -75,8 +75,7 @@
     "background": {
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$",
-      "default": "#FFFFFF",
-      "description": "Solid background color as a 6-digit hex. Used only when no pose is given; with a pose, `backdrop` applies."
+      "description": "Solid background color as a 6-digit hex. Without a pose it defaults to #FFFFFF. With a pose it replaces `backdrop`; leave it out to use the backdrop."
     },
     "pose": {
       "type": "enum",
@@ -131,7 +130,7 @@
       ],
       "table": "backdrop",
       "default": "light_gray_vignette",
-      "description": "Background of a posed shot. Keep it the same in every shot of a product."
+      "description": "Background of a posed shot when no `background` color is given. Keep it the same in every shot of a product."
     },
     "underlayer_color": {
       "type": "string",
@@ -142,7 +141,7 @@
       "description": "Color of the plain t-shirt under the garment, in plain words (e.g. white, heather gray). Pick one that contrasts with the garment and keep it in every shot."
     }
   },
-  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{#pose}}{{pose}}, {{framing}}{{#expression}}, with {{expression}} (take the expression from this description, not from the second image){{/expression}}{{/pose}}{{^pose}}{{view}}, full upper body, standing naturally{{/pose}}. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} {{#pose}}{{>posed_styling}} {{>pose_garment_priority}} {{backdrop}}{{/pose}}{{^pose}}Plain solid {{background}} background.{{/pose}} {{>garment_fidelity_rules}} {{>studio_style}}",
+  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{#pose}}{{pose}}, {{framing}}{{#expression}}, with {{expression}} (take the expression from this description, not from the second image){{/expression}}{{/pose}}{{^pose}}{{view}}, full upper body, standing naturally{{/pose}}. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} {{#pose}}{{>posed_styling}} {{>pose_garment_priority}} {{#background}}Plain solid {{background}} background.{{/background}}{{^background}}{{backdrop}}{{/background}}{{/pose}}{{^pose}}Plain solid {{#background}}{{background}}{{/background}}{{^background}}#FFFFFF{{/background}} background.{{/pose}} {{>garment_fidelity_rules}} {{>studio_style}}",
   "params": {
     "aspectRatio": "4:5",
     "size": "auto"
@@ -172,6 +171,14 @@
     "rejected_attempt"
   ],
   "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-03",
+      "changes": [
+        "A posed shot uses the solid `background` color when one is given, instead of the backdrop.",
+        "`background` has no default value any more; without a pose the prompt still says #FFFFFF when it is left out, so the text is byte-identical to 1.0.0."
+      ]
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-02",

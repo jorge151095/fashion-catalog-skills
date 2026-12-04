@@ -94,6 +94,12 @@ Call `attach_product_images` with `productId`, `colorGroupId`, the ordered
 `uploadIds` and the `mode` the person chose. The first id becomes the cover. The
 images apply to every size in the color group.
 
+When the images come from the shot catalog, also send `poses`: one entry per upload,
+in the same order, with the pose the image was generated with, or `null` for an image
+that is not a model shot. The store returns it as `pose` on each image (contract 1.1),
+and `find_product` gives it back later, so a new session can pass the product's poses
+to `scripts/plan.mjs pose --used` and avoid repeats. Stores on contract 1.0 ignore it.
+
 If the store supports `dryRun`, call it first with `dryRun: true` and show the
 result when it differs from the plan.
 

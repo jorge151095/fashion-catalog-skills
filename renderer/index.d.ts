@@ -41,6 +41,14 @@ export interface RecipeBody {
   params?: RecipeParams;
   models: Models;
   modifiers?: string[];
+  /** What the model returns; omitted means an image. */
+  output?: RecipeOutput;
+}
+
+export interface RecipeOutput {
+  type: "image" | "json";
+  /** Path, from the package root, of the JSON Schema a json output must match. */
+  schema?: string;
 }
 
 export interface Recipe extends Partial<RecipeBody> {
@@ -107,6 +115,7 @@ export interface RenderResult {
   mask: boolean;
   params: RecipeParams;
   models: Models;
+  output: RecipeOutput;
 }
 
 export class RecipeError extends Error {}

@@ -52,6 +52,16 @@
     "modifiers": {
       "$ref": "#/$defs/modifierList"
     },
+    "output": {
+      "type": "object",
+      "description": "What the model returns. Omitted means an image.",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["image", "json"] },
+        "schema": { "type": "string", "description": "Path, from the package root, of the JSON Schema the output must match." }
+      },
+      "additionalProperties": false
+    },
     "defaultVariant": {
       "type": "string"
     },
@@ -123,7 +133,7 @@
     "template": {
       "type": "string",
       "minLength": 1,
-      "description": "Prompt text. `{{name}}` inserts a variable (mapped through its table, if any). `{{>name}}` inserts a shared fragment, which may itself use variables and fragments. `{{#name}}...{{/name}}` keeps its text only when the variable has a value, `{{^name}}...{{/name}}` only when it has none (sections do not nest). Inserted values are never re-scanned."
+      "description": "Prompt text. `{{name}}` inserts a variable (mapped through its table, if any). `{{>name}}` inserts a shared fragment, which may itself use variables and fragments. `{{#name}}...{{/name}}` keeps its text only when the variable has a value, `{{^name}}...{{/name}}` only when it has none (sections on different variables may nest). Inserted values are never re-scanned."
     },
     "variable": {
       "type": "object",

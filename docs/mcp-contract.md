@@ -1,6 +1,6 @@
 # Open MCP contract for catalog images
 
-**Contract version 1.0.** A generic contract any online store can implement as an MCP
+**Contract version 1.1.** A generic contract any online store can implement as an MCP
 server so that agents (Claude Code, Codex CLI, Gemini CLI, or any MCP client) can
 read image recipes, find a product and publish its photos. The skills in this
 repository speak this contract; nothing in it is specific to one store or platform.
@@ -165,7 +165,7 @@ Sending both, or neither, is `INVALID_INPUT`.
           { "variantId": "var_2", "barcode": "7501234567891", "size": "M" }
         ],
         "images": [
-          { "imageId": "img_a", "url": "https://cdn.example.com/a.jpg", "position": 1 }
+          { "imageId": "img_a", "url": "https://cdn.example.com/a.jpg", "position": 1, "pose": "front_hands_in_pockets" }
         ],
         "maxImages": 12
       }
@@ -177,6 +177,10 @@ Sending both, or neither, is `INVALID_INPUT`.
 - `matchedColorGroupId` is set when the match was by barcode: the color group of that
   variant.
 - `images` are in gallery order; `position` 1 is the cover.
+- `pose` (since 1.1, optional) is the shot-catalog pose the image was generated with,
+  as it was sent to `attach_product_images`, or `null` when unknown or not a model
+  shot. Agents read it to avoid repeating poses: pass the product's poses to
+  `choosePose` as `usedPoses`.
 - `maxImages` is optional; when present, attaching beyond it is `LIMIT_EXCEEDED`.
 - A model code shared by several products returns `AMBIGUOUS` with
   `candidates: [{ productId, modelCode, title }]`.
@@ -253,6 +257,7 @@ in that color group.
   "productId": "prd_41c",
   "colorGroupId": "cg_8f2",
   "uploadIds": ["upl_77d", "upl_77e", "upl_77f"],
+  "poses": ["front_hands_in_pockets", "back_view", null],
   "mode": "replace",
   "dryRun": false
 }
@@ -261,6 +266,7 @@ in that color group.
 | Field | Required | Notes |
 | --- | --- | --- |
 | `uploadIds` | yes | Ordered. The first becomes the cover in `replace` mode. |
+| `poses` | no | Since 1.1. Same length and order as `uploadIds`: the shot-catalog pose each image was generated with (`recipes/catalog/shots.json`), or `null` for a photo that is not a model shot. Servers store it with the image and return it as `pose`; a server that does not store poses ignores the field. |
 | `mode` | yes | `replace`: the gallery becomes exactly these images, in this order. `append`: they are added after the current images, in this order; the cover stays unless the gallery was empty. |
 | `dryRun` | no | When true, validate and return the resulting gallery without changing anything. Servers should support it. |
 
@@ -272,9 +278,9 @@ in that color group.
   "mode": "replace",
   "dryRun": false,
   "images": [
-    { "imageId": "img_x", "url": "https://cdn.example.com/x.png", "position": 1 },
-    { "imageId": "img_y", "url": "https://cdn.example.com/y.png", "position": 2 },
-    { "imageId": "img_z", "url": "https://cdn.example.com/z.png", "position": 3 }
+    { "imageId": "img_x", "url": "https://cdn.example.com/x.png", "position": 1, "pose": "front_hands_in_pockets" },
+    { "imageId": "img_y", "url": "https://cdn.example.com/y.png", "position": 2, "pose": "back_view" },
+    { "imageId": "img_z", "url": "https://cdn.example.com/z.png", "position": 3, "pose": null }
   ],
   "coverImageId": "img_x",
   "removedImageIds": ["img_a"]
@@ -299,7 +305,7 @@ find_product({ modelCode })                        -> productId, colorGroups
 for each file, in order:
   request_product_image_upload({ ... })            -> uploadId, uploadUrl
   curl -X PUT --data-binary @file "$uploadUrl"
-attach_product_images({ uploadIds, mode })         -> gallery, cover
+attach_product_images({ uploadIds, poses, mode })  -> gallery, cover
 ```
 
 ## Implementing the contract
@@ -318,3 +324,7 @@ A store implementing this contract needs:
 The contract follows semantic versioning. Adding optional fields or error codes is a
 minor change; renaming, removing or changing the meaning of a field is a major one.
 Servers should state the contract version they implement in their tool descriptions.
+
+- **1.1**: optional `poses` on `attach_product_images` and optional `pose` on every
+  returned image.
+- **1.0**: initial contract.

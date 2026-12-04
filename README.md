@@ -55,7 +55,7 @@ node renderer/cli.mjs img-real-model --json \
   --var view=front --var background=#FFFFFF
 ```
 
-Recipe `img-real-model@1.1.0` (without a pose it renders exactly 1.0.0) · model:
+Recipe `img-real-model@1.2.0` (without a pose it renders exactly 1.0.0) · model:
 _TBD_ · aspect ratio `4:5` · inputs: garment photo, model reference.
 </details>
 
@@ -85,6 +85,13 @@ node renderer/plan-cli.mjs plan --seed DEMO-01 \
 node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female \
   --var model_age_group=young --var model_skin_tone=medium --var model_hair_length=long
 ```
+
+**One shot per photo (v1.2).** When the person brings their own photos, the
+`classify-photo` recipe says what each photo shows and `choosePose` (or
+`node renderer/plan-cli.mjs pose`) picks the pose from it: a back photo gives a back
+pose, a lining photo the open pose, a front photo a front pose the garment suits,
+preferring poses the product does not have yet. Fabric close-ups are published as
+they are. A posed shot takes the store's background color with `--var background=#RRGGBB`.
 
 **Input photos.** 5 per color is optimal, 3 the minimum (front closed, back, and a
 close-up of the fabric and zipper). Shoot under 5000–5600 K light with CRI 90+, never

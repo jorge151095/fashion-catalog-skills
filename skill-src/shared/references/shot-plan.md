@@ -45,6 +45,23 @@ node scripts/plan.mjs plan --seed "<model code>" --model-sex female \
 Show the numbered plan before generating. Position 1 is the cover and is always a
 front view showing the whole garment.
 
+## 2b. Or: one model shot per input photo
+
+When the person wants a model shot of each of their photos instead of a planned set,
+the pose comes from what each photo shows:
+
+1. Render `classify-photo` and send it with the photo to a model with vision (or
+   answer the same JSON yourself from the photo): `photo` (the kind of photo),
+   `confidence`, `features` (null when not visible) and `notes`. `plan.mjs pose`
+   checks it against the catalog and refuses anything else.
+2. Confirm the features with the person; ask about activewear and packable parts.
+3. Run `node scripts/plan.mjs pose --classification @classified.json --seed "<model code>"
+   --used <poses the product already has>`. It returns the pose, framing, expression
+   and the `variables` to render `img-real-model` with, or `modelShot: false` for a
+   close-up or feature demo, which is published as it is.
+
+Pass the store's background color as `background` when it has one.
+
 ## 3. Generate shot by shot
 
 For each model shot, render `img-real-model` with the model descriptors plus the

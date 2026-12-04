@@ -46,6 +46,13 @@ for (const skill of Object.keys(SKILLS)) {
   });
 }
 
+test("img-real-model bundle classifies and picks a pose offline", async () => {
+  const { stdout } = await run("node", ["skills/img-real-model/scripts/plan.mjs", "pose", "--photo", "back", "--used", "back_view", "--seed", "P-1", "--json"], { cwd: root });
+  assert.equal(JSON.parse(stdout).pose, "back_look_over_shoulder");
+  const classify = await run("node", ["skills/img-real-model/scripts/render.mjs", "classify-photo", "--json"], { cwd: root });
+  assert.equal(JSON.parse(classify.stdout).output.type, "json");
+});
+
 test("img-real-model bundle pins 1.0.0 offline", async () => {
   const { stdout } = await run("node", ["skills/img-real-model/scripts/render.mjs", "img-real-model", "--json", "--recipe-version", "1.0.0",
     "--var", "model_sex=male", "--var", "model_age_group=adult", "--var", "model_skin_tone=dark", "--var", "model_hair_length=short"], { cwd: root });
