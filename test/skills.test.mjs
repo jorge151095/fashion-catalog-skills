@@ -38,13 +38,20 @@ for (const skill of Object.keys(SKILLS)) {
   test(`${skill}: bundled renderer works on its own`, async () => {
     const { stdout } = await run("node", [`skills/${skill}/scripts/render.mjs`, skill, "--json",
       ...(skill === "img-real-model"
-        ? ["--var", "model_sex=male", "--var", "model_age_group=adult", "--var", "model_skin_tone=dark", "--var", "model_hair_length=short"]
+        ? ["--var", "model_sex=male", "--var", "model_age_group=adult", "--var", "model_skin_tone=dark", "--var", "model_hair_length=short", "--var", "pose=front_relaxed_arms"]
         : skill === "img-recolor" ? ["--var", "target_color=#1F3A5F"] : [])], { cwd: root });
     const out = JSON.parse(stdout);
     assert.equal(out.recipeId, skill);
     assert.ok(out.prompt.length > 100);
   });
 }
+
+test("img-real-model bundle classifies and picks a pose offline", async () => {
+  const { stdout } = await run("node", ["skills/img-real-model/scripts/plan.mjs", "pose", "--photo", "back", "--used", "back_view", "--seed", "P-1", "--json"], { cwd: root });
+  assert.equal(JSON.parse(stdout).pose, "back_look_over_shoulder");
+  const classify = await run("node", ["skills/img-real-model/scripts/render.mjs", "classify-photo", "--json"], { cwd: root });
+  assert.equal(JSON.parse(classify.stdout).output.type, "json");
+});
 
 test("img-real-model bundle pins 1.0.0 offline", async () => {
   const { stdout } = await run("node", ["skills/img-real-model/scripts/render.mjs", "img-real-model", "--json", "--recipe-version", "1.0.0",

@@ -1,6 +1,6 @@
 {
   "name": "fashion-catalog-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Fashion product-photo skills for coding agents, with versioned prompt recipes as data and an open MCP contract for uploading to a store.",
   "license": "MIT",
   "author": "Jorge Hernández",
@@ -22,7 +22,10 @@
       "default": "./renderer/index.mjs"
     },
     "./load": "./renderer/load.mjs",
-    "./shots": "./renderer/shots.mjs",
+    "./shots": {
+      "types": "./renderer/shots.d.ts",
+      "default": "./renderer/shots.mjs"
+    },
     "./recipes/*": "./recipes/*",
     "./schema/*": "./schema/*",
     "./package.json": "./package.json"

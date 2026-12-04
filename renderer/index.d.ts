@@ -9,6 +9,13 @@ export interface RecipeVariable {
   pattern?: string;
   normalize?: "collapse_whitespace" | "none";
   maxLength?: number;
+  /** Pick a value when the caller leaves this variable out (see schema/recipe.schema.json). */
+  pick?: {
+    by: string;
+    choices: Record<string, string[]>;
+    set?: Record<string, Record<string, string>>;
+    note?: string;
+  };
   description: string;
 }
 
@@ -41,6 +48,14 @@ export interface RecipeBody {
   params?: RecipeParams;
   models: Models;
   modifiers?: string[];
+  /** What the model returns; omitted means an image. */
+  output?: RecipeOutput;
+}
+
+export interface RecipeOutput {
+  type: "image" | "json";
+  /** Path, from the package root, of the JSON Schema a json output must match. */
+  schema?: string;
 }
 
 export interface Recipe extends Partial<RecipeBody> {
@@ -94,6 +109,10 @@ export interface RenderOptions {
     instruction?: string;
     rejectedAttempt?: boolean;
   };
+  /** Seed for variables the recipe picks when left out (e.g. img-real-model's pose). */
+  seed?: string;
+  /** Random source in [0, 1) for those picks; wins over `seed`. Default: Math.random. */
+  random?: () => number;
 }
 
 export interface RenderResult {
@@ -102,11 +121,14 @@ export interface RenderResult {
   variant: string | null;
   prompt: string;
   variables: Record<string, string>;
+  /** Variables the renderer picked because the caller left them out (e.g. pose, framing, expression). */
+  picked: string[];
   modifiers: string[];
   images: ImageRole[];
   mask: boolean;
   params: RecipeParams;
   models: Models;
+  output: RecipeOutput;
 }
 
 export class RecipeError extends Error {}
@@ -114,3 +136,5 @@ export class RecipeError extends Error {}
 export function renderPrompt(set: RecipeSet, options?: RenderOptions): RenderResult;
 export function resolveVariant(recipe: Recipe, variant?: string): Recipe & RecipeBody & { variant: string | null };
 export function validateRecipe(recipe: Recipe, fragments: FragmentsDocument): string[];
+export function hashSeed(seed: string): number;
+export function seededRandom(seed: string): () => number;

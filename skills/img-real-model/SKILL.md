@@ -7,7 +7,7 @@ description: Turn phone photos of a garment (laid flat, hanging or worn by someo
 
 Creates on-model product photos from photos of one garment. The garment must come out
 identical (color, quilting, zipper, pockets, logos); only the person, the pose and the
-setting are generated. Recipe `img-real-model` v1.1.0, bundled in `recipes/`, with
+setting are generated. Recipe `img-real-model` v1.2.0, bundled in `recipes/`, with
 the shot catalog in `recipes/catalog/shots.json`.
 
 ## Modes
@@ -16,8 +16,14 @@ Ask which one the person wants if it is not clear:
 
 1. **Full set** (recommended for a new product): plan every shot of one color from
    the shot catalog, generate them one by one, check the set and publish it in order.
-2. **Single shot**: one photo in a given view or pose, saved locally.
-3. **Upload existing**: publish images that already exist (a path, the last N files
+2. **One shot per photo**: for each garment photo, classify what it shows and let the
+   shot catalog pick the pose (see *One shot per photo*). Use this when the person
+   brings their own photos and wants a model shot of each.
+3. **Single shot in a view**: the person asks for a front, profile or back shot and
+   has no classified photo. Let the catalog pick a pose for that view
+   (`node scripts/plan.mjs pose --view front`); it is random among the poses that
+   suit any garment, and avoids the product's used poses when you pass `--used`.
+4. **Upload existing**: publish images that already exist (a path, the last N files
    in Downloads, or a folder). Skip to *Publish*.
 
 ## Inputs
@@ -73,15 +79,43 @@ Follow `references/shot-plan.md`. In short:
 One color at a time. A recolored variant is not a shortcut for another color's set:
 shoot that color's input photos.
 
+## One shot per photo
+
+The pose comes from the photo, never from a guess or a random pick:
+
+1. **Classify** each photo with the `classify-photo` recipe: render it
+   (`node scripts/render.mjs classify-photo`), send it with that one photo to a model
+   with vision (or read the photo yourself and answer the same JSON), and keep the
+   JSON it returns. It names what the photo shows (`front_closed`, `back`, `hood`...)
+   and the garment features it can see.
+2. **Confirm** the features with the person in one line. Ask about activewear and
+   packable parts; the classifier always leaves them null.
+3. **Choose the pose** with the classification, the confirmed features, the poses the
+   product already uses (`pose` of each image from `find_product`, plus the ones made
+   in this session) and the model code or product id as the seed:
+
+   ```bash
+   node scripts/plan.mjs pose --classification @classified.json --seed "<model code>" \
+     --used front_hands_in_pockets,back_view --features '{"isActivewear":false}'
+   ```
+
+   Close-ups of fabric or zipper and feature demos are not turned into model shots:
+   publish them as they are.
+4. **Render** this recipe with the model descriptors plus the returned `variables`,
+   and the store's background color as `background` when it has one.
+5. **Publish** with each image's pose (see *Publish*).
+
 ## Get the prompt
 
 **With a store MCP connected** that offers `get_image_recipe`, call it with
 `{ "recipeId": "img-real-model", "variables": { ... } }` and use the returned
 `rendered.prompt`, `rendered.images` and `rendered.params`. The store may pin a
-version (1.0.0 has no poses) or return default variables; prefer them unless the
-person said otherwise.
+version (1.0.0 and 1.1.0 render without a pose) or return default variables; prefer
+them unless the person said otherwise.
 
-**Otherwise** render the bundled copy from this skill's folder. A posed shot:
+**Otherwise** render the bundled copy from this skill's folder. Every shot is posed:
+take the pose from `scripts/plan.mjs pose` (a classified photo, or
+`--view front|profile|back`) or from the full-set plan, never by hand:
 
 ```bash
 node scripts/render.mjs img-real-model --json \
@@ -91,8 +125,11 @@ node scripts/render.mjs img-real-model --json \
   --var backdrop=light_gray_vignette --var underlayer_color=white
 ```
 
-Without `pose`, the recipe renders the 1.0.0 prompt (`--var view=front|profile|back
---var background=#FFFFFF`). `--json` returns `prompt`, `images` (input order),
+With `--var background=#RRGGBB` the shot gets that plain solid color instead of the
+backdrop; use it when the store sets a background color. Without `pose` the recipe
+picks one for `--var view=front|profile|back` (default front) among the poses that
+suit any garment, and `--json` reports it in `variables` (add `--seed` to repeat it).
+Record that pose for publishing. `--json` returns `prompt`, `images` (input order),
 `params.aspectRatio` (`4:5`) and the recommended `models`. Use the prompt exactly as
 rendered: do not translate, shorten or add to it.
 
@@ -111,7 +148,8 @@ With a store MCP connected, follow `references/publish-to-store.md`: find the pr
 by model code or barcode, pick the color group, classify every image and order it
 from the shot plan (cover first), show the ordered list with what you detected in
 each image and the `replace` or `append` mode, wait for a yes, upload each file to its
-signed URL with `curl`, then attach them in order.
+signed URL with `curl`, then attach them in order with each image's pose in `poses`
+(`null` for images that are not model shots), so later sessions can avoid repeats.
 
 Without a store MCP, stop after saving and tell the person where the files are.
 

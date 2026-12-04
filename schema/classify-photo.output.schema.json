@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fashion-catalog-skills/schema/classify-photo.output.schema.json",
+  "title": "classify-photo output",
+  "description": "What the classify-photo recipe returns for one product photo. null means the photo does not show it.",
+  "type": "object",
+  "required": [
+    "photo",
+    "confidence",
+    "features"
+  ],
+  "properties": {
+    "photo": {
+      "enum": [
+        "front_closed",
+        "back",
+        "closeup_fabric_zip",
+        "open_lining",
+        "logo_closeup",
+        "hood",
+        "sleeve_detail",
+        "feature_demo"
+      ],
+      "description": "Input-photo kind, from catalog.inputPhotos.shots."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "features": {
+      "type": "object",
+      "required": [
+        "garmentType",
+        "closure",
+        "hasHood",
+        "hasPockets",
+        "hasKangarooPocket",
+        "hasHighCollar",
+        "hasLogo",
+        "hasSleeveDetail",
+        "isActivewear",
+        "hasFeatureDemo"
+      ],
+      "properties": {
+        "garmentType": {
+          "enum": [
+            "jacket",
+            "hoodie",
+            "vest",
+            "sweatshirt",
+            "other",
+            null
+          ],
+          "description": "Garment type"
+        },
+        "closure": {
+          "enum": [
+            "zip",
+            "buttons",
+            "none",
+            null
+          ],
+          "description": "Front closure"
+        },
+        "hasHood": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Hood"
+        },
+        "hasPockets": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Front pockets"
+        },
+        "hasKangarooPocket": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Kangaroo pocket"
+        },
+        "hasHighCollar": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "High collar"
+        },
+        "hasLogo": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Logo or chest detail"
+        },
+        "hasSleeveDetail": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Sleeve or side detail"
+        },
+        "isActivewear": {
+          "type": "null",
+          "description": "Activewear: always null, the store owner confirms it."
+        },
+        "hasFeatureDemo": {
+          "type": "null",
+          "description": "Packable or detachable part: always null, the store owner confirms it."
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 200
+    }
+  },
+  "additionalProperties": false
+}

@@ -52,6 +52,16 @@
     "modifiers": {
       "$ref": "#/$defs/modifierList"
     },
+    "output": {
+      "type": "object",
+      "description": "What the model returns. Omitted means an image.",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["image", "json"] },
+        "schema": { "type": "string", "description": "Path, from the package root, of the JSON Schema the output must match." }
+      },
+      "additionalProperties": false
+    },
     "defaultVariant": {
       "type": "string"
     },
@@ -123,7 +133,7 @@
     "template": {
       "type": "string",
       "minLength": 1,
-      "description": "Prompt text. `{{name}}` inserts a variable (mapped through its table, if any). `{{>name}}` inserts a shared fragment, which may itself use variables and fragments. `{{#name}}...{{/name}}` keeps its text only when the variable has a value, `{{^name}}...{{/name}}` only when it has none (sections do not nest). Inserted values are never re-scanned."
+      "description": "Prompt text. `{{name}}` inserts a variable (mapped through its table, if any). `{{>name}}` inserts a shared fragment, which may itself use variables and fragments. `{{#name}}...{{/name}}` keeps its text only when the variable has a value, `{{^name}}...{{/name}}` only when it has none (sections on different variables may nest). Inserted values are never re-scanned."
     },
     "variable": {
       "type": "object",
@@ -173,6 +183,18 @@
           "type": "integer",
           "minimum": 1,
           "description": "Maximum length of the trimmed value."
+        },
+        "pick": {
+          "type": "object",
+          "description": "When the caller leaves this variable out, the renderer picks one of choices[<value of `by`>] (at random, or seeded by the render option `seed`) and fills the variables `set` gives for that choice unless the caller provided them. The picked names are reported in the result's `picked`.",
+          "required": ["by", "choices"],
+          "properties": {
+            "by": { "type": "string", "description": "An enum variable whose value selects the list of choices." },
+            "choices": { "type": "object", "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string" } } },
+            "set": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": false
         }
       },
       "if": {
