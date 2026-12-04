@@ -184,9 +184,17 @@
           "minimum": 1,
           "description": "Maximum length of the trimmed value."
         },
-        "missingHint": {
-          "type": "string",
-          "description": "Added to the error when a required variable is missing, e.g. how to obtain it."
+        "pick": {
+          "type": "object",
+          "description": "When the caller leaves this variable out, the renderer picks one of choices[<value of `by`>] (at random, or seeded by the render option `seed`) and fills the variables `set` gives for that choice unless the caller provided them. The picked names are reported in the result's `picked`.",
+          "required": ["by", "choices"],
+          "properties": {
+            "by": { "type": "string", "description": "An enum variable whose value selects the list of choices." },
+            "choices": { "type": "object", "additionalProperties": { "type": "array", "minItems": 1, "items": { "type": "string" } } },
+            "set": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": { "type": "string" } } },
+            "note": { "type": "string" }
+          },
+          "additionalProperties": false
         }
       },
       "if": {

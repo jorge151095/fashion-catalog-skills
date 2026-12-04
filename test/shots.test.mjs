@@ -481,3 +481,26 @@ test("choosePose by view: a photo wins, bad input is refused", () => {
   assert.throws(() => choosePose(catalog, { view: "front", random: () => 1 }), PlanError);
   assert.throws(() => choosePose(catalog, { view: "front", random: 0.5 }), PlanError);
 });
+
+test("the recipe's per-view pick and choosePose by view share one list and one PRNG", () => {
+  const pick = realModel.recipe.variables.pose.pick;
+  assert.deepEqual(Object.keys(pick.choices), poseViews(catalog));
+  const defaultExpression = Object.keys(catalog.expressions).find((k) => catalog.expressions[k].default);
+  for (const view of poseViews(catalog)) {
+    assert.deepEqual(pick.choices[view], posesForView(catalog, view), `recipe choices for ${view} = catalog`);
+    for (const id of pick.choices[view]) {
+      const pose = catalog.poses[id];
+      assert.deepEqual(pick.set[id], {
+        framing: pose.defaultFraming,
+        ...(pose.faceVisible === false ? {} : { expression: defaultExpression })
+      }, id);
+    }
+    for (const seed of SEEDS) {
+      const rendered = renderPrompt(realModel, { variables: { ...model, view }, seed });
+      const chosen = choosePose(catalog, { view, seed });
+      assert.equal(rendered.variables.pose, chosen.pose, `${view} ${seed}`);
+      assert.equal(rendered.variables.framing, chosen.framing);
+      assert.equal(rendered.variables.expression, chosen.expression ?? undefined);
+    }
+  }
+});

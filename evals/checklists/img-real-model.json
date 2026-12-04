@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/checklist.schema.json",
   "recipeId": "img-real-model",
-  "recipeVersions": ">=1.0.0 <3.0.0",
+  "recipeVersions": "^1.0.0",
   "passScore": 0.8,
   "checks": [
     {

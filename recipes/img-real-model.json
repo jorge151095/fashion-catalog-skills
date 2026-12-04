@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/recipe.schema.json",
   "id": "img-real-model",
-  "version": "2.0.0",
+  "version": "1.2.0",
   "title": "Garment to model photo",
-  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment, in a pose from the shot catalog. Since 2.0.0 a pose is required: pick it with choosePose (from a classified photo, or at random for a requested view). The unposed prompt lives on in the archived 1.0.0 and 1.1.0.",
+  "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment, in a pose from the shot catalog. Since 1.2.0 every shot is posed: give a pose (choosePose picks one from a classified photo), or leave it out and the renderer picks one that suits any garment in the requested view. A given background color replaces the backdrop. The unposed 1.0.0 prompt stays in the archived 1.0.0 and 1.1.0.",
   "inputs": {
     "images": [
       {
@@ -61,6 +61,17 @@
       "required": true,
       "description": "Hair length of the fictional model."
     },
+    "view": {
+      "type": "enum",
+      "values": [
+        "front",
+        "profile",
+        "back"
+      ],
+      "table": "view",
+      "default": "front",
+      "description": "Requested view. When no pose is given, the renderer picks a pose for this view among the poses that suit any garment."
+    },
     "background": {
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$",
@@ -85,9 +96,50 @@
         "dynamic_crouch"
       ],
       "table": "pose",
-      "description": "Pose from the shot catalog (recipes/catalog/shots.json). Required. Choose it with choosePose, which checks garment compatibility.",
-      "required": true,
-      "missingHint": "Since img-real-model 2.0.0 a pose is required. Pick one with choosePose from fashion-catalog-skills/shots (a classified photo, or a view: front, profile or back), or pin version 1.1.0 for the unposed prompt."
+      "description": "Pose from the shot catalog (recipes/catalog/shots.json). Choose it with choosePose (a classified photo) when you can. Left out, the renderer picks one for `view` (see `pick`) and reports it in the result's variables.",
+      "pick": {
+        "by": "view",
+        "choices": {
+          "front": [
+            "front_relaxed_arms",
+            "three_quarter_hand_in_hair",
+            "full_body_stance"
+          ],
+          "profile": [
+            "side_profile_head_to_camera"
+          ],
+          "back": [
+            "back_view",
+            "back_look_over_shoulder"
+          ]
+        },
+        "set": {
+          "front_relaxed_arms": {
+            "framing": "knee_up",
+            "expression": "soft_smile"
+          },
+          "three_quarter_hand_in_hair": {
+            "framing": "thigh_up",
+            "expression": "soft_smile"
+          },
+          "full_body_stance": {
+            "framing": "full_body",
+            "expression": "soft_smile"
+          },
+          "side_profile_head_to_camera": {
+            "framing": "knee_up",
+            "expression": "soft_smile"
+          },
+          "back_view": {
+            "framing": "knee_up"
+          },
+          "back_look_over_shoulder": {
+            "framing": "knee_up",
+            "expression": "soft_smile"
+          }
+        },
+        "note": "Poses that suit any garment (empty compatibleWith, no required input) per view, with the catalog's default framing and expression for each; generated from recipes/catalog/shots.json and checked against it by test/shots.test.mjs."
+      }
     },
     "framing": {
       "type": "enum",
@@ -163,11 +215,12 @@
   ],
   "changelog": [
     {
-      "version": "2.0.0",
+      "version": "1.2.0",
       "date": "2026-12-03",
       "changes": [
-        "Breaking: `pose` is required and the `view` variable is removed. Choose the pose with choosePose (a classified photo, or a random pose for a view); the unposed prompt stays in the archived 1.0.0 and 1.1.0.",
-        "A shot uses the solid `background` color when one is given, instead of the backdrop. `background` has no default."
+        "Every shot is posed. Without a pose the renderer picks one for `view` (default front) among the poses that suit any garment, at random unless a seed is given, with the catalog's default framing and expression, and returns it in `variables`.",
+        "A given `background` color replaces the backdrop; `background` has no default.",
+        "The unposed prompt is no longer rendered by this version; it stays in the archived 1.0.0 and 1.1.0."
       ]
     },
     {

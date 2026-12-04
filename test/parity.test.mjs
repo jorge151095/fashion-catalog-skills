@@ -40,7 +40,7 @@ for (const c of fixtures.cases) {
 }
 
 // img-real-model 1.1.0 promises that, without a pose, it renders the 1.0.0 prompt.
-// (2.0.0 requires a pose; the unposed prompt lives on in 1.0.0 and 1.1.0.)
+// (1.2.0 always renders a posed shot; the unposed prompt lives on in 1.0.0 and 1.1.0.)
 for (const c of fixtures.cases.filter((x) => x.recipe === "img-real-model")) {
   test(`backward compatible ${c.id} @1.1.0`, async () => {
     assert.equal(await render(c, "1.1.0"), c.expected);

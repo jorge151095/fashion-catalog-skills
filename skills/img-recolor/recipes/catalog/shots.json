@@ -574,7 +574,7 @@
   "rules": {
     "modelShotRecipe": {
       "recipe": "img-real-model",
-      "version": "2.0.0"
+      "version": "1.2.0"
     },
     "safePose": "front_relaxed_arms",
     "maxSameExpressionRun": 2,

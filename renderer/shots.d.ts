@@ -201,7 +201,7 @@ export interface ModelShotChoice extends ChoosePoseBase {
   candidates: PoseId[];
   /** Photo mode only. */
   rejected?: Array<{ pose: PoseId; why: "unsupported" | "incompatible" | "needs another input photo" }>;
-  /** Recipe and version the variables are for (img-real-model 2.0.0). */
+  /** Recipe and version the variables are for (img-real-model 1.2.0). */
   recipe: { recipe: string; version: string };
   variables: PoseVariables;
 }

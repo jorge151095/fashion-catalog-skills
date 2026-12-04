@@ -52,12 +52,13 @@ shots, shows the files in upload order with the cover first, and waits for a yes
 node renderer/cli.mjs img-real-model --json \
   --var model_sex=female --var model_age_group=young \
   --var model_skin_tone=medium --var model_hair_length=long \
-  --var pose=front_relaxed_arms --var background=#FFFFFF
+  --var view=front --var background=#FFFFFF
 ```
 
-Recipe `img-real-model@2.0.0` (a pose is required; pick one with
-`node renderer/plan-cli.mjs pose --view front`, or pin 1.1.0 for the unposed prompt) ·
-model: _TBD_ · aspect ratio `4:5` · inputs: garment photo, model reference.
+Recipe `img-real-model@1.2.0` (every shot is posed: without `pose` it picks one that
+suits any garment in the view, reported in `variables`; add `--seed` to reproduce it,
+or pin 1.1.0 for the unposed 1.0.0 prompt) · model: _TBD_ · aspect ratio `4:5` ·
+inputs: garment photo, model reference.
 </details>
 
 #### Full set: a seeded shot plan (v1.1)
@@ -93,7 +94,8 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 pose, a lining photo the open pose, a front photo a front pose the garment suits,
 preferring poses the product does not have yet. Fabric close-ups are published as
 they are. Without a photo, `--view front|profile|back` picks a random pose that suits
-any garment in that view. A shot takes the store's background color with
+any garment in that view; rendering `img-real-model` with only `view` does the same
+pick itself. A shot takes the store's background color with
 `--var background=#RRGGBB`.
 
 **Input photos.** 5 per color is optimal, 3 the minimum (front closed, back, and a

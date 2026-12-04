@@ -7,7 +7,7 @@ description: Turn phone photos of a garment (laid flat, hanging or worn by someo
 
 Creates on-model product photos from photos of one garment. The garment must come out
 identical (color, quilting, zipper, pockets, logos); only the person, the pose and the
-setting are generated. Recipe `img-real-model` v2.0.0, bundled in `recipes/`, with
+setting are generated. Recipe `img-real-model` v1.2.0, bundled in `recipes/`, with
 the shot catalog in `recipes/catalog/shots.json`.
 
 ## Modes
@@ -113,8 +113,8 @@ The pose comes from the photo, never from a guess or a random pick:
 version (1.0.0 and 1.1.0 render without a pose) or return default variables; prefer
 them unless the person said otherwise.
 
-**Otherwise** render the bundled copy from this skill's folder. Since 2.0.0 every
-shot needs a `pose`; get it from `scripts/plan.mjs pose` (a classified photo, or
+**Otherwise** render the bundled copy from this skill's folder. Every shot is posed:
+take the pose from `scripts/plan.mjs pose` (a classified photo, or
 `--view front|profile|back`) or from the full-set plan, never by hand:
 
 ```bash
@@ -126,8 +126,10 @@ node scripts/render.mjs img-real-model --json \
 ```
 
 With `--var background=#RRGGBB` the shot gets that plain solid color instead of the
-backdrop; use it when the store sets a background color. Rendering without a pose
-fails with a message that points to `plan.mjs pose`. `--json` returns `prompt`, `images` (input order),
+backdrop; use it when the store sets a background color. Without `pose` the recipe
+picks one for `--var view=front|profile|back` (default front) among the poses that
+suit any garment, and `--json` reports it in `variables` (add `--seed` to repeat it).
+Record that pose for publishing. `--json` returns `prompt`, `images` (input order),
 `params.aspectRatio` (`4:5`) and the recommended `models`. Use the prompt exactly as
 rendered: do not translate, shorten or add to it.
 

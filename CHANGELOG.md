@@ -5,61 +5,57 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
-## [2.0.0] - 2026-12-03
+## [1.2.0] - 2026-12-03
 
-### Breaking
+### Changed
 
-- `img-real-model` 2.0.0 requires `pose` and no longer has a `view` variable.
-  Rendering it without a pose throws a `RecipeError` that points to `choosePose`. The
-  unposed prompt stays available in the archived 1.0.0 and 1.1.0
-  (`recipes/versions/img-real-model/`), so callers pinned to them see no change and
-  the 127 parity fixtures are untouched.
+- `img-real-model` 1.2.0 (a new recipe version; 1.0.0 and 1.1.0 are kept in
+  `recipes/versions/img-real-model/` and can be pinned) always renders a posed shot.
+  `pose` stays optional and `view` stays:
+  - without a pose, the renderer picks one for `view` (default `front`) among the
+    poses that suit any garment, with the catalog's default framing and expression for
+    that pose, and returns them in `variables` (and their names in `picked`) so
+    callers can store them. The pick is random unless the render option `seed` (or
+    `random`) is given;
+  - a given `background` color replaces the backdrop; `background` has no default.
 
-### Migration
-
-- Pick the pose with `choosePose` from `fashion-catalog-skills/shots` and pass its
-  `variables` (`pose`, `framing`, `expression`) to `img-real-model`.
-  - With a photo: classify it with `classify-photo`, read the output with
-    `readClassification`, then `choosePose(catalog, { photo, features, usedPoses, seed })`.
-  - Without a photo: what used to be `view` goes to `choosePose`:
-    `choosePose(catalog, { view: "front" | "profile" | "back", usedPoses })`.
-- Send the store's background color as `background` (no default any more); leave it
-  out to get the catalog backdrop.
-- To keep the old unposed prompt, pin `img-real-model` 1.1.0 (or 1.0.0) with
-  `loadRecipeSet("img-real-model", dir, "1.1.0")` or `--recipe-version 1.1.0`.
+  The latest version therefore no longer renders the unposed 1.0.0 text. Callers that
+  need it pin 1.1.0 or 1.0.0 (`loadRecipeSet(id, dir, "1.1.0")`,
+  `--recipe-version 1.1.0`, or import `recipes/versions/img-real-model/1.0.0.json`).
+  The 127 parity fixtures are unchanged.
 
 ### Added
 
+- Recipe variables can declare `pick` (choices per value of another enum variable,
+  plus variables to set for each choice). `renderPrompt` takes `seed` and `random`
+  options for those picks and returns `picked`. `hashSeed` and `seededRandom` are
+  exported so the shot planner and the renderer share one PRNG. The CLI takes
+  `--seed`.
 - `classify-photo` 1.0.0: a vision-in, JSON-out recipe that says which input photo a
   product photo is (`catalog.inputPhotos`) and which garment features it shows
   (`catalog.features`, null when not visible; `isActivewear` and `hasFeatureDemo`
   are always null). Output schema: `schema/classify-photo.output.schema.json`.
-  Recipes can now declare `output` (`image` or `json`), returned by `renderPrompt`,
-  and `missingHint` on a variable, added to the missing-variable error.
+  Recipes can now declare `output` (`image` or `json`), returned by `renderPrompt`.
 - `choosePose(catalog, options)`, `readClassification`, `posesForView` and
   `poseViews` in `./shots`, and `fcs-plan pose`:
   - with `photo`: deterministic; candidates from the photo kind, compatible with the
     garment, the least-used first, the safe pose as fallback; close-ups of fabric or
     zipper and feature demos return `modelShot: false`;
   - with `view` and no photo: random among the poses of that view that suit any
-    garment (empty `compatibleWith`, no required input), the least-used first;
-    reproducible with `seed` or an injected `random`, otherwise `Math.random`.
+    garment, the least-used first; reproducible with `seed` or an injected `random`.
+    With the same seed and no used poses it picks the same pose as the renderer.
 - TypeScript types for `./shots` (`renderer/shots.d.ts`): `ChoosePoseResult`
   (`ModelShotChoice | NoModelShotChoice`), `ClassifyPhotoOutput`, `Classification`,
   `ShotCatalog`, `ShotPlan` and the catalog id unions, checked against the catalog by
   a test.
 - Shot catalog 1.2.0: each input photo kind has a `detect` hint, `modelShot`, its
   candidate `poses` in preference tiers, `implies` and `useAs`; `rules.viewFacing`
-  maps views to pose facings; `rules.modelShotRecipe` is `img-real-model` 2.0.0.
+  maps views to pose facings and is the source of the recipe's per-view choices
+  (a test keeps them equal); `rules.modelShotRecipe` is `img-real-model` 1.2.0.
 - MCP contract 1.1: optional `poses` on `attach_product_images` and `pose` on every
   returned image, so agents can avoid repeating poses.
 - Skills: `img-real-model` gains one-shot-per-photo and single-shot-in-a-view modes,
   and publishes with poses.
-
-### Changed
-
-- `img-real-model` 2.0.0 uses the solid `background` color when one is given,
-  instead of the backdrop.
 
 ## [1.1.0] - 2026-12-02
 

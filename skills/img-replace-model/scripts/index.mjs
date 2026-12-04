@@ -52,6 +52,65 @@ export function resolveVariant(recipe, variant) {
   };
 }
 
+/** FNV-1a 32-bit hash of a string. */
+export function hashSeed(seed) {
+  let h = 0x811c9dc5;
+  for (const ch of String(seed)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h >>> 0;
+}
+
+/** mulberry32 seeded by hashSeed: a small PRNG, identical on every JavaScript runtime. */
+export function seededRandom(seed) {
+  let a = hashSeed(seed);
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Fills variables the caller left out that declare `pick`: one of `choices[<value of
+ * pick.by>]`, drawn with `random` (or a PRNG seeded with "<seed>|<by value>", the same
+ * key choosePose uses), plus the variables `set` gives for that choice unless the
+ * caller provided them. Returns the new variables and the names it filled.
+ */
+function pickMissing(recipe, provided, options) {
+  const defs = recipe.variables ?? {};
+  const out = { ...provided };
+  const picked = [];
+  for (const [key, def] of Object.entries(defs)) {
+    if (!def.pick || (out[key] !== undefined && out[key] !== null)) continue;
+    const byDef = defs[def.pick.by];
+    const byValue = out[def.pick.by] ?? byDef?.default;
+    if (byDef?.type === "enum" && !byDef.values.includes(byValue)) {
+      throw new RecipeError(`Variable "${def.pick.by}" must be one of ${byDef.values.join(", ")} (got "${byValue}").`);
+    }
+    const choices = def.pick.choices?.[byValue];
+    if (!choices?.length) throw new RecipeError(`Recipe "${recipe.id}" has nothing to pick for "${key}" when ${def.pick.by} is "${byValue}".`);
+    const { random, seed } = options;
+    if (random !== undefined && typeof random !== "function") throw new RecipeError("random must be a function returning a number in [0, 1).");
+    const draw = random ?? (seed !== undefined && seed !== null && seed !== "" ? seededRandom(`${seed}|${byValue}`) : Math.random);
+    const value = draw();
+    if (typeof value !== "number" || !(value >= 0 && value < 1)) throw new RecipeError("random must return a number in [0, 1).");
+    const choice = choices[Math.floor(value * choices.length)];
+    out[key] = choice;
+    picked.push(key);
+    for (const [name, setValue] of Object.entries(def.pick.set?.[choice] ?? {})) {
+      if (out[name] === undefined || out[name] === null) {
+        out[name] = setValue;
+        picked.push(name);
+      }
+    }
+  }
+  return { provided: out, picked };
+}
+
 function resolveVariables(recipe, provided, tables) {
   const defs = recipe.variables ?? {};
   for (const key of Object.keys(provided)) {
@@ -64,7 +123,7 @@ function resolveVariables(recipe, provided, tables) {
   for (const [key, def] of Object.entries(defs)) {
     const value = provided[key] ?? def.default;
     if (value === undefined || value === null) {
-      if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".${def.missingHint ? ` ${def.missingHint}` : ""}`);
+      if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".`);
       continue;
     }
     if (typeof value !== "string") {
@@ -79,7 +138,7 @@ function resolveVariables(recipe, provided, tables) {
       const cleaned = normalize(value);
       if (cleaned === "") {
         // Empty after normalizing counts as not given.
-        if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".${def.missingHint ? ` ${def.missingHint}` : ""}`);
+        if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".`);
         continue;
       }
       if (def.pattern && !new RegExp(def.pattern).test(cleaned)) {
@@ -210,7 +269,12 @@ export function renderPrompt(set, options = {}) {
   const { recipe, fragments, modifiers } = set;
   if (!recipe) throw new RecipeError("No recipe given.");
   const effective = resolveVariant(recipe, options.variant);
-  const { values, text } = resolveVariables(effective, options.variables ?? {}, fragments?.tables);
+  const requested = options.variables ?? {};
+  for (const key of Object.keys(requested)) {
+    if (!(key in (effective.variables ?? {}))) throw new RecipeError(`Recipe "${effective.id}" has no variable "${key}".`);
+  }
+  const { provided, picked } = pickMissing(effective, requested, options);
+  const { values, text } = resolveVariables(effective, provided, fragments?.tables);
   const base = fill(effective.template, text, fragments?.fragments, 0, effective.id);
   const { prompt, applied, extraImages } = applyModifiers(base, effective, modifiers, options.modifiers ?? {});
   const images = [...(effective.inputs?.images ?? []).map((image) => image.role), ...extraImages];
@@ -220,6 +284,7 @@ export function renderPrompt(set, options = {}) {
     variant: effective.variant,
     prompt,
     variables: values,
+    picked,
     modifiers: applied,
     images,
     mask: Boolean(effective.inputs?.mask?.required),
@@ -257,6 +322,25 @@ export function validateRecipe(recipe, fragments) {
     need(typeof effective.template === "string" && effective.template.length > 0, `${label}: template is required`);
     need(effective.models && effective.models[effective.models.default], `${label}: models.default must name a provider`);
     for (const [name, def] of Object.entries(effective.variables ?? {})) {
+      if (def.pick) {
+        const vars = effective.variables ?? {};
+        const by = vars[def.pick.by];
+        need(by && by.type === "enum", `${label}: pick for "${name}" needs an enum variable "${def.pick.by}"`);
+        for (const v of by?.values ?? []) {
+          const list = def.pick.choices?.[v];
+          need(Array.isArray(list) && list.length > 0, `${label}: pick for "${name}" has no choices for ${def.pick.by}=${v}`);
+          for (const choice of list ?? []) {
+            need(def.type !== "enum" || def.values.includes(choice), `${label}: pick choice "${choice}" is not a value of "${name}"`);
+          }
+        }
+        for (const [choice, setVars] of Object.entries(def.pick.set ?? {})) {
+          for (const [setName, setValue] of Object.entries(setVars)) {
+            const target = vars[setName];
+            need(target, `${label}: pick for "${name}" sets unknown variable "${setName}" (choice ${choice})`);
+            need(!target || target.type !== "enum" || target.values.includes(setValue), `${label}: pick sets ${setName}="${setValue}", not one of its values`);
+          }
+        }
+      }
       if (def.type === "enum") {
         need(Array.isArray(def.values) && def.values.length > 0, `${label}: enum "${name}" needs values`);
         if (def.table) {

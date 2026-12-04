@@ -3,7 +3,7 @@
 // Renders a recipe from the command line.
 //
 //   node renderer/cli.mjs img-real-model --var model_sex=female --var model_age_group=young \
-//     --var model_skin_tone=medium --var model_hair_length=long --var pose=back_view
+//     --var model_skin_tone=medium --var model_hair_length=long --var view=back
 //   node renderer/cli.mjs img-floating-3d --adjust keep_color --instruction "keep the hood up" --json
 //   node renderer/cli.mjs --list
 import { renderPrompt, RecipeError } from "./index.mjs";
@@ -16,6 +16,8 @@ Options:
   --variant <name>        Recipe variant (e.g. full-swap, masked-face)
   --recipe-version <x.y.z> Pin an earlier recipe version (default: latest)
   --var <key=value>       Variable, repeatable (e.g. --var pose=back_view)
+  --seed <text>           Seed for variables the recipe picks when left out (e.g. the
+                          pose for a view); without it the pick is random
   --adjust <a,b,...>      Adjustments for a retry (keep_garment, cleaner_background,
                           natural_face, keep_color)
   --instruction <text>    The store owner's own correction, in their words
@@ -38,6 +40,7 @@ function parse(argv) {
     switch (arg) {
       case "--variant": opts.variant = next(); break;
       case "--recipe-version": opts.version = next(); break;
+      case "--seed": opts.seed = next(); break;
       case "--var": {
         const pair = next();
         const eq = pair.indexOf("=");

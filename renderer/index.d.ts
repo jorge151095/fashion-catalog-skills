@@ -9,8 +9,13 @@ export interface RecipeVariable {
   pattern?: string;
   normalize?: "collapse_whitespace" | "none";
   maxLength?: number;
-  /** Added to the error when a required variable is missing. */
-  missingHint?: string;
+  /** Pick a value when the caller leaves this variable out (see schema/recipe.schema.json). */
+  pick?: {
+    by: string;
+    choices: Record<string, string[]>;
+    set?: Record<string, Record<string, string>>;
+    note?: string;
+  };
   description: string;
 }
 
@@ -104,6 +109,10 @@ export interface RenderOptions {
     instruction?: string;
     rejectedAttempt?: boolean;
   };
+  /** Seed for variables the recipe picks when left out (e.g. img-real-model's pose). */
+  seed?: string;
+  /** Random source in [0, 1) for those picks; wins over `seed`. Default: Math.random. */
+  random?: () => number;
 }
 
 export interface RenderResult {
@@ -112,6 +121,8 @@ export interface RenderResult {
   variant: string | null;
   prompt: string;
   variables: Record<string, string>;
+  /** Variables the renderer picked because the caller left them out (e.g. pose, framing, expression). */
+  picked: string[];
   modifiers: string[];
   images: ImageRole[];
   mask: boolean;
@@ -125,3 +136,5 @@ export class RecipeError extends Error {}
 export function renderPrompt(set: RecipeSet, options?: RenderOptions): RenderResult;
 export function resolveVariant(recipe: Recipe, variant?: string): Recipe & RecipeBody & { variant: string | null };
 export function validateRecipe(recipe: Recipe, fragments: FragmentsDocument): string[];
+export function hashSeed(seed: string): number;
+export function seededRandom(seed: string): () => number;
