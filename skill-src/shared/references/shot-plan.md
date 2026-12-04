@@ -62,6 +62,11 @@ the pose comes from what each photo shows:
 
 Pass the store's background color as `background` when it has one.
 
+Without a photo to classify (the person just wants a front, profile or back shot),
+run `node scripts/plan.mjs pose --view front|profile|back`: the pose is random among
+those that suit any garment in that view. `img-real-model` 2.0.0 always needs a pose,
+so never render it without one.
+
 ## 3. Generate shot by shot
 
 For each model shot, render `img-real-model` with the model descriptors plus the

@@ -7,7 +7,7 @@ description: Turn phone photos of a garment (laid flat, hanging or worn by someo
 
 Creates on-model product photos from photos of one garment. The garment must come out
 identical (color, quilting, zipper, pockets, logos); only the person, the pose and the
-setting are generated. Recipe `img-real-model` v1.2.0, bundled in `recipes/`, with
+setting are generated. Recipe `img-real-model` v2.0.0, bundled in `recipes/`, with
 the shot catalog in `recipes/catalog/shots.json`.
 
 ## Modes
@@ -19,7 +19,11 @@ Ask which one the person wants if it is not clear:
 2. **One shot per photo**: for each garment photo, classify what it shows and let the
    shot catalog pick the pose (see *One shot per photo*). Use this when the person
    brings their own photos and wants a model shot of each.
-3. **Upload existing**: publish images that already exist (a path, the last N files
+3. **Single shot in a view**: the person asks for a front, profile or back shot and
+   has no classified photo. Let the catalog pick a pose for that view
+   (`node scripts/plan.mjs pose --view front`); it is random among the poses that
+   suit any garment, and avoids the product's used poses when you pass `--used`.
+4. **Upload existing**: publish images that already exist (a path, the last N files
    in Downloads, or a folder). Skip to *Publish*.
 
 ## Inputs
@@ -106,10 +110,12 @@ The pose comes from the photo, never from a guess or a random pick:
 **With a store MCP connected** that offers `get_image_recipe`, call it with
 `{ "recipeId": "img-real-model", "variables": { ... } }` and use the returned
 `rendered.prompt`, `rendered.images` and `rendered.params`. The store may pin a
-version (1.0.0 has no poses) or return default variables; prefer them unless the
-person said otherwise.
+version (1.0.0 and 1.1.0 render without a pose) or return default variables; prefer
+them unless the person said otherwise.
 
-**Otherwise** render the bundled copy from this skill's folder. A posed shot:
+**Otherwise** render the bundled copy from this skill's folder. Since 2.0.0 every
+shot needs a `pose`; get it from `scripts/plan.mjs pose` (a classified photo, or
+`--view front|profile|back`) or from the full-set plan, never by hand:
 
 ```bash
 node scripts/render.mjs img-real-model --json \
@@ -119,10 +125,9 @@ node scripts/render.mjs img-real-model --json \
   --var backdrop=light_gray_vignette --var underlayer_color=white
 ```
 
-Since 1.2.0 a posed shot with `--var background=#RRGGBB` gets that plain solid color
-instead of the backdrop; use it when the store sets a background color. Without
-`pose`, the recipe renders the 1.0.0 prompt (`--var view=front|profile|back
---var background=#FFFFFF`, white when left out). `--json` returns `prompt`, `images` (input order),
+With `--var background=#RRGGBB` the shot gets that plain solid color instead of the
+backdrop; use it when the store sets a background color. Rendering without a pose
+fails with a message that points to `plan.mjs pose`. `--json` returns `prompt`, `images` (input order),
 `params.aspectRatio` (`4:5`) and the recommended `models`. Use the prompt exactly as
 rendered: do not translate, shorten or add to it.
 

@@ -89,7 +89,12 @@
         "safePose": { "type": "string" },
         "maxSameExpressionRun": { "type": "integer", "minimum": 1 },
         "cover": { "type": "object" },
-        "expressionFallbacks": { "type": "array", "items": { "type": "string" } }
+        "expressionFallbacks": { "type": "array", "items": { "type": "string" } },
+        "viewFacing": {
+          "type": "object",
+          "description": "For choosePose without a photo: the pose facings each requested view may use.",
+          "additionalProperties": { "type": "array", "items": { "enum": ["front", "three_quarter", "side", "back"] } }
+        }
       }
     },
     "shotLists": { "type": "object", "additionalProperties": { "$ref": "#/$defs/shotList" } }

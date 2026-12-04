@@ -183,6 +183,10 @@
           "type": "integer",
           "minimum": 1,
           "description": "Maximum length of the trimmed value."
+        },
+        "missingHint": {
+          "type": "string",
+          "description": "Added to the error when a required variable is missing, e.g. how to obtain it."
         }
       },
       "if": {

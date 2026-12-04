@@ -17,8 +17,8 @@ test("every recipe version passes validation", async () => {
 });
 
 test("versions: latest by default, earlier ones pinned, unknown ones refused", async () => {
-  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0", "1.2.0"]);
-  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.2.0");
+  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0", "2.0.0"]);
+  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "2.0.0");
   const old = await loadRecipeSet("img-real-model", undefined, "1.0.0");
   assert.equal(old.recipe.variables.pose, undefined);
   await assert.rejects(loadRecipeSet("img-real-model", undefined, "0.9.0"), /no version 0.9.0/);
@@ -40,34 +40,37 @@ test("nested sections on different variables", async () => {
 
 test("returns params, models and image order", async () => {
   const out = renderPrompt(await loadRecipeSet("img-real-model"), {
-    variables: model,
+    variables: { ...model, pose: "front_relaxed_arms" },
     modifiers: { rejectedAttempt: true }
   });
   assert.equal(out.params.aspectRatio, "4:5");
   assert.equal(out.models.default, "google");
   assert.deepEqual(out.images, ["garment", "model_reference", "rejected_attempt"]);
   assert.deepEqual(out.modifiers, ["rejected_attempt"]);
-  assert.equal(out.variables.view, "front");
-  assert.equal(out.variables.background, undefined, "no default since 1.2.0");
-  assert.ok(out.prompt.includes("Plain solid #FFFFFF background."), "white when left out without a pose");
+  assert.equal(out.variables.view, undefined, "no view variable since 2.0.0");
+  assert.equal(out.variables.background, undefined, "no default since 2.0.0");
   assert.deepEqual(out.output, { type: "image" });
 });
 
-test("img-real-model 1.2.0: a posed shot takes the background color, else the backdrop", async () => {
+test("img-real-model 2.0.0: pose required, view gone, background replaces the backdrop", async () => {
   const latest = await loadRecipeSet("img-real-model");
   const pinned = await loadRecipeSet("img-real-model", undefined, "1.1.0");
+  assert.throws(() => renderPrompt(latest, { variables: model }), (error) =>
+    error instanceof RecipeError && /Missing required variable "pose"/.test(error.message) && /choosePose/.test(error.message));
+  assert.throws(() => renderPrompt(latest, { variables: { ...model, pose: "back_view", view: "back" } }), /no variable "view"/);
   const posed = { ...model, pose: "front_relaxed_arms" };
   const colored = renderPrompt(latest, { variables: { ...posed, background: "#1F3A5F" } }).prompt;
   assert.ok(colored.includes("simplify the pose. Plain solid #1F3A5F background. "));
   assert.ok(!colored.includes("vignette"));
-  const backdrop = renderPrompt(latest, { variables: posed }).prompt;
-  assert.equal(backdrop, renderPrompt(pinned, { variables: posed }).prompt, "no color: same as 1.1.0");
-  for (const view of ["front", "profile", "back"]) {
-    for (const background of [undefined, "#FFFFFF", "#123456"]) {
-      const variables = { ...model, view, ...(background ? { background } : {}) };
-      assert.equal(renderPrompt(latest, { variables }).prompt, renderPrompt(pinned, { variables }).prompt, `${view} ${background}`);
+  for (const pose of ["front_relaxed_arms", "back_view", "over_shoulder_closeup"]) {
+    for (const extra of [{}, { expression: "open_smile" }, { backdrop: "pure_white", underlayer_color: "heather gray" }]) {
+      const variables = { ...model, pose, ...extra };
+      if (pose === "back_view") delete variables.expression;
+      assert.equal(renderPrompt(latest, { variables }).prompt, renderPrompt(pinned, { variables }).prompt, `no color: same as 1.1.0 (${pose})`);
     }
   }
+  const unposed = renderPrompt(pinned, { variables: { ...model, view: "profile" } }).prompt;
+  assert.ok(unposed.includes("full upper body, standing naturally"), "1.1.0 still renders without a pose");
 });
 
 test("classify-photo returns JSON and names its output schema", async () => {
@@ -86,7 +89,7 @@ test("rejects unknown and invalid variables", async () => {
 
 test("requires model descriptors", async () => {
   const set = await loadRecipeSet("img-real-model");
-  assert.throws(() => renderPrompt(set, { variables: { view: "front" } }), /model_sex/);
+  assert.throws(() => renderPrompt(set, { variables: { pose: "back_view" } }), /model_sex/);
 });
 
 test("rejects unknown adjustments and modifiers the recipe does not accept", async () => {

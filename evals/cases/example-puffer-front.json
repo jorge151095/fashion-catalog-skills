@@ -2,6 +2,7 @@
   "$schema": "../schema/case.schema.json",
   "id": "example-puffer-front",
   "recipeId": "img-real-model",
+  "recipeVersion": "1.0.0",
   "variables": {
     "model_sex": "female",
     "model_age_group": "young",

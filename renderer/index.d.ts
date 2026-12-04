@@ -9,6 +9,8 @@ export interface RecipeVariable {
   pattern?: string;
   normalize?: "collapse_whitespace" | "none";
   maxLength?: number;
+  /** Added to the error when a required variable is missing. */
+  missingHint?: string;
   description: string;
 }
 

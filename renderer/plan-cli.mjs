@@ -7,6 +7,7 @@
 //   node renderer/plan-cli.mjs check --plan plan.json --images images.json
 //   node renderer/plan-cli.mjs classes
 //   node renderer/plan-cli.mjs pose --classification @classified.json --used back_view --seed P-1
+//   node renderer/plan-cli.mjs pose --view front
 import { readFile } from "node:fs/promises";
 import { checkShotSet, choosePose, inputPhotoPlan, planShots, readClassification, shotClasses, PlanError } from "./shots.mjs";
 import { DEFAULT_RECIPES_DIR, loadShotCatalog } from "./load.mjs";
@@ -17,10 +18,13 @@ const USAGE = `Usage:
   inputs  [--features <json|@file>] [--json]
   check   --plan <file> --images <file> [--json]
   classes
-  pose    (--classification <json|@file> | --photo <kind>) [--features <json|@file>]
-          [--model-sex female|male] [--used pose,pose] [--seed <product id>] [--json]
+  pose    (--classification <json|@file> | --photo <kind> | --view front|profile|back)
+          [--features <json|@file>] [--model-sex female|male] [--used pose,pose]
+          [--seed <id>] [--json]
           Picks the pose for one photo: classify it with the classify-photo recipe,
           then pass its JSON here. --features (confirmed by the person) override it.
+          With --view and no photo, the pose is random among those that suit any
+          garment in that view (reproducible with --seed).
 
 Features: garmentType (jacket, hoodie, vest, sweatshirt, other), closure (zip, buttons,
 none), hasHood, hasPockets, hasKangarooPocket, hasHighCollar, hasLogo, hasSleeveDetail,
@@ -58,6 +62,7 @@ function parse(argv) {
       case "--plan": opts.plan = next(); break;
       case "--classification": opts.classification = next(); break;
       case "--photo": opts.photo = next(); break;
+      case "--view": opts.view = next(); break;
       case "--used": opts.usedPoses = next().split(",").map((s) => s.trim()).filter(Boolean); break;
       case "--images": opts.images = next(); break;
       case "--recipes": opts.dir = next(); break;
@@ -124,11 +129,11 @@ async function main() {
       photo = photo ?? read.photo;
       detected = read.features;
     }
-    if (!photo) throw new PlanError("pose needs --classification or --photo.");
-    const choice = choosePose(catalog, { photo, features: { ...detected, ...(features ?? {}) }, modelSex: opts.modelSex, usedPoses: opts.usedPoses, seed: opts.seed });
+    if (!photo && !opts.view) throw new PlanError("pose needs --classification, --photo or --view.");
+    const choice = choosePose(catalog, { photo, view: opts.view, features: { ...detected, ...(features ?? {}) }, modelSex: opts.modelSex, usedPoses: opts.usedPoses, seed: opts.seed });
     if (opts.json) return line(JSON.stringify(choice, null, 2));
     if (!choice.modelShot) return line(`${photo}: no model shot. ${choice.reason} Publish it as ${choice.useAs}.`);
-    line(`${photo}: ${choice.pose} (${choice.framing}${choice.expression ? `, ${choice.expression}` : ""})${choice.fallback ? "  <- safe pose" : ""}${choice.alreadyUsed ? "  <- already used on this product" : ""}`);
+    line(`${photo ?? `view ${opts.view} (random)`}: ${choice.pose} (${choice.framing}${choice.expression ? `, ${choice.expression}` : ""})${choice.fallback ? "  <- safe pose" : ""}${choice.alreadyUsed ? "  <- already used on this product" : ""}`);
     line(`Render: ${choice.recipe.recipe}@${choice.recipe.version} ${Object.entries(choice.variables).map(([k, v]) => `--var ${k}=${v}`).join(" ")}`);
     return;
   }

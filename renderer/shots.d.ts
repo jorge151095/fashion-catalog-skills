@@ -47,6 +47,9 @@ export type ModelFreeShotId =
   | "feature_demo"
   | "color_lineup";
 
+/** Views choosePose accepts without a photo, keys of catalog.rules.viewFacing. */
+export type PoseView = "front" | "profile" | "back";
+
 export type GarmentType = "jacket" | "hoodie" | "vest" | "sweatshirt" | "other";
 export type Closure = "zip" | "buttons" | "none";
 export type ModelSex = "female" | "male";
@@ -93,6 +96,7 @@ export interface ShotCatalog {
     maxSameExpressionRun: number;
     cover: Record<string, unknown>;
     expressionFallbacks: Expression[];
+    viewFacing: Record<PoseView, Array<"front" | "three_quarter" | "side" | "back">>;
   };
   shotLists: Record<string, unknown>;
   [key: string]: unknown;
@@ -149,13 +153,18 @@ export interface Classification {
 // choosePose
 
 export interface ChoosePoseOptions {
-  photo: PhotoKind;
+  /** What a classified photo shows. Deterministic choice; takes precedence over `view`. */
+  photo?: PhotoKind | null;
+  /** Without a photo: random pose among those that suit any garment in this view. */
+  view?: PoseView;
   features?: GarmentFeaturesInput;
   modelSex?: ModelSex;
   /** Poses already used on the product; repeats count. */
   usedPoses?: string[];
-  /** Tie-breaker, e.g. the product id. */
+  /** With a photo: tie-breaker, e.g. the product id. With a view: seed for a reproducible random pick. */
   seed?: string;
+  /** View mode only: random source returning [0, 1). Defaults to the seed, else Math.random. */
+  random?: () => number;
 }
 
 /** Variables to merge into the img-real-model render (with the model descriptors and `background`). */
@@ -167,7 +176,11 @@ export interface PoseVariables {
 
 interface ChoosePoseBase {
   catalogVersion: string;
-  photo: PhotoKind;
+  /** "photo": chosen from a classified photo; "view": random for a requested view. */
+  mode: "photo" | "view";
+  photo: PhotoKind | null;
+  /** Set in view mode. */
+  view?: PoseView;
   /** The features used: the caller's, plus what the photo kind implies when unknown. */
   features: GarmentFeatures;
 }
@@ -180,19 +193,22 @@ export interface ModelShotChoice extends ChoosePoseBase {
   framing: Framing;
   /** null when the face is not visible (e.g. back_view). */
   expression: Expression | null;
-  /** Set when no candidate fitted and the safe pose was used. */
+  /** Photo mode: set when no candidate fitted and the safe pose was used. */
   fallback?: true;
   /** True when the chosen pose is already in usedPoses (every candidate was used). */
   alreadyUsed: boolean;
-  /** Acceptable poses, best first. */
+  /** Photo mode: acceptable poses, best first. View mode: the view's whole pool. */
   candidates: PoseId[];
-  rejected: Array<{ pose: PoseId; why: "unsupported" | "incompatible" | "needs another input photo" }>;
-  /** Recipe and version the variables are for (img-real-model 1.2.0). */
+  /** Photo mode only. */
+  rejected?: Array<{ pose: PoseId; why: "unsupported" | "incompatible" | "needs another input photo" }>;
+  /** Recipe and version the variables are for (img-real-model 2.0.0). */
   recipe: { recipe: string; version: string };
   variables: PoseVariables;
 }
 
 export interface NoModelShotChoice extends ChoosePoseBase {
+  mode: "photo";
+  photo: PhotoKind;
   modelShot: false;
   /** Publish the photo as it is, as this model-free shot. */
   useAs: ModelFreeShotId;
@@ -280,6 +296,8 @@ export const OWNER_CONFIRMED: readonly ["isActivewear", "hasFeatureDemo"];
 export function choosePose(catalog: ShotCatalog, options: ChoosePoseOptions): ChoosePoseResult;
 export function readClassification(catalog: ShotCatalog, output: string | ClassifyPhotoOutput | unknown): Classification;
 export function photoKinds(catalog: ShotCatalog): PhotoKind[];
+export function poseViews(catalog: ShotCatalog): PoseView[];
+export function posesForView(catalog: ShotCatalog, view: PoseView): PoseId[];
 export function planShots(catalog: ShotCatalog, options: PlanOptions): ShotPlan;
 export function checkShotSet(plan: ShotPlan, images: Array<{ file: string; class: string }>): ShotSetCheck;
 export function inputPhotoPlan(catalog: ShotCatalog, features?: GarmentFeaturesInput): InputPhotoGuide;

@@ -54,11 +54,13 @@ espera tu confirmación.
 node renderer/cli.mjs img-real-model --json \
   --var model_sex=female --var model_age_group=young \
   --var model_skin_tone=medium --var model_hair_length=long \
-  --var view=front --var background=#FFFFFF
+  --var pose=front_relaxed_arms --var background=#FFFFFF
 ```
 
-Receta `img-real-model@1.2.0` (sin pose produce exactamente la 1.0.0) · modelo:
-_pendiente_ · proporción `4:5` · entradas: foto de la prenda, referencia de la modelo.
+Receta `img-real-model@2.0.0` (la pose es obligatoria; elige una con
+`node renderer/plan-cli.mjs pose --view front`, o fija la 1.1.0 para el prompt sin
+pose) · modelo: _pendiente_ · proporción `4:5` · entradas: foto de la prenda,
+referencia de la modelo.
 </details>
 
 #### Set completo: plan de tomas con semilla (v1.1)
@@ -94,8 +96,9 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 `node renderer/plan-cli.mjs pose`) elige la pose a partir de ella: una foto de espalda
 da una pose de espalda, una del forro la pose abierta, una de frente una pose de
 frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene. Los
-acercamientos de la tela se publican tal cual. Una toma con pose usa el color de fondo
-de la tienda con `--var background=#RRGGBB`.
+acercamientos de la tela se publican tal cual. Sin foto, `--view front|profile|back`
+elige al azar una pose que le queda a cualquier prenda en esa vista. Una toma usa el
+color de fondo de la tienda con `--var background=#RRGGBB`.
 
 **Fotos de entrada.** Lo óptimo son 5 por color y el mínimo 3 (frente cerrado,
 espalda y un detalle de la tela y el cierre). Toma las fotos con luz de 5000–5600 K y

@@ -5,7 +5,28 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
-## [1.2.0] - 2026-12-03
+## [2.0.0] - 2026-12-03
+
+### Breaking
+
+- `img-real-model` 2.0.0 requires `pose` and no longer has a `view` variable.
+  Rendering it without a pose throws a `RecipeError` that points to `choosePose`. The
+  unposed prompt stays available in the archived 1.0.0 and 1.1.0
+  (`recipes/versions/img-real-model/`), so callers pinned to them see no change and
+  the 127 parity fixtures are untouched.
+
+### Migration
+
+- Pick the pose with `choosePose` from `fashion-catalog-skills/shots` and pass its
+  `variables` (`pose`, `framing`, `expression`) to `img-real-model`.
+  - With a photo: classify it with `classify-photo`, read the output with
+    `readClassification`, then `choosePose(catalog, { photo, features, usedPoses, seed })`.
+  - Without a photo: what used to be `view` goes to `choosePose`:
+    `choosePose(catalog, { view: "front" | "profile" | "back", usedPoses })`.
+- Send the store's background color as `background` (no default any more); leave it
+  out to get the catalog backdrop.
+- To keep the old unposed prompt, pin `img-real-model` 1.1.0 (or 1.0.0) with
+  `loadRecipeSet("img-real-model", dir, "1.1.0")` or `--recipe-version 1.1.0`.
 
 ### Added
 
@@ -13,29 +34,32 @@ versions: [Semantic Versioning](https://semver.org/).
   product photo is (`catalog.inputPhotos`) and which garment features it shows
   (`catalog.features`, null when not visible; `isActivewear` and `hasFeatureDemo`
   are always null). Output schema: `schema/classify-photo.output.schema.json`.
-  Recipes can now declare `output` (`image` or `json`), returned by `renderPrompt`.
-- `choosePose(catalog, { photo, features, modelSex, usedPoses, seed })` and
-  `readClassification(catalog, output)` in `./shots`, and `fcs-plan pose`: one
-  classified photo gives one pose, deterministic, compatible with the garment,
-  preferring poses the product does not use yet, falling back to the safe pose.
-  Close-ups of fabric or zipper and feature demos return `modelShot: false`.
+  Recipes can now declare `output` (`image` or `json`), returned by `renderPrompt`,
+  and `missingHint` on a variable, added to the missing-variable error.
+- `choosePose(catalog, options)`, `readClassification`, `posesForView` and
+  `poseViews` in `./shots`, and `fcs-plan pose`:
+  - with `photo`: deterministic; candidates from the photo kind, compatible with the
+    garment, the least-used first, the safe pose as fallback; close-ups of fabric or
+    zipper and feature demos return `modelShot: false`;
+  - with `view` and no photo: random among the poses of that view that suit any
+    garment (empty `compatibleWith`, no required input), the least-used first;
+    reproducible with `seed` or an injected `random`, otherwise `Math.random`.
 - TypeScript types for `./shots` (`renderer/shots.d.ts`): `ChoosePoseResult`
   (`ModelShotChoice | NoModelShotChoice`), `ClassifyPhotoOutput`, `Classification`,
   `ShotCatalog`, `ShotPlan` and the catalog id unions, checked against the catalog by
   a test.
 - Shot catalog 1.2.0: each input photo kind has a `detect` hint, `modelShot`, its
-  candidate `poses` in preference tiers, `implies` and `useAs`.
+  candidate `poses` in preference tiers, `implies` and `useAs`; `rules.viewFacing`
+  maps views to pose facings; `rules.modelShotRecipe` is `img-real-model` 2.0.0.
 - MCP contract 1.1: optional `poses` on `attach_product_images` and `pose` on every
   returned image, so agents can avoid repeating poses.
-- Skills: `img-real-model` gains a one-shot-per-photo mode (classify, confirm,
-  choose the pose, render, publish with poses).
+- Skills: `img-real-model` gains one-shot-per-photo and single-shot-in-a-view modes,
+  and publishes with poses.
 
 ### Changed
 
-- `img-real-model` 1.2.0: a posed shot uses the solid `background` color when one is
-  given, instead of the backdrop. `background` has no default any more; without a
-  pose the prompt still says #FFFFFF, byte-identical to 1.0.0. 1.1.0 is kept in
-  `recipes/versions/`.
+- `img-real-model` 2.0.0 uses the solid `background` color when one is given,
+  instead of the backdrop.
 
 ## [1.1.0] - 2026-12-02
 

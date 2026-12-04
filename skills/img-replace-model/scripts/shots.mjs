@@ -12,7 +12,8 @@
 //   - the same seed and inputs always give the same plan.
 //
 // choosePose (one classified photo -> one pose) follows the same compatibility rules,
-// prefers poses the product does not use yet, and falls back to the safe pose.
+// prefers poses the product does not use yet, and falls back to the safe pose. Without
+// a photo it picks at random, for a requested view, among poses that suit any garment.
 
 export class PlanError extends Error {
   constructor(message) {
@@ -391,37 +392,45 @@ export function photoKinds(catalog) {
 }
 
 /**
- * Chooses the pose for a model shot made from one classified input photo.
- * Pure and deterministic: the same arguments always return the same pose.
+ * Chooses the pose for a model shot.
  *
- * Candidates come from the photo kind's `poses` tiers in the catalog. A pose is kept
+ * With `photo` (what a classified input photo shows) the choice is deterministic:
+ * candidates come from the photo kind's `poses` tiers in the catalog. A pose is kept
  * only if it is supported, the garment meets its compatibility (unknown features do
  * not), and any input it requires is this photo. Among the kept poses the one used
  * least in `usedPoses` wins, then the earlier tier, then a hash of the seed. With no
  * candidate left, the safe pose is used. Photos that cannot become a model shot
  * (`modelShot: false`) return `modelShot: false` and no pose.
  *
+ * Without `photo`, `view` (front, profile or back) is required and the pose is random
+ * among the supported poses of that view that suit any garment (empty compatibleWith,
+ * no required input), preferring the ones used least. `random` (a function returning
+ * [0, 1)) or `seed` makes it reproducible; with neither it uses Math.random.
+ *
  * @param {object} catalog The shot catalog.
  * @param {object} options
- * @param {string} options.photo What the photo shows: one of photoKinds(catalog).
+ * @param {string} [options.photo] What the photo shows: one of photoKinds(catalog).
+ * @param {"front"|"profile"|"back"} [options.view] Requested view when there is no photo.
  * @param {object} [options.features] Garment features; null or missing means unknown.
  * @param {"female"|"male"} [options.modelSex] Sex of the model.
  * @param {string[]} [options.usedPoses] Poses already used on the product (repeats count).
- * @param {string} [options.seed] Tie-breaker, e.g. the product id.
+ * @param {string} [options.seed] Tie-breaker with a photo; random seed without one.
+ * @param {() => number} [options.random] Random source for the view mode.
  */
 export function choosePose(catalog, options = {}) {
   const { photo, modelSex, usedPoses = [], seed = "" } = options;
-  const kind = catalog.inputPhotos.shots.find((shot) => shot.id === photo);
-  if (!kind) throw new PlanError(`Unknown photo kind "${photo}". Known: ${photoKinds(catalog).join(", ")}.`);
   if (modelSex !== undefined && !["female", "male"].includes(modelSex)) {
     throw new PlanError('modelSex must be "female" or "male".');
   }
   if (!Array.isArray(usedPoses) || usedPoses.some((p) => typeof p !== "string")) {
     throw new PlanError("usedPoses must be an array of pose ids.");
   }
+  if (photo === undefined || photo === null) return choosePoseForView(catalog, options);
+  const kind = catalog.inputPhotos.shots.find((shot) => shot.id === photo);
+  if (!kind) throw new PlanError(`Unknown photo kind "${photo}". Known: ${photoKinds(catalog).join(", ")}.`);
   const known = normalizeFeatures(catalog, options.features ?? {});
   const features = { ...(kind.implies ?? {}), ...known };
-  const base = { catalogVersion: catalog.version, photo, features };
+  const base = { catalogVersion: catalog.version, mode: "photo", photo, features };
 
   if (kind.modelShot === false) {
     return { ...base, modelShot: false, useAs: kind.useAs, pose: null, variables: null,
@@ -448,10 +457,21 @@ export function choosePose(catalog, options = {}) {
 
   const fallback = candidates.length === 0;
   const id = fallback ? catalog.rules.safePose : candidates[0].id;
+  return modelShotChoice(catalog, base, id, {
+    fallback,
+    alreadyUsed: uses(id) > 0,
+    candidates: candidates.map((c) => c.id),
+    rejected
+  });
+}
+
+/** The model-shot result shared by both choosePose modes. */
+function modelShotChoice(catalog, base, id, extra) {
   const pose = catalog.poses[id];
   const framing = pose.defaultFraming;
   const defaultExpression = Object.keys(catalog.expressions).find((key) => catalog.expressions[key].default);
   const expression = pose.faceVisible === false ? null : defaultExpression;
+  const { fallback, ...rest } = extra;
   return {
     ...base,
     modelShot: true,
@@ -461,10 +481,47 @@ export function choosePose(catalog, options = {}) {
     framing,
     expression,
     ...(fallback ? { fallback: true } : {}),
-    alreadyUsed: uses(id) > 0,
-    candidates: candidates.map((c) => c.id),
-    rejected,
+    ...rest,
     recipe: { ...catalog.rules.modelShotRecipe },
     variables: { pose: id, framing, ...(expression ? { expression } : {}) }
   };
+}
+
+/** The views choosePose accepts without a photo, from catalog.rules.viewFacing. */
+export function poseViews(catalog) {
+  return Object.keys(catalog.rules.viewFacing ?? {});
+}
+
+/** Poses that suit any garment in a view: supported, empty compatibleWith, no required input. */
+export function posesForView(catalog, view) {
+  const facings = catalog.rules.viewFacing?.[view];
+  if (!facings) throw new PlanError(`Unknown view "${view}". Known: ${poseViews(catalog).join(", ")}.`);
+  return Object.entries(catalog.poses)
+    .filter(([, pose]) => pose.supported !== false
+      && facings.includes(pose.facing)
+      && (pose.compatibleWith ?? []).length === 0
+      && (pose.requiresInput ?? []).length === 0)
+    .map(([id]) => id);
+}
+
+function choosePoseForView(catalog, options) {
+  const { view, usedPoses = [], seed, random } = options;
+  if (view === undefined || view === null) {
+    throw new PlanError(`choosePose needs a photo (${photoKinds(catalog).join(", ")}) or a view (${poseViews(catalog).join(", ")}).`);
+  }
+  if (random !== undefined && typeof random !== "function") throw new PlanError("random must be a function returning a number in [0, 1).");
+  const pool = posesForView(catalog, view);
+  if (pool.length === 0) throw new PlanError(`The catalog has no pose for view "${view}" that suits every garment.`);
+  const features = normalizeFeatures(catalog, options.features ?? {});
+  const uses = (id) => usedPoses.filter((p) => p === id).length;
+  const least = Math.min(...pool.map(uses));
+  const candidates = pool.filter((id) => uses(id) === least);
+  const draw = random ?? (seed !== undefined && seed !== "" ? prng(`${seed}|${view}`) : Math.random);
+  const value = draw();
+  if (typeof value !== "number" || !(value >= 0 && value < 1)) throw new PlanError("random must return a number in [0, 1).");
+  const id = candidates[Math.floor(value * candidates.length)];
+  return modelShotChoice(catalog, { catalogVersion: catalog.version, mode: "view", photo: null, view, features }, id, {
+    alreadyUsed: least > 0,
+    candidates: pool
+  });
 }

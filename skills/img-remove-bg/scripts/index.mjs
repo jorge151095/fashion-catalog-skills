@@ -64,7 +64,7 @@ function resolveVariables(recipe, provided, tables) {
   for (const [key, def] of Object.entries(defs)) {
     const value = provided[key] ?? def.default;
     if (value === undefined || value === null) {
-      if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".`);
+      if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".${def.missingHint ? ` ${def.missingHint}` : ""}`);
       continue;
     }
     if (typeof value !== "string") {
@@ -79,7 +79,7 @@ function resolveVariables(recipe, provided, tables) {
       const cleaned = normalize(value);
       if (cleaned === "") {
         // Empty after normalizing counts as not given.
-        if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".`);
+        if (def.required) throw new RecipeError(`Missing required variable "${key}" for "${recipe.id}".${def.missingHint ? ` ${def.missingHint}` : ""}`);
         continue;
       }
       if (def.pattern && !new RegExp(def.pattern).test(cleaned)) {

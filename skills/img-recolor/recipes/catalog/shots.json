@@ -574,7 +574,7 @@
   "rules": {
     "modelShotRecipe": {
       "recipe": "img-real-model",
-      "version": "1.2.0"
+      "version": "2.0.0"
     },
     "safePose": "front_relaxed_arms",
     "maxSameExpressionRun": 2,
@@ -587,7 +587,19 @@
       "calm_closed_mouth",
       "open_smile",
       "looking_off_camera"
-    ]
+    ],
+    "viewFacing": {
+      "front": [
+        "front",
+        "three_quarter"
+      ],
+      "profile": [
+        "side"
+      ],
+      "back": [
+        "back"
+      ]
+    }
   },
   "shotLists": {
     "standard_9": {

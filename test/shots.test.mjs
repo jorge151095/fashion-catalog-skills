@@ -423,7 +423,61 @@ test("shots.d.ts unions match the catalog", async () => {
   assert.deepEqual(union("ModelFreeShotId"), sorted(Object.keys(catalog.modelFreeShots)));
   assert.deepEqual(union("GarmentType"), sorted(catalog.features.garmentType.values));
   assert.deepEqual(union("Closure"), sorted(catalog.features.closure.values));
+  assert.deepEqual(union("PoseView"), sorted(Object.keys(catalog.rules.viewFacing)));
   for (const key of Object.keys(catalog.features)) assert.ok(dts.includes(`  ${key}?:`), key);
   const shots = await import("../renderer/shots.mjs");
   for (const name of Object.keys(shots)) assert.ok(new RegExp(`export (function|class|const) ${name}\\b`).test(dts), `${name} is typed`);
+});
+
+// ---------------------------------------------------------------------------
+// 2.0: no photo -> random pose for a view, among poses that suit any garment.
+
+const { posesForView, poseViews } = await import("../renderer/shots.mjs");
+
+test("choosePose by view: the pools are the any-garment poses of each view", () => {
+  assert.deepEqual(poseViews(catalog), ["front", "profile", "back"]);
+  assert.deepEqual(posesForView(catalog, "front").sort(), ["front_relaxed_arms", "full_body_stance", "three_quarter_hand_in_hair"]);
+  assert.deepEqual(posesForView(catalog, "profile"), ["side_profile_head_to_camera"]);
+  assert.deepEqual(posesForView(catalog, "back").sort(), ["back_look_over_shoulder", "back_view"]);
+  for (const view of poseViews(catalog)) {
+    for (const id of posesForView(catalog, view)) {
+      const pose = catalog.poses[id];
+      assert.equal((pose.compatibleWith ?? []).length, 0, id);
+      assert.equal((pose.requiresInput ?? []).length, 0, id);
+      assert.notEqual(pose.supported, false, id);
+    }
+  }
+  assert.throws(() => posesForView(catalog, "top"), PlanError);
+});
+
+test("choosePose by view: random, reproducible when asked, avoids used poses", () => {
+  const pool = posesForView(catalog, "front");
+  const seen = new Set();
+  for (let i = 0; i < pool.length; i++) {
+    const choice = choosePose(catalog, { view: "front", random: () => i / pool.length });
+    assert.equal(choice.mode, "view");
+    assert.equal(choice.photo, null);
+    assert.equal(choice.modelShot, true);
+    assert.equal(choice.recipe.version, realModel.recipe.version);
+    seen.add(choice.pose);
+    renderPrompt(realModel, { variables: { ...model, ...choice.variables } });
+  }
+  assert.deepEqual([...seen].sort(), [...pool].sort(), "every pose in the pool is reachable");
+  assert.deepEqual(choosePose(catalog, { view: "back", seed: "P-1" }), choosePose(catalog, { view: "back", seed: "P-1" }));
+  assert.equal(choosePose(catalog, { view: "back", usedPoses: ["back_view"], random: () => 0 }).pose, "back_look_over_shoulder");
+  const all = choosePose(catalog, { view: "profile", usedPoses: ["side_profile_head_to_camera"] });
+  assert.equal(all.pose, "side_profile_head_to_camera");
+  assert.equal(all.alreadyUsed, true);
+  const unseeded = new Set(Array.from({ length: 60 }, () => choosePose(catalog, { view: "front" }).pose));
+  assert.ok(unseeded.size > 1, "no seed: real randomness");
+  for (const pose of unseeded) assert.ok(pool.includes(pose));
+  assert.equal(choosePose(catalog, { view: "back", random: () => 0.99 }).expression === null, choosePose(catalog, { view: "back", random: () => 0.99 }).pose === "back_view");
+});
+
+test("choosePose by view: a photo wins, bad input is refused", () => {
+  assert.equal(choosePose(catalog, { photo: "hood", view: "back" }).pose, "hood_up_adjusting");
+  assert.throws(() => choosePose(catalog, {}), /photo .* or a view/);
+  assert.throws(() => choosePose(catalog, { view: "top" }), PlanError);
+  assert.throws(() => choosePose(catalog, { view: "front", random: () => 1 }), PlanError);
+  assert.throws(() => choosePose(catalog, { view: "front", random: 0.5 }), PlanError);
 });

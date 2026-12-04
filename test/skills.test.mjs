@@ -38,7 +38,7 @@ for (const skill of Object.keys(SKILLS)) {
   test(`${skill}: bundled renderer works on its own`, async () => {
     const { stdout } = await run("node", [`skills/${skill}/scripts/render.mjs`, skill, "--json",
       ...(skill === "img-real-model"
-        ? ["--var", "model_sex=male", "--var", "model_age_group=adult", "--var", "model_skin_tone=dark", "--var", "model_hair_length=short"]
+        ? ["--var", "model_sex=male", "--var", "model_age_group=adult", "--var", "model_skin_tone=dark", "--var", "model_hair_length=short", "--var", "pose=front_relaxed_arms"]
         : skill === "img-recolor" ? ["--var", "target_color=#1F3A5F"] : [])], { cwd: root });
     const out = JSON.parse(stdout);
     assert.equal(out.recipeId, skill);
