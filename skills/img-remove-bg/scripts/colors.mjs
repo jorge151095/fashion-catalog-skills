@@ -161,7 +161,8 @@ const EXPOSURE = { dark: "underexposed", bright: "overexposed" };
 export function describeLighting(lighting) {
   if (!lighting || !LIGHTING_KINDS[lighting.kind]) return undefined;
   const words = [LIGHTING_KINDS[lighting.kind]];
-  if (lighting.cast && lighting.cast !== "none") words[0] += ` with a ${lighting.cast} cast`;
+  const cast = typeof lighting.cast === "string" ? lighting.cast.trim() : "";
+  if (cast && cast.toLowerCase() !== "none") words[0] += ` with a ${cast} cast`;
   if (EXPOSURE[lighting.exposure]) words.push(EXPOSURE[lighting.exposure]);
   return words.join(", ");
 }

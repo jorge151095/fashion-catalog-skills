@@ -68,6 +68,7 @@ test("describeLighting: kind, cast and exposure in words", () => {
   assert.equal(describeLighting({ kind: "daylight", cast: "none", exposure: "normal" }), "daylight");
   assert.equal(describeLighting({ kind: "warm_indoor", cast: "yellow", exposure: "dark" }), "warm indoor light with a yellow cast, underexposed");
   assert.equal(describeLighting({ kind: "candle", cast: "none", exposure: "normal" }), undefined);
+  assert.equal(describeLighting({ kind: "shade", cast: " None ", exposure: "normal" }), "shade", "no cast, whatever its case");
   assert.equal(describeLighting(undefined), undefined);
 });
 

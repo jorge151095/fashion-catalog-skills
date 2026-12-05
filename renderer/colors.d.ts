@@ -34,6 +34,14 @@ export const BOX_SCALE: 1000;
 export const BOX_TRIM: number;
 export const LIGHTING_KIND_IDS: readonly LightingKind[];
 export const EXPOSURE_IDS: readonly Exposure[];
+/** Most color zones read from one photo. */
+export const MAX_COLOR_ZONES: 4;
+/** Longest zone name. */
+export const MAX_ZONE_PART_LENGTH: 40;
+/** Longest lighting cast. */
+export const MAX_CAST_LENGTH: 60;
+/** Plain words only, for strings that go into the image prompt. */
+export const PLAIN_WORDS: RegExp;
 
 export function rgbToLab(rgb: [number, number, number]): Lab;
 export function colorBoxRegion(box: unknown, width: number, height: number, trim?: number): PixelRegion | null;
@@ -41,12 +49,3 @@ export function medianLab(pixels: ArrayLike<number> | null | undefined, channels
 export function describeColor(lab: Lab): string;
 export function describeGarmentColors(zones: readonly MeasuredColorZone[] | null | undefined): string | undefined;
 export function describeLighting(lighting: PhotoLighting | null | undefined): string | undefined;
-
-/** Most color zones read from one photo. */
-export declare const MAX_COLOR_ZONES: number;
-/** Longest zone name. */
-export declare const MAX_ZONE_PART_LENGTH: number;
-/** Longest lighting cast. */
-export declare const MAX_CAST_LENGTH: number;
-/** Plain words only, for strings that go into the image prompt. */
-export declare const PLAIN_WORDS: RegExp;

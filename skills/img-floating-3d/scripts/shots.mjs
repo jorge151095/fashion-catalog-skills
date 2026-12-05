@@ -391,7 +391,7 @@ function readColorZones(colors) {
         zone &&
         typeof zone.part === "string" &&
         PLAIN_WORDS.test(zone.part.trim()) &&
-        zone.part.length <= MAX_ZONE_PART_LENGTH &&
+        zone.part.trim().length <= MAX_ZONE_PART_LENGTH &&
         Array.isArray(zone.box_2d) &&
         zone.box_2d.length === 4 &&
         zone.box_2d.every(Number.isFinite)
@@ -405,7 +405,7 @@ function readLighting(lighting) {
   if (!lighting || typeof lighting !== "object") return undefined;
   const { kind, cast, exposure } = lighting;
   if (!LIGHTING_KIND_IDS.includes(kind) || !EXPOSURE_IDS.includes(exposure)) return undefined;
-  if (typeof cast !== "string" || !PLAIN_WORDS.test(cast.trim()) || cast.length > MAX_CAST_LENGTH) return undefined;
+  if (typeof cast !== "string" || !PLAIN_WORDS.test(cast.trim()) || cast.trim().length > MAX_CAST_LENGTH) return undefined;
   return { kind, cast: cast.trim(), exposure };
 }
 
