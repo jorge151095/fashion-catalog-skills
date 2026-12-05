@@ -14,7 +14,7 @@
 // prefers poses the product does not use yet, and falls back to the safe pose. Without
 // a photo it picks at random, for a requested view, among poses that suit any garment.
 
-import { EXPOSURE_IDS, LIGHTING_KIND_IDS } from "./colors.mjs";
+import { EXPOSURE_IDS, LIGHTING_KIND_IDS, MAX_CAST_LENGTH, MAX_COLOR_ZONES, MAX_ZONE_PART_LENGTH, PLAIN_WORDS } from "./colors.mjs";
 import { hashSeed, seededRandom } from "./index.mjs";
 
 export class PlanError extends Error {
@@ -376,12 +376,6 @@ export function readClassification(catalog, output) {
   if (lighting) read.lighting = lighting;
   return read;
 }
-
-const MAX_COLOR_ZONES = 4;
-const MAX_ZONE_PART_LENGTH = 40;
-const MAX_CAST_LENGTH = 60;
-// Plain words only: these strings go into the image prompt, and a photo may carry text.
-const PLAIN_WORDS = /^[A-Za-z][A-Za-z ,-]*$/;
 
 /**
  * Valid color zones only: { part, box_2d } with a non-empty part and four numbers.

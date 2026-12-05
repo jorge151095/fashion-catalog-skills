@@ -2,13 +2,18 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
+  BOX_SCALE,
   colorBoxRegion,
   describeColor,
   describeGarmentColors,
   describeLighting,
   EXPOSURE_IDS,
   LIGHTING_KIND_IDS,
+  MAX_CAST_LENGTH,
+  MAX_COLOR_ZONES,
+  MAX_ZONE_PART_LENGTH,
   medianLab,
+  PLAIN_WORDS,
   rgbToLab
 } from "../renderer/colors.mjs";
 
@@ -69,4 +74,19 @@ test("describeLighting: kind, cast and exposure in words", () => {
 test("lighting ids match the output schema", () => {
   assert.deepEqual(schema.properties.lighting.properties.kind.enum, [...LIGHTING_KIND_IDS]);
   assert.deepEqual(schema.properties.lighting.properties.exposure.enum, [...EXPOSURE_IDS]);
+});
+
+test("color limits match the output schema", () => {
+  const { colors, lighting } = schema.properties;
+  assert.equal(colors.maxItems, MAX_COLOR_ZONES);
+  assert.equal(colors.items.properties.part.maxLength, MAX_ZONE_PART_LENGTH);
+  assert.equal(colors.items.properties.part.pattern, PLAIN_WORDS.source);
+  assert.equal(colors.items.properties.box_2d.items.maximum, BOX_SCALE);
+  assert.equal(lighting.properties.cast.maxLength, MAX_CAST_LENGTH);
+  assert.equal(lighting.properties.cast.pattern, PLAIN_WORDS.source);
+});
+
+test("img-real-model takes photo_lighting in the same plain words", async () => {
+  const recipe = JSON.parse(await readFile(new URL("../recipes/img-real-model.json", import.meta.url), "utf8"));
+  assert.equal(recipe.variables.photo_lighting.pattern, PLAIN_WORDS.source);
 });

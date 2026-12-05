@@ -14,6 +14,17 @@ export const BOX_SCALE = 1000;
 /** Share of each side of a box left out before measuring, so edges and seams don't count. */
 export const BOX_TRIM = 0.15;
 
+// Limits on classify-photo's `colors` and `lighting`, shared by readClassification
+// (renderer/shots.mjs) and kept equal to schema/classify-photo.output.schema.json by a test.
+/** Most color zones read from one photo. */
+export const MAX_COLOR_ZONES = 4;
+/** Longest zone name ("body", "collar lining"). */
+export const MAX_ZONE_PART_LENGTH = 40;
+/** Longest lighting cast ("yellow", "cool blue-green"). */
+export const MAX_CAST_LENGTH = 60;
+/** Plain words only: these strings go into the image prompt, and a photo may carry text. */
+export const PLAIN_WORDS = /^[A-Za-z][A-Za-z ,-]*$/;
+
 // Thresholds on CIELAB (D65). Lightness buckets on L*, saturation on chroma C*ab,
 // hue family on the CIELAB hue angle (not HSV). The lightness words are
 // calibrated to how image models render them, not to dictionary meaning: told

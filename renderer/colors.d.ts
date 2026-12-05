@@ -41,3 +41,12 @@ export function medianLab(pixels: ArrayLike<number> | null | undefined, channels
 export function describeColor(lab: Lab): string;
 export function describeGarmentColors(zones: readonly MeasuredColorZone[] | null | undefined): string | undefined;
 export function describeLighting(lighting: PhotoLighting | null | undefined): string | undefined;
+
+/** Most color zones read from one photo. */
+export declare const MAX_COLOR_ZONES: number;
+/** Longest zone name. */
+export declare const MAX_ZONE_PART_LENGTH: number;
+/** Longest lighting cast. */
+export declare const MAX_CAST_LENGTH: number;
+/** Plain words only, for strings that go into the image prompt. */
+export declare const PLAIN_WORDS: RegExp;
