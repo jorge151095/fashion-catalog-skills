@@ -119,6 +119,73 @@
     "notes": {
       "type": "string",
       "maxLength": 200
+    },
+    "colors": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Since classify-photo 1.1.0: one entry per distinct fabric color, largest first. Measure each box on the photo; the model does not name colors.",
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "box_2d"
+        ],
+        "properties": {
+          "part": {
+            "type": "string",
+            "maxLength": 40,
+            "pattern": "^[A-Za-z][A-Za-z ,-]*$",
+            "description": "Where the color is, e.g. body, collar, side panels."
+          },
+          "box_2d": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "[ymin, xmin, ymax, xmax] on a 0-1000 scale, around the largest plain area of that color, lit and shaded parts together."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "description": "Since classify-photo 1.1.0: the light the photo was taken under.",
+      "required": [
+        "kind",
+        "cast",
+        "exposure"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "daylight",
+            "warm_indoor",
+            "cool_fluorescent",
+            "flash",
+            "mixed",
+            "shade"
+          ]
+        },
+        "cast": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^[A-Za-z][A-Za-z ,-]*$",
+          "description": "The color cast on the garment in plain words, or none."
+        },
+        "exposure": {
+          "enum": [
+            "dark",
+            "normal",
+            "bright"
+          ]
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false

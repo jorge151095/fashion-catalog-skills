@@ -55,6 +55,7 @@ export async function expectedFiles() {
     files[`${base}/scripts/index.mjs`] = JS_BANNER + (await read("renderer/index.mjs"));
     files[`${base}/scripts/load.mjs`] = JS_BANNER + (await read("renderer/load.mjs"));
     files[`${base}/scripts/shots.mjs`] = JS_BANNER + (await read("renderer/shots.mjs"));
+    files[`${base}/scripts/colors.mjs`] = JS_BANNER + (await read("renderer/colors.mjs"));
     files[`${base}/scripts/plan.mjs`] = (await read("renderer/plan-cli.mjs")).replace(
       "#!/usr/bin/env node\n",
       `#!/usr/bin/env node\n${JS_BANNER}`

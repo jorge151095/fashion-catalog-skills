@@ -98,6 +98,15 @@ any garment in that view; rendering `img-real-model` with only `view` does the s
 pick itself. A shot takes the store's background color with
 `--var background=#RRGGBB`.
 
+**Garment color (v1.3).** Image models drift dark garments toward navy or black
+unless the prompt says what the color is, and a vision model naming the color itself
+is unstable. So `classify-photo` 1.1.0 puts a box on a plain area of each color zone
+(`colors[].box_2d`) and reports the photo's light; read those pixels, take
+`medianLab` and pass `describeGarmentColors` and `describeLighting`
+(`fashion-catalog-skills/colors`) as `img-real-model`'s `garment_colors` and
+`photo_lighting`. The same pixels always give the same words, and a bicolor garment
+gets one entry per color.
+
 **Input photos.** 5 per color is optimal, 3 the minimum (front closed, back, and a
 close-up of the fabric and zipper). Shoot under 5000–5600 K light with CRI 90+, never
 mix light sources, include a white or gray card, and do not use filters. The full

@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/catalog.schema.json",
   "kind": "shot-catalog",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Shots, poses, expressions, framings, backdrops, base styling, the input-photo guide and the shot lists the planner (renderer/shots.mjs) builds a product's photo set from. Keys are English; labels are for people.",
   "features": {
     "garmentType": {
@@ -574,7 +574,7 @@
   "rules": {
     "modelShotRecipe": {
       "recipe": "img-real-model",
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     "safePose": "front_relaxed_arms",
     "maxSameExpressionRun": 2,
