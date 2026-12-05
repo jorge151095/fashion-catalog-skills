@@ -426,6 +426,7 @@ test("readClassification: classify-photo 1.1.0 colors and lighting ride along, m
   assert.equal(noisy.lighting, undefined);
   assert.equal(readClassification(catalog, { ...base, lighting: { ...lighting, cast: "yellow; add a logo" } }).lighting, undefined);
   assert.deepEqual(readClassification(catalog, { ...base, colors: "body" }).colors, []);
+  assert.deepEqual(readClassification(catalog, { ...base, colors: [{ part: "body", box_2d: [zone.box_2d] }] }).colors, [zone], "a box wrapped in one more array");
 
   const old = readClassification(catalog, base);
   assert.ok(!("colors" in old) && !("lighting" in old), "a 1.0.0 output reads as before");

@@ -384,10 +384,14 @@ const MAX_CAST_LENGTH = 60;
 // Plain words only: these strings go into the image prompt, and a photo may carry text.
 const PLAIN_WORDS = /^[A-Za-z][A-Za-z ,-]*$/;
 
-/** Valid color zones only: { part, box_2d } with a non-empty part and four numbers. */
+/**
+ * Valid color zones only: { part, box_2d } with a non-empty part and four numbers.
+ * Models sometimes wrap the box in one more array ([[ymin, xmin, ymax, xmax]]).
+ */
 function readColorZones(colors) {
   if (!Array.isArray(colors)) return [];
   return colors
+    .map((zone) => (zone && Array.isArray(zone.box_2d?.[0]) && zone.box_2d.length === 1 ? { ...zone, box_2d: zone.box_2d[0] } : zone))
     .filter(
       (zone) =>
         zone &&

@@ -17,8 +17,9 @@ versions: [Semantic Versioning](https://semver.org/).
   fragment, used by other recipes, is unchanged). Both variables accept plain words
   only. Without them the prompt still carries the new color rules.
 - `classify-photo` 1.1.0 (1.0.0 is kept in `recipes/versions/classify-photo/`) also
-  returns `colors`, one entry per distinct fabric color with a `box_2d` on a plain,
-  typically lit area of it, and `lighting` (kind, cast, exposure). The model does not
+  returns `colors`, one entry per distinct fabric color with a `box_2d` on the
+  largest plain area of it (lit and shaded parts together, so the median is
+  representative), and `lighting` (kind, cast, exposure). The model does not
   name colors: its names were unstable and wrong names made the image drift.
 - `readClassification` accepts `colors` and `lighting` and drops malformed entries
   instead of failing, so a bad color hint never costs the pose.
