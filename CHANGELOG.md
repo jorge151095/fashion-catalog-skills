@@ -29,6 +29,9 @@ versions: [Semantic Versioning](https://semver.org/).
 - `fashion-catalog-skills/colors`: `colorBoxRegion` (box_2d to pixels), `medianLab`
   (raw pixels to CIELAB), `describeColor`, `describeGarmentColors` and
   `describeLighting` (fixed words, so the same pixels always give the same prompt).
+  The lightness words are calibrated to what gemini-3.1-flash-image renders for
+  each word ("dark" about L\*30, "medium-dark" about L\*40), not to their
+  dictionary meaning.
 
 ## [1.2.0] - 2026-12-03
 

@@ -15,16 +15,20 @@ export const BOX_SCALE = 1000;
 export const BOX_TRIM = 0.15;
 
 // Thresholds on CIELAB (D65). Lightness buckets on L*, saturation on chroma C*ab,
-// hue family on the CIELAB hue angle (not HSV): e.g. a teal fleece sits near 260°.
+// hue family on the CIELAB hue angle (not HSV). The lightness words are
+// calibrated to how image models render them, not to dictionary meaning: told
+// "dark", gemini-3.1-flash-image paints about L*30, "medium-dark" about L*40 and
+// "medium" about L*50, so each bucket is centred on what its word produces. With
+// textbook buckets a teal at L*40 came back about 10 L* darker.
 const LIGHTNESS = [
-  [18, "near-black"],
-  [30, "very dark"],
-  [42, "dark"],
-  [54, "medium-dark"],
-  [64, "medium"],
-  [74, "medium-light"],
-  [84, "light"],
-  [93, "very light"],
+  [15, "near-black"],
+  [26, "very dark"],
+  [35, "dark"],
+  [45, "medium-dark"],
+  [55, "medium"],
+  [66, "medium-light"],
+  [78, "light"],
+  [92, "very light"],
   [Infinity, "near-white"]
 ];
 const HUES = [
@@ -37,7 +41,7 @@ const HUES = [
   [165, "green"],
   [200, "teal-green"],
   [230, "teal"],
-  [268, "teal-blue"],
+  [250, "teal-blue"],
   [290, "blue"],
   [315, "violet"],
   [345, "purple"],

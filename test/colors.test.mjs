@@ -15,14 +15,14 @@ import {
 const schema = JSON.parse(await readFile(new URL("../schema/classify-photo.output.schema.json", import.meta.url), "utf8"));
 const pixel = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
-test("describeColor: the measured fleece and windbreaker colors in words", () => {
+test("describeColor: the measured fleece and windbreaker colors in words the image model renders back", () => {
   // Medians measured on the eval photos: a teal fleece and a dark plum-grey windbreaker.
-  assert.equal(describeColor(rgbToLab(pixel("#3d617f"))), "dark teal-blue");
-  assert.equal(describeColor(rgbToLab(pixel("#4a4143"))), "very dark grey with a faint red-purple tint");
+  assert.equal(describeColor(rgbToLab(pixel("#3d617f"))), "medium-dark blue");
+  assert.equal(describeColor(rgbToLab(pixel("#4a4143"))), "dark grey with a faint red-purple tint");
 });
 
 test("describeColor: neutrals, tints, muted, plain and vivid colors", () => {
-  assert.equal(describeColor(rgbToLab([128, 128, 128])), "medium-dark neutral grey");
+  assert.equal(describeColor(rgbToLab([128, 128, 128])), "medium neutral grey");
   assert.equal(describeColor(rgbToLab([250, 250, 250])), "near-white neutral grey");
   assert.equal(describeColor(rgbToLab([10, 10, 10])), "near-black neutral grey");
   assert.equal(describeColor(rgbToLab([200, 30, 30])), "medium-dark vivid red");
@@ -53,8 +53,8 @@ test("colorBoxRegion: box_2d to pixels, trimmed, refusing bad boxes", () => {
 test("describeGarmentColors: one entry per zone, unmeasured zones skipped", () => {
   const teal = rgbToLab(pixel("#3d617f"));
   const grey = rgbToLab([200, 200, 200]);
-  assert.equal(describeGarmentColors([{ part: "body", lab: teal }]), "body: dark teal-blue");
-  assert.equal(describeGarmentColors([{ part: "body", lab: teal }, { part: "collar", lab: grey }, { part: "trim", lab: null }]), "body: dark teal-blue; collar: light neutral grey");
+  assert.equal(describeGarmentColors([{ part: "body", lab: teal }]), "body: medium-dark blue");
+  assert.equal(describeGarmentColors([{ part: "body", lab: teal }, { part: "collar", lab: grey }, { part: "trim", lab: null }]), "body: medium-dark blue; collar: very light neutral grey");
   assert.equal(describeGarmentColors([{ part: "body", lab: null }]), undefined);
   assert.equal(describeGarmentColors(undefined), undefined);
 });
