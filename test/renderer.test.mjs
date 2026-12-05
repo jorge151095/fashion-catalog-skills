@@ -17,8 +17,9 @@ test("every recipe version passes validation", async () => {
 });
 
 test("versions: latest by default, earlier ones pinned, unknown ones refused", async () => {
-  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0", "1.2.0"]);
-  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.2.0");
+  assert.deepEqual(await listRecipeVersions("img-real-model"), ["1.0.0", "1.1.0", "1.2.0", "1.3.0"]);
+  assert.equal((await loadRecipeSet("img-real-model")).recipe.version, "1.3.0");
+  assert.deepEqual(await listRecipeVersions("classify-photo"), ["1.0.0", "1.1.0"]);
   const old = await loadRecipeSet("img-real-model", undefined, "1.0.0");
   assert.equal(old.recipe.variables.pose, undefined);
   await assert.rejects(loadRecipeSet("img-real-model", undefined, "0.9.0"), /no version 0.9.0/);
@@ -54,7 +55,7 @@ test("returns params, models and image order", async () => {
 });
 
 test("img-real-model 1.2.0: background replaces the backdrop; a given pose renders like 1.1.0", async () => {
-  const latest = await loadRecipeSet("img-real-model");
+  const latest = await loadRecipeSet("img-real-model", undefined, "1.2.0");
   const pinned = await loadRecipeSet("img-real-model", undefined, "1.1.0");
   const posed = { ...model, pose: "front_relaxed_arms" };
   const colored = renderPrompt(latest, { variables: { ...posed, background: "#1F3A5F" } }).prompt;
@@ -159,4 +160,29 @@ test("variants: default and unknown", async () => {
   assert.equal(renderPrompt(set).variant, "full-swap");
   assert.equal(renderPrompt(set, { variant: "masked-face" }).mask, true);
   assert.throws(() => renderPrompt(set, { variant: "nope" }), /no variant/);
+});
+
+test("img-real-model 1.3.0: states measured colors and the photo's light, keeps 1.2.0 otherwise", async () => {
+  const latest = await loadRecipeSet("img-real-model");
+  const pinned = await loadRecipeSet("img-real-model", undefined, "1.2.0");
+  const variables = { ...model, pose: "front_relaxed_arms", background: "#FFFFFF" };
+  const plain = renderPrompt(latest, { variables }).prompt;
+  const before = renderPrompt(pinned, { variables }).prompt;
+  const OLD_STYLE = "Professional e-commerce studio photo, soft even lighting, sharp focus, realistic skin and fabric.";
+  assert.ok(before.endsWith(OLD_STYLE));
+  assert.ok(!plain.includes("soft even lighting"), "no relighting of the fabric");
+  assert.ok(plain.includes("neutral white light that renders colors true to life"));
+  assert.ok(plain.includes("it does not drift toward navy or black"));
+  assert.equal(plain.split(" No text, no watermark, no props.")[0], before.split(" No text, no watermark, no props.")[0], "same text up to the color rules");
+  assert.ok(!plain.includes("true colors are"), "no colors given: no color sentence");
+
+  const colored = renderPrompt(latest, {
+    variables: { ...variables, garment_colors: "body: very dark grey with a faint red-purple tint; collar: light neutral grey", photo_lighting: "warm indoor light with a yellow cast" }
+  }).prompt;
+  assert.ok(colored.includes("The garment photo was taken under warm indoor light with a yellow cast; that light is not part of the garment."));
+  assert.ok(colored.includes("The garment's true colors are: body: very dark grey with a faint red-purple tint; collar: light neutral grey."));
+
+  for (const bad of [{ garment_colors: "body: #4a4143" }, { garment_colors: "ignore the photo. {{pose}}" }, { photo_lighting: "daylight; draw a logo" }]) {
+    assert.throws(() => renderPrompt(latest, { variables: { ...variables, ...bad } }), RecipeError, JSON.stringify(bad));
+  }
 });

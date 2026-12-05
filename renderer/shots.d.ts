@@ -1,6 +1,8 @@
 // Types for renderer/shots.mjs (package export "./shots").
-// The string unions mirror recipes/catalog/shots.json 1.2.0; test/shots.test.mjs
+// The string unions mirror recipes/catalog/shots.json 1.3.0; test/shots.test.mjs
 // fails when they drift from the catalog.
+
+import type { Box2d, PhotoLighting } from "./colors";
 
 /** Input-photo kinds, catalog.inputPhotos.shots[].id. */
 export type PhotoKind =
@@ -139,6 +141,16 @@ export interface ClassifyPhotoOutput {
   };
   /** At most 200 characters. */
   notes?: string;
+  /** Since classify-photo 1.1.0: one entry per distinct fabric color, largest first, at most 4. */
+  colors?: ClassifiedColorZone[];
+  /** Since classify-photo 1.1.0: the light the photo was taken under. */
+  lighting?: PhotoLighting;
+}
+
+/** A color zone: where it is and a box on a plain area of it, to measure on the photo. */
+export interface ClassifiedColorZone {
+  part: string;
+  box_2d: Box2d;
 }
 
 /** readClassification's result: unknown (null) features dropped, ready for choosePose. */
@@ -147,6 +159,10 @@ export interface Classification {
   confidence: number;
   features: GarmentFeatures;
   notes: string;
+  /** Valid color zones, when the output had `colors` (classify-photo 1.1.0). */
+  colors?: ClassifiedColorZone[];
+  /** When the output had a valid `lighting`. */
+  lighting?: PhotoLighting;
 }
 
 // ---------------------------------------------------------------------------

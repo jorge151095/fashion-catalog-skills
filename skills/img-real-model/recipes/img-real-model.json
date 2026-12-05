@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/recipe.schema.json",
   "id": "img-real-model",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "title": "Garment to model photo",
   "description": "Turns a phone photo of one garment (laid flat, hanging or worn by someone) into a studio photo of a fictional model wearing that exact garment, in a pose from the shot catalog. Since 1.2.0 every shot is posed: give a pose (choosePose picks one from a classified photo), or leave it out and the renderer picks one that suits any garment in the requested view. A given background color replaces the backdrop. The unposed 1.0.0 prompt stays in the archived 1.0.0 and 1.1.0.",
   "inputs": {
@@ -182,9 +182,23 @@
       "pattern": "^[A-Za-z][A-Za-z -]*$",
       "default": "white",
       "description": "Color of the plain t-shirt under the garment, in plain words (e.g. white, heather gray). Pick one that contrasts with the garment and keep it in every shot."
+    },
+    "garment_colors": {
+      "type": "string",
+      "normalize": "collapse_whitespace",
+      "maxLength": 400,
+      "pattern": "^[A-Za-z][A-Za-z ,;:-]*$",
+      "description": "The garment's colors per zone in plain words (\"body: dark teal-blue; collar: light neutral grey\"). Build it with describeGarmentColors from the classify-photo boxes measured on the photo. Leave it out when unknown."
+    },
+    "photo_lighting": {
+      "type": "string",
+      "normalize": "collapse_whitespace",
+      "maxLength": 120,
+      "pattern": "^[A-Za-z][A-Za-z ,-]*$",
+      "description": "The light the garment photo was taken under, in plain words; build it with describeLighting from classify-photo's lighting. Leave it out when unknown."
     }
   },
-  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{pose}}, {{framing}}{{#expression}}, with {{expression}} (take the expression from this description, not from the second image){{/expression}}. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} {{>posed_styling}} {{>pose_garment_priority}} {{#background}}Plain solid {{background}} background.{{/background}}{{^background}}{{backdrop}}{{/background}} {{>garment_fidelity_rules}} {{>studio_style}}",
+  "template": "The first image is a photo of one garment — laid flat, hanging, or worn by someone (ignore that person). The second image shows the model. Create a photo of {{>model_description}} — the person in the second image — wearing this exact garment, {{pose}}, {{framing}}{{#expression}}, with {{expression}} (take the expression from this description, not from the second image){{/expression}}. {{>body_proportion_rules}} {{>worn_fit_rules}} {{>pressed_garment_rules}} {{>posed_styling}} {{>pose_garment_priority}} {{#background}}Plain solid {{background}} background.{{/background}}{{^background}}{{backdrop}}{{/background}} {{>garment_fidelity_rules}} {{#photo_lighting}}The garment photo was taken under {{photo_lighting}}; that light is not part of the garment. {{/photo_lighting}}{{#garment_colors}}The garment's true colors are: {{garment_colors}}. {{/garment_colors}}Reproduce the garment's color exactly: same hue, same depth and same saturation as the fabric itself. Remove only the photo's color cast. Never make the garment lighter or darker, never shift its hue (a dark grey, brown, green or purple keeps its own hue; it does not drift toward navy or black), and never make it more or less saturated. Professional e-commerce studio photo, neutral white light that renders colors true to life, sharp focus, realistic skin and fabric.",
   "params": {
     "aspectRatio": "4:5",
     "size": "auto"
@@ -214,6 +228,14 @@
     "rejected_attempt"
   ],
   "changelog": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-05",
+      "changes": [
+        "Add optional garment_colors and photo_lighting. The prompt states the garment's measured colors and the photo's light, and asks to remove only the color cast: same hue, depth and saturation, no drift toward navy or black.",
+        "Replace \"soft even lighting\" with neutral white light that renders colors true to life (inline; the shared studio_style fragment is unchanged for the other recipes)."
+      ]
+    },
     {
       "version": "1.2.0",
       "date": "2026-12-03",

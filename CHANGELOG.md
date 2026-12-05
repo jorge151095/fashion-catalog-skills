@@ -5,6 +5,31 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-12-05
+
+### Changed
+
+- `img-real-model` 1.3.0 (1.2.0 is kept in `recipes/versions/img-real-model/`) takes
+  two optional variables, `garment_colors` and `photo_lighting`, states them in the
+  prompt and asks to remove only the photo's color cast: same hue, depth and
+  saturation, no drift toward navy or black. "Soft even lighting" becomes neutral
+  white light that renders colors true to life (inline; the shared `studio_style`
+  fragment, used by other recipes, is unchanged). Both variables accept plain words
+  only. Without them the prompt still carries the new color rules.
+- `classify-photo` 1.1.0 (1.0.0 is kept in `recipes/versions/classify-photo/`) also
+  returns `colors`, one entry per distinct fabric color with a `box_2d` on a plain,
+  typically lit area of it, and `lighting` (kind, cast, exposure). The model does not
+  name colors: its names were unstable and wrong names made the image drift.
+- `readClassification` accepts `colors` and `lighting` and drops malformed entries
+  instead of failing, so a bad color hint never costs the pose.
+- Shot catalog 1.3.0 points model shots at `img-real-model` 1.3.0.
+
+### Added
+
+- `fashion-catalog-skills/colors`: `colorBoxRegion` (box_2d to pixels), `medianLab`
+  (raw pixels to CIELAB), `describeColor`, `describeGarmentColors` and
+  `describeLighting` (fixed words, so the same pixels always give the same prompt).
+
 ## [1.2.0] - 2026-12-03
 
 ### Changed

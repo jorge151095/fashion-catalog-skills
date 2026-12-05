@@ -14,6 +14,7 @@
 // prefers poses the product does not use yet, and falls back to the safe pose. Without
 // a photo it picks at random, for a requested view, among poses that suit any garment.
 
+import { EXPOSURE_IDS, LIGHTING_KIND_IDS } from "./colors.mjs";
 import { hashSeed, seededRandom } from "./index.mjs";
 
 export class PlanError extends Error {
@@ -327,6 +328,12 @@ export function checkShotSet(plan, images) {
  * against the catalog, the same rules as schema/classify-photo.output.schema.json.
  * Returns { photo, confidence, features, notes } with unknown (null) features
  * dropped, ready for choosePose. Throws PlanError on anything else.
+ *
+ * Since classify-photo 1.1.0 the output may also carry `colors` (color zones with a
+ * box to measure) and `lighting`. They are hints for the image prompt, not for the
+ * pose, so a malformed one never fails the read: bad color entries are dropped and a
+ * bad lighting object is left out. The result has `colors` (possibly empty) when the
+ * output had the key, and `lighting` when it was valid.
  */
 export function readClassification(catalog, output) {
   let value = output;
@@ -339,7 +346,7 @@ export function readClassification(catalog, output) {
     }
   }
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new PlanError("The classification must be a JSON object.");
-  const allowed = new Set(["photo", "confidence", "features", "notes"]);
+  const allowed = new Set(["photo", "confidence", "features", "notes", "colors", "lighting"]);
   const extra = Object.keys(value).filter((key) => !allowed.has(key));
   if (extra.length) throw new PlanError(`Unexpected classification keys: ${extra.join(", ")}.`);
   if (!photoKinds(catalog).includes(value.photo)) {
@@ -358,12 +365,49 @@ export function readClassification(catalog, output) {
   for (const key of OWNER_CONFIRMED) {
     if (raw[key] !== null) throw new PlanError(`"${key}" must be null: the store owner confirms it.`);
   }
-  return {
+  const read = {
     photo: value.photo,
     confidence: value.confidence,
     features: normalizeFeatures(catalog, raw),
     notes: value.notes ?? ""
   };
+  if (value.colors !== undefined) read.colors = readColorZones(value.colors);
+  const lighting = readLighting(value.lighting);
+  if (lighting) read.lighting = lighting;
+  return read;
+}
+
+const MAX_COLOR_ZONES = 4;
+const MAX_ZONE_PART_LENGTH = 40;
+const MAX_CAST_LENGTH = 60;
+// Plain words only: these strings go into the image prompt, and a photo may carry text.
+const PLAIN_WORDS = /^[A-Za-z][A-Za-z ,-]*$/;
+
+/** Valid color zones only: { part, box_2d } with a non-empty part and four numbers. */
+function readColorZones(colors) {
+  if (!Array.isArray(colors)) return [];
+  return colors
+    .filter(
+      (zone) =>
+        zone &&
+        typeof zone.part === "string" &&
+        PLAIN_WORDS.test(zone.part.trim()) &&
+        zone.part.length <= MAX_ZONE_PART_LENGTH &&
+        Array.isArray(zone.box_2d) &&
+        zone.box_2d.length === 4 &&
+        zone.box_2d.every(Number.isFinite)
+    )
+    .slice(0, MAX_COLOR_ZONES)
+    .map((zone) => ({ part: zone.part.trim(), box_2d: [...zone.box_2d] }));
+}
+
+/** { kind, cast, exposure } when every field is valid, else undefined. */
+function readLighting(lighting) {
+  if (!lighting || typeof lighting !== "object") return undefined;
+  const { kind, cast, exposure } = lighting;
+  if (!LIGHTING_KIND_IDS.includes(kind) || !EXPOSURE_IDS.includes(exposure)) return undefined;
+  if (typeof cast !== "string" || !PLAIN_WORDS.test(cast.trim()) || cast.length > MAX_CAST_LENGTH) return undefined;
+  return { kind, cast: cast.trim(), exposure };
 }
 
 /** Features a photo cannot prove; the classifier always returns null for them. */
