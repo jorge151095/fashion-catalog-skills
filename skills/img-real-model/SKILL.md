@@ -42,8 +42,19 @@ Ask which one the person wants if it is not clear:
 
 ## Model reference
 
-Every shot of a product must show the same person, so the portrait is generated once
-per set of descriptors and reused. Look for
+**Store with `list_ai_models`.** Ask which model to use at the start of every session,
+even if an earlier session used one: nothing is stored, and the same store may shoot
+a woman, then a man. Call `list_ai_models`, show the identities (sex, age group, skin
+tone, hair length) and let the person pick. Then call
+`list_ai_models({ "identityId": "<chosen>" })`: it returns that model's portrait as an
+image (generated first when missing). Use that image as the model reference for
+every shot of the session, and its `sex`, `ageGroup`, `skinTone` and `hairLength` as
+`model_sex`, `model_age_group`, `model_skin_tone` and `model_hair_length`. Keep the
+choice in the conversation only. If the image does not come through, download
+`portraitUrl` to `./catalog-output/models/` and use that file.
+
+**Otherwise**, every shot of a product must show the same person, so the portrait is
+generated once per set of descriptors and reused. Look for
 `./catalog-output/models/<sex>-<age>-<skin>-<hair>.png` first. If it is missing,
 render the portrait prompt, generate it at `1:1` with no input images, and save it
 there:
@@ -57,6 +68,9 @@ node scripts/render.mjs model-portrait --var model_sex=female --var model_age_gr
 
 Follow `references/shot-plan.md`. In short:
 
+0. **Where it stands.** If the store offers `get_photo_plan_context`, call it with the
+   model code, list the colors and their image counts, and plan the colors with 0
+   images unless the person asks for more. Then pick the model (see *Model reference*).
 1. **Features.** Detect them in the input photos (garment type, closure, hood,
    pockets, kangaroo pocket, high collar, logo, sleeve detail; ask about activewear
    and packable parts) and confirm in one line: "I see a hood and a zipper, no logo.
@@ -147,7 +161,7 @@ Show each result to the person. On a rejection, retry with `--adjust`,
 With a store MCP connected, follow `references/publish-to-store.md`: find the product
 by model code or barcode, pick the color group, classify every image and order it
 from the shot plan (cover first), show the ordered list with what you detected in
-each image and the `replace` or `append` mode, wait for a yes, upload each file to its
+each image and the mode (`append`, or `replace` only if the person asks to redo the gallery), wait for a yes, upload each file to its
 signed URL with `curl`, then attach them in order with each image's pose in `poses`
 (`null` for images that are not model shots), so later sessions can avoid repeats.
 

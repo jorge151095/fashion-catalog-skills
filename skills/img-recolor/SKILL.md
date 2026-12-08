@@ -67,7 +67,7 @@ original one. With a store MCP connected, follow `references/publish-to-store.md
 find the product by model code or by a barcode of the target color, pick that color
 group, classify every image into its shot and order it from the shot plan
 (`references/shot-plan.md`), show the ordered list with the cover, what you detected
-in each image and the `replace` or `append` mode, wait
+in each image and the mode (`append`, or `replace` only if the person asks to redo the gallery), wait
 for a yes, upload each file to its signed URL with `curl`, then attach them in order.
 
 Without a store MCP, stop after saving and tell the person where the files are.

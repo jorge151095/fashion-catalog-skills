@@ -5,6 +5,29 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- MCP contract 1.2: optional photo-session tools `get_photo_plan_context` (each color
+  group with its `galleryId` and `imageCount`), `list_ai_models` (the store's model
+  identities; with an `identityId`, that model's portrait as an image block) and
+  `get_upload_link` (a short-lived link to the store's upload page, with optional
+  ordered `shots` labels; the page always appends).
+- Skills: start a session with `get_photo_plan_context` when the store offers it and
+  plan the colors with no images; ask which model to use in every session through
+  `list_ai_models` and use its portrait as the model reference (nothing is stored);
+  in chat apps without file access, send the person a `get_upload_link` with the
+  planned shots.
+
+### Changed
+
+- `attach_product_images.mode` is optional in contract 1.2 and defaults to `append`.
+  The skills always send it (older stores require it): `append`, or `replace` only
+  when the person asks to redo a gallery. They no longer ask "replace or append?".
+
+No recipe renders differently.
+
 ## [1.3.0] - 2026-12-05
 
 ### Changed

@@ -29,7 +29,9 @@ Ask which one the person wants if it is not clear:
 
 - **On-model photo** (required): a person wearing the garment.
 - **Model reference** (required): head-and-shoulders portrait of the fictional model.
-  Reuse `./catalog-output/models/<sex>-<age>-<skin>-<hair>.png` when it exists;
+  If the store offers `list_ai_models`, ask which model to use in this session (nothing
+  is stored between sessions), then call it with that `identityId` and use the
+  portrait image it returns. Otherwise reuse `./catalog-output/models/<sex>-<age>-<skin>-<hair>.png` when it exists;
   otherwise make one with the `model-portrait` recipe and save it there:
 
   ```bash
@@ -72,7 +74,7 @@ the new head the same size as the old one. On a rejection, retry with `--adjust`
 With a store MCP connected, follow `references/publish-to-store.md`: find the product
 by model code or barcode, pick the color group, classify every image into its shot
 and order it from the shot plan (`references/shot-plan.md`), show the ordered list
-with the cover, what you detected in each image and the `replace` or `append` mode, wait for a yes, upload each file to its signed URL
+with the cover, what you detected in each image and the mode (`append`, or `replace` only if the person asks to redo the gallery), wait for a yes, upload each file to its signed URL
 with `curl`, then attach them in order.
 
 Without a store MCP, stop after saving and tell the person where the files are.
