@@ -274,9 +274,13 @@ same prompt, byte for byte.
 [`docs/mcp-contract.md`](docs/mcp-contract.md) defines four tools a store can
 implement: `get_image_recipe`, `find_product({ modelCode } | { barcode })`,
 `request_product_image_upload` (signed URL) and `attach_product_images` (ordered, per
-color group, `replace` or `append`). When a store MCP is connected, the skills ask it
-for the recipe so they render exactly what the store has pinned; otherwise they use
-their bundled copy.
+color group, `append` by default or `replace`). Three optional tools support a guided
+photo session: `get_photo_plan_context` (each color and its image count),
+`list_ai_models` (pick the model each session and get its portrait) and
+`get_upload_link` (a phone upload page with one slot per planned shot, for chat apps
+that cannot send files). When a store MCP is connected, the skills ask it for the
+recipe so they render exactly what the store has pinned; otherwise they use their
+bundled copy.
 
 ## Development
 

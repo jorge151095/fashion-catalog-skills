@@ -6,7 +6,23 @@ Publishing needs a store MCP server that implements the open contract in
 images on disk and tell the person where they are.
 
 Image bytes never pass through the model. The store hands out a signed URL and the
-agent uploads the file with a shell command.
+agent uploads the file with a shell command. An agent that cannot run commands or send
+files (a chat app) uses the store's upload link instead (step 4b).
+
+## 0. Start the session (stores with `get_photo_plan_context`)
+
+If the store offers `get_photo_plan_context`, call it first with the model code. It
+says where the product's photos stand, color by color:
+
+- List the colors with their `imageCount`. Plan the colors with `imageCount` 0; add
+  colors that already have photos only if the person asks for more.
+- `showsModelGallery: true` means the storefront shows the product's own model gallery
+  for that color until it gets images of its own. Say so before uploading to it.
+- Each color's `galleryId` is the `colorGroupId` for the upload and attach calls.
+- The store keeps no session state: the plan, the progress and the AI model live only
+  in this conversation. In a new chat, call it again to see what is left.
+
+Stores without it: use `find_product` (step 2) and its image counts.
 
 ## 1. Choose the files
 
@@ -43,7 +59,8 @@ they go to the color group of their target color, as a set of their own.
 
 ## 2. Find the product
 
-Call `find_product` with exactly one of:
+Skip this step when `get_photo_plan_context` already gave you the product and its
+colors. Otherwise call `find_product` with exactly one of:
 
 - `{ "modelCode": "<model code>" }` for the whole product, or
 - `{ "barcode": "<barcode>" }`, which also tells you the color group of that variant.
@@ -59,9 +76,11 @@ Before uploading anything, show the person:
 - product (model code and title) and color group,
 - the numbered list of files with the cover marked and the shot detected in each,
 - any missing or duplicate shots from the check,
-- the mode: `replace` (the color group's gallery becomes exactly this list) or
-  `append` (added after the current images). Ask which one; there is no default.
-- how many images the color group has now (from `find_product`).
+- the mode: `append` (added after the current images). Use `replace` (the color
+  group's gallery becomes exactly this list) only when the person explicitly asks to
+  redo the gallery, and say clearly that the current images will be removed.
+- how many images the color group has now (from `get_photo_plan_context` or
+  `find_product`).
 
 Let them reorder, drop files or change the cover (the cover is always position 1).
 Upload only after an explicit yes.
@@ -88,10 +107,29 @@ For each file, in order:
 Never base64-encode an image into a tool call or read its bytes into the
 conversation.
 
+## 4b. Without file access: the upload link
+
+When you cannot run commands or send files (a chat app) and the store offers
+`get_upload_link`, call it with the color's `productId` and `galleryId` (or a
+`barcode`, or the `modelCode` for the product's own gallery) and `shots`: the planned
+labels, in upload order, in the person's language, at most 12 of at most 60
+characters each, for example `["Frente", "Espalda", "Detalle del cierre"]`.
+
+Give the person the `url` and when it expires (`expiresAt`). They open it on their
+phone, signed in to the store, and pick one photo per slot; the page publishes the
+batch whole, in that order, and always appends. Skip steps 4 and 5. Afterwards,
+`get_photo_plan_context` or `find_product` shows the new images. When a link expires,
+ask for a new one.
+
+Without `get_upload_link`, tell the person to upload the files in the store's own
+admin, in the order you planned.
+
 ## 5. Attach in order
 
 Call `attach_product_images` with `productId`, `colorGroupId`, the ordered
-`uploadIds` and the `mode` the person chose. The first id becomes the cover. The
+`uploadIds` and `mode: "append"`, or `"replace"` only when the person asked to redo
+the gallery. (Since contract 1.2 `append` is the default, but older stores require
+the field, so always send it.) The first id becomes the cover. The
 images apply to every size in the color group.
 
 When the images come from the shot catalog, also send `poses`: one entry per upload,

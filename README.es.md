@@ -268,9 +268,13 @@ mismo prompt byte por byte.
 [`docs/mcp-contract.md`](docs/mcp-contract.md) define cuatro herramientas que una
 tienda puede implementar: `get_image_recipe`, `find_product({ modelCode } | { barcode })`,
 `request_product_image_upload` (URL firmada) y `attach_product_images` (en orden, por
-grupo de color, `replace` o `append`). Con un MCP de tienda conectado, los skills le
-piden la receta para producir exactamente la versión que la tienda fijó; si no, usan
-la copia que traen incluida.
+grupo de color, `append` por defecto o `replace`). Tres herramientas opcionales guían
+una sesión de fotos: `get_photo_plan_context` (cada color y cuántas imágenes tiene),
+`list_ai_models` (elegir el modelo en cada sesión y recibir su retrato) y
+`get_upload_link` (una página de subida en el teléfono con un espacio por toma
+planeada, para apps de chat que no pueden enviar archivos). Con un MCP de tienda
+conectado, los skills le piden la receta para producir exactamente la versión que la
+tienda fijó; si no, usan la copia que traen incluida.
 
 ## Desarrollo
 

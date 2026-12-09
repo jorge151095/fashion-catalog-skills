@@ -60,3 +60,17 @@ test("img-real-model bundle pins 1.0.0 offline", async () => {
   assert.equal(out.version, "1.0.0");
   assert.ok(out.prompt.includes("full upper body, standing naturally"));
 });
+
+test("publishing appends unless the person asks to redo a gallery (contract 1.2)", async () => {
+  const guide = await readFile(new URL("../skill-src/shared/references/publish-to-store.md", import.meta.url), "utf8");
+  for (const tool of ["get_photo_plan_context", "get_upload_link", "`shots`", 'mode: "append"']) {
+    assert.ok(guide.includes(tool), `publish guide mentions ${tool}`);
+  }
+  assert.ok(!/there is no default/.test(guide), "no longer asks replace or append");
+  for (const skill of Object.keys(SKILLS)) {
+    const text = await readFile(new URL(`../skills/${skill}/SKILL.md`, import.meta.url), "utf8");
+    assert.ok(!text.includes("the `replace` or `append` mode"), `${skill} does not offer replace by default`);
+  }
+  const model = await readFile(new URL("../skills/img-real-model/SKILL.md", import.meta.url), "utf8");
+  assert.ok(model.includes("list_ai_models") && model.includes("get_photo_plan_context"));
+});
