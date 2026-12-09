@@ -79,7 +79,8 @@ Before uploading anything, show the person:
 - the mode: `append` (added after the current images). Use `replace` (the color
   group's gallery becomes exactly this list) only when the person explicitly asks to
   redo the gallery, and say clearly that the current images will be removed.
-- how many images the color group has now (from `find_product`).
+- how many images the color group has now (from `get_photo_plan_context` or
+  `find_product`).
 
 Let them reorder, drop files or change the cover (the cover is always position 1).
 Upload only after an explicit yes.

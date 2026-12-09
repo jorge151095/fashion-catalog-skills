@@ -36,7 +36,8 @@ Ask which one the person wants if it is not clear:
   model. If the person has none, make one first (see *Model reference*).
 - **Model descriptors** (required): `model_sex` (female, male), `model_age_group`
   (young, adult), `model_skin_tone` (light, medium, tan, dark), `model_hair_length`
-  (short, long). Ask if the person did not say; do not pick for them. Use the same
+  (short, long). They come from the chosen model when the store offers
+  `list_ai_models`; otherwise ask if the person did not say. Do not pick for them. Use the same
   identity for every shot of a product.
 - **Model code** (for a full set): the seed that makes the plan reproducible.
 

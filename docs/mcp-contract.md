@@ -426,7 +426,7 @@ signed in to the store, and picks the photos there. The page always appends.
 
 ```json
 {
-  "url": "https://store.example.com/admin/products/upload?link=...",
+  "url": "https://store.example.com/upload?link=...",
   "expiresAt": "2026-12-08T21:30:00Z",
   "productId": "prd_41c",
   "modelCode": "JK-204",
