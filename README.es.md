@@ -293,7 +293,10 @@ una sesión de fotos: `get_photo_plan_context` (cada color y cuántas imágenes 
 `get_upload_link` (una página de subida en el teléfono con un espacio por toma
 planeada, para apps de chat que no pueden enviar archivos). Con un MCP de tienda
 conectado, los skills le piden la receta para producir exactamente la versión que la
-tienda fijó; si no, usan la copia que traen incluida.
+tienda fijó; si no, usan la copia que traen incluida. Una tienda también puede servir
+la sesión guiada completa a clientes conectados solo por MCP:
+[`recipes/mcp/photo-session.json`](recipes/mcp/photo-session.json) trae las
+instrucciones del servidor y un prompt `photo_session`.
 
 ## Desarrollo
 

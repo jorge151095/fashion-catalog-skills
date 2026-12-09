@@ -24,6 +24,10 @@ versions: [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `recipes/mcp/photo-session.json` (schema `schema/mcp-guide.schema.json`): the
+  guided photo session for a store's MCP server to serve as-is, as server
+  `instructions` and a `photo_session` prompt with an optional `productCode`. MCP tools
+  only, no local scripts. Imported as `fashion-catalog-skills/recipes/mcp/photo-session.json`.
 - READMEs: "From your phone (Codex Remote)", running a photo session from the phone
   with the skills on the desktop.
 - MCP contract 1.3: optional `defaultBackgroundHex` on `get_photo_plan_context`;

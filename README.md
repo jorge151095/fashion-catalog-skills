@@ -296,7 +296,9 @@ photo session: `get_photo_plan_context` (each color and its image count),
 `get_upload_link` (a phone upload page with one slot per planned shot, for chat apps
 that cannot send files). When a store MCP is connected, the skills ask it for the
 recipe so they render exactly what the store has pinned; otherwise they use their
-bundled copy.
+bundled copy. A store can also serve the whole guided session to clients connected
+only over MCP: [`recipes/mcp/photo-session.json`](recipes/mcp/photo-session.json)
+holds the server instructions and a `photo_session` prompt.
 
 ## Development
 
