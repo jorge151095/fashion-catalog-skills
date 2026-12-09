@@ -5,7 +5,7 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.1] - 2026-12-09
 
 ### Added
 
