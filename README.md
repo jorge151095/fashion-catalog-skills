@@ -233,6 +233,21 @@ Claude Code and Gemini CLI have no built-in image output. The skills then use an
 image-generation MCP server if you have one connected, or hand you the prompt to
 generate in the ChatGPT or Gemini app and continue with the upload mode.
 
+### From your phone (Codex Remote)
+
+You can run a photo session from your phone while the skills run on your computer.
+In the ChatGPT phone app, open the Codex tab (called Remote in older versions) and
+pair it with the Codex desktop app; the photos you attach on the phone reach the
+desktop agent, which generates and publishes them with no file transfer.
+
+1. Pair once from the desktop app: Settings, Connections, then the option to control
+   this Mac or PC, and scan the QR code with your phone. (Menu names are approximate
+   and may change between app versions.)
+2. Use the same account and workspace on both devices. Keep the computer awake and
+   online, with the desktop app open.
+3. Take the photos with the phone camera and attach them in the Codex chat, for
+   example "put this jacket on a model and add it to JK-204, color olive".
+
 ## Recipes
 
 A recipe is a JSON document ([schema](schema/recipe.schema.json)): a prompt template

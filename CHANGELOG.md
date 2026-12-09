@@ -24,6 +24,8 @@ versions: [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- READMEs: "From your phone (Codex Remote)", running a photo session from the phone
+  with the skills on the desktop.
 - MCP contract 1.3: optional `defaultBackgroundHex` on `get_photo_plan_context`;
   clients treat a missing value as white.
 

@@ -228,6 +228,23 @@ Claude Code y Gemini CLI no generan imágenes por sí mismos. En ese caso los sk
 usan un servidor MCP de generación de imágenes si tienes uno conectado, o te dan el
 prompt para generar en la app de ChatGPT o de Gemini y siguen con el modo de subida.
 
+### Desde tu teléfono (Codex Remote)
+
+Puedes hacer una sesión de fotos desde el teléfono mientras los skills corren en tu
+computadora. En la app de ChatGPT del teléfono, abre la pestaña Codex (Remote en
+versiones anteriores) y emparéjala con la app de escritorio de Codex; las fotos que
+adjuntas en el teléfono le llegan al agente del escritorio, que las genera y publica
+sin transferir archivos.
+
+1. Empareja una sola vez desde la app de escritorio: Configuración, Conexiones y la
+   opción para controlar esta Mac o PC, y escanea el código QR con el teléfono. (Los
+   nombres de los menús son aproximados y pueden cambiar entre versiones.)
+2. Usa la misma cuenta y el mismo espacio de trabajo en los dos dispositivos. Deja la
+   computadora encendida, sin suspender, con conexión y con la app de escritorio
+   abierta.
+3. Toma las fotos con la cámara del teléfono y adjúntalas en el chat de Codex, por
+   ejemplo "ponle esta chamarra a un modelo y agrégala a JK-204, color olivo".
+
 ## Recetas
 
 Una receta es un documento JSON ([esquema](schema/recipe.schema.json)): una plantilla
