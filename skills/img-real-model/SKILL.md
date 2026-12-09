@@ -7,7 +7,7 @@ description: Turn phone photos of a garment (laid flat, hanging or worn by someo
 
 Creates on-model product photos from photos of one garment. The garment must come out
 identical (color, quilting, zipper, pockets, logos); only the person, the pose and the
-setting are generated. Recipe `img-real-model` v1.2.0, bundled in `recipes/`, with
+setting are generated. Recipe `img-real-model` v1.3.0, bundled in `recipes/`, with
 the shot catalog in `recipes/catalog/shots.json`.
 
 ## Modes
@@ -25,6 +25,15 @@ Ask which one the person wants if it is not clear:
    suit any garment, and avoids the product's used poses when you pass `--used`.
 4. **Upload existing**: publish images that already exist (a path, the last N files
    in Downloads, or a folder). Skip to *Publish*.
+
+**A garment photo is an input, not a product image.** When the person sends a photo of
+the garment (on a hanger, laid flat, worn by someone) and says "add it to that
+variant", "súbela" or "publish this", the default is to generate the on-model shot
+from it and publish the generated image. Upload the photo itself only when they ask
+for that explicitly ("súbela tal cual", "the original photo, as it is"). When you
+cannot tell, ask one question before doing anything: "¿La original o la generada con
+modelo?" (in the person's language). A "yes" to a plan that only says "upload" is not
+a request to publish the raw photo.
 
 ## Inputs
 
@@ -107,18 +116,39 @@ The pose comes from the photo, never from a guess or a random pick:
    packable parts; the classifier always leaves them null.
 3. **Choose the pose** with the classification, the confirmed features, the poses the
    product already uses (`pose` of each image from `find_product`, plus the ones made
-   in this session) and the model code or product id as the seed:
+   in this session) and, when you know them, the poses of the store's recent shots of
+   other products (`--recent`, for example the poses `find_product` returned for the
+   products shot earlier in this conversation):
 
    ```bash
-   node scripts/plan.mjs pose --classification @classified.json --seed "<model code>" \
-     --used front_hands_in_pockets,back_view --features '{"isActivewear":false}'
+   node scripts/plan.mjs pose --classification @classified.json \
+     --used front_hands_in_pockets,back_view --recent hand_at_collar,hand_at_collar \
+     --features '{"isActivewear":false}'
    ```
+
+   Without `--seed` the pick among equally good poses is random, so products of the
+   same kind do not all get the same pose. Add `--seed "<model code>"` only to
+   reproduce an earlier pick.
 
    Close-ups of fabric or zipper and feature demos are not turned into model shots:
    publish them as they are.
 4. **Render** this recipe with the model descriptors plus the returned `variables`,
-   and the store's background color as `background` when it has one.
+   and the background (see *Background*).
 5. **Publish** with each image's pose (see *Publish*).
+
+## Background
+
+Pass `background` (a `#RRGGBB` hex) on every shot unless the person asks for the
+studio backdrop:
+
+- the color the person asks for, if they name one;
+- otherwise the store's default, `defaultBackgroundHex` from `get_photo_plan_context`;
+  a connected store that does not send it means white, `#FFFFFF`;
+- with no store connected, ask once per session ("white background, or the gray
+  studio backdrop?"), and use `#FFFFFF` for white.
+
+Without `background` the recipe renders its gray vignette backdrop. Keep the same
+background for every shot of a product.
 
 ## Get the prompt
 

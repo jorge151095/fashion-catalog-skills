@@ -20,11 +20,14 @@ const USAGE = `Usage:
   classes
   pose    (--classification <json|@file> | --photo <kind> | --view front|profile|back)
           [--features <json|@file>] [--model-sex female|male] [--used pose,pose]
-          [--seed <id>] [--json]
+          [--recent pose,pose] [--seed <id>] [--json]
           Picks the pose for one photo: classify it with the classify-photo recipe,
           then pass its JSON here. --features (confirmed by the person) override it.
-          With --view and no photo, the pose is random among those that suit any
-          garment in that view (reproducible with --seed).
+          --used: poses this product already has (avoided first). --recent: poses of
+          the store's recent shots of other products (preferred less within the
+          photo's best tier). Among equal candidates the pick is random, or
+          reproducible with --seed. With --view and no photo, the pose is random
+          among those that suit any garment in that view.
 
 Features: garmentType (jacket, hoodie, vest, sweatshirt, other), closure (zip, buttons,
 none), hasHood, hasPockets, hasKangarooPocket, hasHighCollar, hasLogo, hasSleeveDetail,
@@ -64,6 +67,7 @@ function parse(argv) {
       case "--photo": opts.photo = next(); break;
       case "--view": opts.view = next(); break;
       case "--used": opts.usedPoses = next().split(",").map((s) => s.trim()).filter(Boolean); break;
+      case "--recent": opts.recentPoses = next().split(",").map((s) => s.trim()).filter(Boolean); break;
       case "--images": opts.images = next(); break;
       case "--recipes": opts.dir = next(); break;
       case "--json": opts.json = true; break;
@@ -130,7 +134,7 @@ async function main() {
       detected = read.features;
     }
     if (!photo && !opts.view) throw new PlanError("pose needs --classification, --photo or --view.");
-    const choice = choosePose(catalog, { photo, view: opts.view, features: { ...detected, ...(features ?? {}) }, modelSex: opts.modelSex, usedPoses: opts.usedPoses, seed: opts.seed });
+    const choice = choosePose(catalog, { photo, view: opts.view, features: { ...detected, ...(features ?? {}) }, modelSex: opts.modelSex, usedPoses: opts.usedPoses, recentPoses: opts.recentPoses, seed: opts.seed });
     if (opts.json) return line(JSON.stringify(choice, null, 2));
     if (!choice.modelShot) return line(`${photo}: no model shot. ${choice.reason} Publish it as ${choice.useAs}.`);
     line(`${photo ?? `view ${opts.view} (random)`}: ${choice.pose} (${choice.framing}${choice.expression ? `, ${choice.expression}` : ""})${choice.fallback ? "  <- safe pose" : ""}${choice.alreadyUsed ? "  <- already used on this product" : ""}`);

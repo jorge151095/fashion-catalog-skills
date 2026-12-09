@@ -95,8 +95,10 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 `classify-photo` dice qué muestra cada foto y `choosePose` (o
 `node renderer/plan-cli.mjs pose`) elige la pose a partir de ella: una foto de espalda
 da una pose de espalda, una del forro la pose abierta, una de frente una pose de
-frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene. Los
-acercamientos de la tela se publican tal cual. Sin foto, `--view front|profile|back`
+frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene y,
+con `recentPoses`, poses que las tomas recientes de la tienda no usaron; sin semilla,
+la elección entre poses iguales es al azar. Los acercamientos de la tela se publican
+tal cual. Sin foto, `--view front|profile|back`
 elige al azar una pose que le queda a cualquier prenda en esa vista; generar
 `img-real-model` solo con `view` hace esa misma elección. Una toma usa el
 color de fondo de la tienda con `--var background=#RRGGBB`.

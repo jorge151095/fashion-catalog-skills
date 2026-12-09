@@ -420,12 +420,14 @@ export function photoKinds(catalog) {
 /**
  * Chooses the pose for a model shot.
  *
- * With `photo` (what a classified input photo shows) the choice is deterministic:
- * candidates come from the photo kind's `poses` tiers in the catalog. A pose is kept
- * only if it is supported, the garment meets its compatibility (unknown features do
- * not), and any input it requires is this photo. Among the kept poses the one used
- * least in `usedPoses` wins, then the earlier tier, then a hash of the seed. With no
- * candidate left, the safe pose is used. Photos that cannot become a model shot
+ * With `photo` (what a classified input photo shows) candidates come from the photo
+ * kind's `poses` tiers in the catalog. A pose is kept only if it is supported, the
+ * garment meets its compatibility (unknown features do not), and any input it
+ * requires is this photo. Among the kept poses the one used least in `usedPoses` (this
+ * product) wins, then the earlier tier, then the one used least in `recentPoses` (the
+ * store's recent shots of other products). Equal candidates are settled by a hash of
+ * the seed, so a seeded call is reproducible; without a seed the pick among them is
+ * random (`random`, else Math.random). With no candidate left, the safe pose is used. Photos that cannot become a model shot
  * (`modelShot: false`) return `modelShot: false` and no pose.
  *
  * Without `photo`, `view` (front, profile or back) is required and the pose is random
@@ -440,17 +442,22 @@ export function photoKinds(catalog) {
  * @param {object} [options.features] Garment features; null or missing means unknown.
  * @param {"female"|"male"} [options.modelSex] Sex of the model.
  * @param {string[]} [options.usedPoses] Poses already used on the product (repeats count).
- * @param {string} [options.seed] Tie-breaker with a photo; random seed without one.
- * @param {() => number} [options.random] Random source for the view mode.
+ * @param {string[]} [options.recentPoses] Photo mode: poses of the store's recent shots.
+ * @param {string} [options.seed] Makes the pick reproducible in both modes.
+ * @param {() => number} [options.random] Random source when there is no seed.
  */
 export function choosePose(catalog, options = {}) {
-  const { photo, modelSex, usedPoses = [], seed = "" } = options;
+  const { photo, modelSex, usedPoses = [], recentPoses = [], seed = "", random } = options;
   if (modelSex !== undefined && !["female", "male"].includes(modelSex)) {
     throw new PlanError('modelSex must be "female" or "male".');
   }
   if (!Array.isArray(usedPoses) || usedPoses.some((p) => typeof p !== "string")) {
     throw new PlanError("usedPoses must be an array of pose ids.");
   }
+  if (!Array.isArray(recentPoses) || recentPoses.some((p) => typeof p !== "string")) {
+    throw new PlanError("recentPoses must be an array of pose ids.");
+  }
+  if (random !== undefined && typeof random !== "function") throw new PlanError("random must be a function returning a number in [0, 1).");
   if (photo === undefined || photo === null) return choosePoseForView(catalog, options);
   const kind = catalog.inputPhotos.shots.find((shot) => shot.id === photo);
   if (!kind) throw new PlanError(`Unknown photo kind "${photo}". Known: ${photoKinds(catalog).join(", ")}.`);
@@ -465,6 +472,7 @@ export function choosePose(catalog, options = {}) {
 
   const context = { ...features, ...(modelSex ? { modelSex } : {}) };
   const uses = (id) => usedPoses.filter((p) => p === id).length;
+  const recent = (id) => recentPoses.filter((p) => p === id).length;
   const rejected = [];
   const candidates = [];
   (kind.poses ?? []).forEach((tier, tierIndex) => {
@@ -476,13 +484,22 @@ export function choosePose(catalog, options = {}) {
       else if (!anyMatches(pose.compatibleWith, context)) why = "incompatible";
       else if ((pose.requiresInput ?? []).some((input) => input !== photo)) why = "needs another input photo";
       if (why) rejected.push({ pose: id, why });
-      else candidates.push({ id, tier: tierIndex, uses: uses(id), tie: hash(`${seed}|${photo}|${id}`) });
+      else candidates.push({ id, tier: tierIndex, uses: uses(id), recent: recent(id), tie: hash(`${seed}|${photo}|${id}`) });
     }
   });
-  candidates.sort((a, b) => a.uses - b.uses || a.tier - b.tier || a.tie - b.tie || (a.id < b.id ? -1 : 1));
+  // Product repeats first, then the photo's preference tier, then the store's recent
+  // shots. Equal candidates: the seed decides reproducibly; without one, a random pick.
+  const rank = (a, b) => a.uses - b.uses || a.tier - b.tier || a.recent - b.recent;
+  candidates.sort((a, b) => rank(a, b) || a.tie - b.tie || (a.id < b.id ? -1 : 1));
 
   const fallback = candidates.length === 0;
-  const id = fallback ? catalog.rules.safePose : candidates[0].id;
+  let id = fallback ? catalog.rules.safePose : candidates[0].id;
+  if (!fallback && seed === "") {
+    const best = candidates.filter((c) => rank(c, candidates[0]) === 0);
+    const value = (random ?? Math.random)();
+    if (typeof value !== "number" || !(value >= 0 && value < 1)) throw new PlanError("random must return a number in [0, 1).");
+    id = best[Math.floor(value * best.length)].id;
+  }
   return modelShotChoice(catalog, base, id, {
     fallback,
     alreadyUsed: uses(id) > 0,

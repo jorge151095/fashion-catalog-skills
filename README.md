@@ -92,8 +92,9 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 `classify-photo` recipe says what each photo shows and `choosePose` (or
 `node renderer/plan-cli.mjs pose`) picks the pose from it: a back photo gives a back
 pose, a lining photo the open pose, a front photo a front pose the garment suits,
-preferring poses the product does not have yet. Fabric close-ups are published as
-they are. Without a photo, `--view front|profile|back` picks a random pose that suits
+preferring poses the product does not have yet and, with `recentPoses`, poses the
+store's recent shots did not use; without a seed the pick among equal poses is random.
+Fabric close-ups are published as they are. Without a photo, `--view front|profile|back` picks a random pose that suits
 any garment in that view; rendering `img-real-model` with only `view` does the same
 pick itself. A shot takes the store's background color with
 `--var background=#RRGGBB`.

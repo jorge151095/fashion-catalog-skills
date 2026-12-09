@@ -537,3 +537,34 @@ test("the recipe's per-view pick and choosePose by view share one list and one P
     }
   }
 });
+
+test("choosePose by photo: without a seed it varies among the best tier, with one it is fixed", () => {
+  const features = { garmentType: "jacket", closure: "zip", hasPockets: true, hasHood: false, hasKangarooPocket: false };
+  const args = { photo: "front_closed", features, modelSex: "female" };
+  const tierZero = new Set(["front_hands_in_pockets", "hand_at_collar"]);
+  const seen = new Set();
+  for (let i = 0; i < 10; i++) {
+    const pose = choosePose(catalog, { ...args, random: () => i / 10 }).pose;
+    assert.ok(tierZero.has(pose), `${pose} is a compatible tier-0 pose`);
+    seen.add(pose);
+  }
+  assert.deepEqual([...seen].sort(), [...tierZero].sort(), "both tier-0 poses come up");
+  const seeded = choosePose(catalog, { ...args, seed: "P-77" });
+  for (let i = 0; i < 5; i++) {
+    assert.equal(choosePose(catalog, { ...args, seed: "P-77", random: () => 0.99 }).pose, seeded.pose, "a seed ignores random");
+  }
+  assert.throws(() => choosePose(catalog, { ...args, random: () => 1 }), PlanError);
+  assert.throws(() => choosePose(catalog, { ...args, recentPoses: "hand_at_collar" }), PlanError);
+});
+
+test("choosePose by photo: the store's recent poses steer within a tier, never across", () => {
+  const features = { garmentType: "jacket", closure: "zip", hasPockets: true, hasHood: false, hasKangarooPocket: false };
+  const args = { photo: "front_closed", features, seed: "P-77" };
+  for (const recent of [["hand_at_collar"], ["front_hands_in_pockets"]]) {
+    const other = recent[0] === "hand_at_collar" ? "front_hands_in_pockets" : "hand_at_collar";
+    assert.equal(choosePose(catalog, { ...args, recentPoses: recent }).pose, other);
+    assert.equal(choosePose(catalog, { ...args, recentPoses: [...recent, ...recent], random: Math.random }).pose, other);
+  }
+  const busy = choosePose(catalog, { ...args, recentPoses: Array(20).fill(["hand_at_collar", "front_hands_in_pockets"]).flat() });
+  assert.ok(["front_hands_in_pockets", "hand_at_collar"].includes(busy.pose), "recent shots never push the pick out of tier 0");
+});
