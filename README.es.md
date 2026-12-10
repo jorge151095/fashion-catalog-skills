@@ -95,10 +95,12 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 `classify-photo` dice qué muestra cada foto y `choosePose` (o
 `node renderer/plan-cli.mjs pose`) elige la pose a partir de ella: una foto de espalda
 da una pose de espalda, una del forro la pose abierta, una de frente una pose de
-frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene. Los
-acercamientos de la tela se publican tal cual. Sin foto, `--view front|profile|back`
-elige al azar una pose que le queda a cualquier prenda en esa vista; generar
-`img-real-model` solo con `view` hace esa misma elección. Una toma usa el
+frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene y,
+con `recentPoses`, poses que las tomas recientes de la tienda no usaron; sin semilla,
+la elección entre poses iguales es al azar. Los acercamientos de la tela se publican
+tal cual. Sin foto, `--view front|profile|back` elige al azar una pose que le queda a
+cualquier prenda en esa vista; generar `img-real-model` solo con `view` hace esa
+misma elección. Una toma usa el
 color de fondo de la tienda con `--var background=#RRGGBB`.
 
 **Fotos de entrada.** Lo óptimo son 5 por color y el mínimo 3 (frente cerrado,
@@ -226,6 +228,23 @@ Claude Code y Gemini CLI no generan imágenes por sí mismos. En ese caso los sk
 usan un servidor MCP de generación de imágenes si tienes uno conectado, o te dan el
 prompt para generar en la app de ChatGPT o de Gemini y siguen con el modo de subida.
 
+### Desde tu teléfono (Codex Remote)
+
+Puedes hacer una sesión de fotos desde el teléfono mientras los skills corren en tu
+computadora. En la app de ChatGPT del teléfono, abre la pestaña Codex (Remote en
+versiones anteriores) y emparéjala con la app de escritorio de Codex; las fotos que
+adjuntas en el teléfono le llegan al agente del escritorio, que las genera y publica
+sin transferir archivos.
+
+1. Empareja una sola vez desde la app de escritorio: Configuración, Conexiones y la
+   opción para controlar esta Mac o PC, y escanea el código QR con el teléfono. (Los
+   nombres de los menús son aproximados y pueden cambiar entre versiones.)
+2. Usa la misma cuenta y el mismo espacio de trabajo en los dos dispositivos. Deja la
+   computadora encendida, sin suspender, con conexión y con la app de escritorio
+   abierta.
+3. Toma las fotos con la cámara del teléfono y adjúntalas en el chat de Codex, por
+   ejemplo "ponle esta chamarra a un modelo y agrégala a JK-204, color olivo".
+
 ## Recetas
 
 Una receta es un documento JSON ([esquema](schema/recipe.schema.json)): una plantilla
@@ -274,7 +293,10 @@ una sesión de fotos: `get_photo_plan_context` (cada color y cuántas imágenes 
 `get_upload_link` (una página de subida en el teléfono con un espacio por toma
 planeada, para apps de chat que no pueden enviar archivos). Con un MCP de tienda
 conectado, los skills le piden la receta para producir exactamente la versión que la
-tienda fijó; si no, usan la copia que traen incluida.
+tienda fijó; si no, usan la copia que traen incluida. Una tienda también puede servir
+la sesión guiada completa a clientes conectados solo por MCP:
+[`recipes/mcp/photo-session.json`](recipes/mcp/photo-session.json) trae las
+instrucciones del servidor y un prompt `photo_session`.
 
 ## Desarrollo
 

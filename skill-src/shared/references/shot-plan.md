@@ -55,12 +55,21 @@ the pose comes from what each photo shows:
    `confidence`, `features` (null when not visible) and `notes`. `plan.mjs pose`
    checks it against the catalog and refuses anything else.
 2. Confirm the features with the person; ask about activewear and packable parts.
-3. Run `node scripts/plan.mjs pose --classification @classified.json --seed "<model code>"
-   --used <poses the product already has>`. It returns the pose, framing, expression
-   and the `variables` to render `img-real-model` with, or `modelShot: false` for a
-   close-up or feature demo, which is published as it is.
+3. Run `node scripts/plan.mjs pose --classification @classified.json
+   --used <poses the product already has> --recent <poses of the store's recent shots>`.
+   It returns the pose, framing, expression and the `variables` to render
+   `img-real-model` with, or `modelShot: false` for a close-up or feature demo, which
+   is published as it is. Without `--seed` the pick among equally good poses is
+   random; `--recent` (when you know the store's recent poses) keeps products from
+   repeating each other, within the photo's best poses.
 
-Pass the store's background color as `background` when it has one.
+Pass a background color as `background`: the one the person asks for, else the
+store's `defaultBackgroundHex` from `get_photo_plan_context` (white, `#FFFFFF`, when
+a connected store does not send it).
+
+The person's photo is the input. Publish the photo itself only when they ask for the
+original explicitly; when it is unclear, ask whether they want the original or the
+shot generated with the model.
 
 Without a photo to classify (the person just wants a front, profile or back shot),
 run `node scripts/plan.mjs pose --view front|profile|back`: the pose is random among

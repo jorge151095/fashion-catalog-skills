@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jorge151095/fashion-catalog-skills/schema/mcp-guide.schema.json",
+  "title": "MCP guide",
+  "description": "A skill flow for an MCP server to serve as-is: `instructions` become the server instructions, `prompt` an MCP prompt. Uses MCP tools only.",
+  "type": "object",
+  "required": ["id", "version", "instructions", "prompt"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^[0-9]+$", "description": "Bumped whenever the text changes." },
+    "description": { "type": "string" },
+    "instructions": { "type": "string", "minLength": 1, "maxLength": 1500 },
+    "prompt": {
+      "type": "object",
+      "required": ["name", "title", "description", "arguments", "template"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "description", "required"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+              "description": { "type": "string" },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "template": { "type": "string", "description": "Markdown. {{name}} placeholders, one per argument, replaced as given (empty when not given)." }
+      }
+    }
+  }
+}

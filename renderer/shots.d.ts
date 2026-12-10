@@ -169,17 +169,19 @@ export interface Classification {
 // choosePose
 
 export interface ChoosePoseOptions {
-  /** What a classified photo shows. Deterministic choice; takes precedence over `view`. */
+  /** What a classified photo shows; takes precedence over `view`. Reproducible with a seed. */
   photo?: PhotoKind | null;
   /** Without a photo: random pose among those that suit any garment in this view. */
   view?: PoseView;
   features?: GarmentFeaturesInput;
   modelSex?: ModelSex;
-  /** Poses already used on the product; repeats count. */
+  /** Poses already used on the product; repeats count and are avoided first. */
   usedPoses?: string[];
-  /** With a photo: tie-breaker, e.g. the product id. With a view: seed for a reproducible random pick. */
+  /** Photo mode: poses of the store's recent shots (other products). Breaks ties within a preference tier; never overrides the tier. */
+  recentPoses?: string[];
+  /** Seed for a reproducible pick (e.g. the model code). Without one the pick among equal candidates is random. */
   seed?: string;
-  /** View mode only: random source returning [0, 1). Defaults to the seed, else Math.random. */
+  /** Random source returning [0, 1), used when there is no seed. Defaults to Math.random. */
   random?: () => number;
 }
 

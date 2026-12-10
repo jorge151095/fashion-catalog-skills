@@ -5,6 +5,38 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-09
+
+### Changed
+
+- `choosePose` with a photo: without a seed, the pick among equally good poses is
+  random (`random`, else Math.random), so a store's products no longer all get the same
+  front pose. With a seed it stays reproducible, as before. New `recentPoses` (CLI
+  `--recent`): the store's recent shots of other products, which break ties within the
+  photo's preference tier and never move the pick to a lower tier.
+- `img-real-model` skill: a garment photo is an input. The skill generates the
+  on-model shot by default and uploads the photo itself only on an explicit request
+  ("súbela tal cual"); when unclear it asks whether to publish the original or the
+  generated shot. It passes a background on every shot: the person's color, else the
+  store's `defaultBackgroundHex` (white, `#FFFFFF`, when a connected store omits it),
+  else, with no store, it asks. The per-photo flow
+  no longer passes a seed by default.
+
+### Added
+
+- `recipes/mcp/photo-session.json` (schema `schema/mcp-guide.schema.json`): the
+  guided photo session for a store's MCP server to serve as-is, as server
+  `instructions` and a `photo_session` prompt with an optional `productCode`. MCP tools
+  only, no local scripts. Imported as `fashion-catalog-skills/recipes/mcp/photo-session.json`.
+- READMEs: "From your phone (Codex Remote)", running a photo session from the phone
+  with the skills on the desktop.
+- MCP contract 1.3: optional `defaultBackgroundHex` on `get_photo_plan_context`;
+  clients treat a missing value as white.
+
+No recipe renders differently; the recipe's own default backdrop is unchanged. Callers
+of `choosePose` with a photo and no seed now get a random pick among equal poses; pass
+a seed to keep the old reproducible behaviour.
+
 ## [1.3.1] - 2026-12-09
 
 ### Added

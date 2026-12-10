@@ -1,6 +1,6 @@
 # Open MCP contract for catalog images
 
-**Contract version 1.2.** A generic contract any online store can implement as an MCP
+**Contract version 1.3.** A generic contract any online store can implement as an MCP
 server so that agents (Claude Code, Codex CLI, Gemini CLI, or any MCP client) can
 read image recipes, find a product and publish its photos. The skills in this
 repository speak this contract; nothing in it is specific to one store or platform.
@@ -336,6 +336,7 @@ the progress, not the AI model.
   "missingPublishFields": ["price"],
   "modelGallery": { "galleryId": "gal_m1", "imageCount": 3 },
   "referencePhotoCount": 5,
+  "defaultBackgroundHex": "#FFFFFF",
   "colorGroups": [
     {
       "galleryId": "cg_8f2",
@@ -356,6 +357,10 @@ the progress, not the AI model.
 - `imageCount` 0 means the color still needs photos.
 - `showsModelGallery` true means the storefront currently shows the product's own
   model gallery for that color, until the color gets images of its own.
+- `defaultBackgroundHex` (optional, since 1.3) is the store's background color for
+  generated shots, `#RRGGBB` with the `#`. Clients pass it as the recipe's
+  `background` unless the person picks another color. When a store omits it (or sends
+  `null`), clients use white, `#FFFFFF`.
 - `referencePhotoCount` is how many reference photos the store keeps for the product;
   `missingPublishFields` lists what the product still needs before it can be shown.
 - Errors: `NOT_FOUND`, `INVALID_INPUT`, `FORBIDDEN`.
@@ -483,6 +488,7 @@ The contract follows semantic versioning. Adding optional fields or error codes 
 minor change; renaming, removing or changing the meaning of a field is a major one.
 Servers should state the contract version they implement in their tool descriptions.
 
+- **1.3**: optional `defaultBackgroundHex` on `get_photo_plan_context`.
 - **1.2**: optional photo-session tools `get_photo_plan_context`, `list_ai_models`
   and `get_upload_link`; `attach_product_images.mode` becomes optional and defaults
   to `append`.

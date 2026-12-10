@@ -92,10 +92,11 @@ node renderer/cli.mjs img-real-model --var pose=back_view --var model_sex=female
 `classify-photo` recipe says what each photo shows and `choosePose` (or
 `node renderer/plan-cli.mjs pose`) picks the pose from it: a back photo gives a back
 pose, a lining photo the open pose, a front photo a front pose the garment suits,
-preferring poses the product does not have yet. Fabric close-ups are published as
-they are. Without a photo, `--view front|profile|back` picks a random pose that suits
-any garment in that view; rendering `img-real-model` with only `view` does the same
-pick itself. A shot takes the store's background color with
+preferring poses the product does not have yet and, with `recentPoses`, poses the
+store's recent shots did not use; without a seed the pick among equal poses is random.
+Fabric close-ups are published as they are. Without a photo,
+`--view front|profile|back` picks a random pose that suits any garment in that view;
+rendering `img-real-model` with only `view` does the same pick itself. A shot takes the store's background color with
 `--var background=#RRGGBB`.
 
 **Garment color (v1.3).** Image models drift dark garments toward navy or black
@@ -232,6 +233,21 @@ Claude Code and Gemini CLI have no built-in image output. The skills then use an
 image-generation MCP server if you have one connected, or hand you the prompt to
 generate in the ChatGPT or Gemini app and continue with the upload mode.
 
+### From your phone (Codex Remote)
+
+You can run a photo session from your phone while the skills run on your computer.
+In the ChatGPT phone app, open the Codex tab (called Remote in older versions) and
+pair it with the Codex desktop app; the photos you attach on the phone reach the
+desktop agent, which generates and publishes them with no file transfer.
+
+1. Pair once from the desktop app: Settings, Connections, then the option to control
+   this Mac or PC, and scan the QR code with your phone. (Menu names are approximate
+   and may change between app versions.)
+2. Use the same account and workspace on both devices. Keep the computer awake and
+   online, with the desktop app open.
+3. Take the photos with the phone camera and attach them in the Codex chat, for
+   example "put this jacket on a model and add it to JK-204, color olive".
+
 ## Recipes
 
 A recipe is a JSON document ([schema](schema/recipe.schema.json)): a prompt template
@@ -280,7 +296,9 @@ photo session: `get_photo_plan_context` (each color and its image count),
 `get_upload_link` (a phone upload page with one slot per planned shot, for chat apps
 that cannot send files). When a store MCP is connected, the skills ask it for the
 recipe so they render exactly what the store has pinned; otherwise they use their
-bundled copy.
+bundled copy. A store can also serve the whole guided session to clients connected
+only over MCP: [`recipes/mcp/photo-session.json`](recipes/mcp/photo-session.json)
+holds the server instructions and a `photo_session` prompt.
 
 ## Development
 

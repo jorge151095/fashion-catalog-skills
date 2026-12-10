@@ -19,6 +19,9 @@ says where the product's photos stand, color by color:
 - `showsModelGallery: true` means the storefront shows the product's own model gallery
   for that color until it gets images of its own. Say so before uploading to it.
 - Each color's `galleryId` is the `colorGroupId` for the upload and attach calls.
+- `defaultBackgroundHex` is the store's background color for generated shots: pass it
+  as `background` unless the person picks another color. A store that does not send it
+  means white, `#FFFFFF`.
 - The store keeps no session state: the plan, the progress and the AI model live only
   in this conversation. In a new chat, call it again to see what is left.
 
