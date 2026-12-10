@@ -98,9 +98,9 @@ da una pose de espalda, una del forro la pose abierta, una de frente una pose de
 frente que le quede a la prenda, prefiriendo poses que el producto aún no tiene y,
 con `recentPoses`, poses que las tomas recientes de la tienda no usaron; sin semilla,
 la elección entre poses iguales es al azar. Los acercamientos de la tela se publican
-tal cual. Sin foto, `--view front|profile|back`
-elige al azar una pose que le queda a cualquier prenda en esa vista; generar
-`img-real-model` solo con `view` hace esa misma elección. Una toma usa el
+tal cual. Sin foto, `--view front|profile|back` elige al azar una pose que le queda a
+cualquier prenda en esa vista; generar `img-real-model` solo con `view` hace esa
+misma elección. Una toma usa el
 color de fondo de la tienda con `--var background=#RRGGBB`.
 
 **Fotos de entrada.** Lo óptimo son 5 por color y el mínimo 3 (frente cerrado,
