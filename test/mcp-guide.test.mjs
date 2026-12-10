@@ -39,5 +39,5 @@ test("mcp photo-session guide: carries the session rules in both texts", () => {
     assert.match(body, /pose/i, `${name}: vary poses`);
     assert.match(body, /person's language/, `${name}: reply language`);
   }
-  assert.doesNotMatch(text, /nova|elite|greenlander|zara/i, "store-agnostic");
+  assert.doesNotMatch(text, /https?:\/\/|\bwww\./i, "store-agnostic: no URLs");
 });

@@ -553,6 +553,7 @@ test("choosePose by photo: without a seed it varies among the best tier, with on
   for (let i = 0; i < 5; i++) {
     assert.equal(choosePose(catalog, { ...args, seed: "P-77", random: () => 0.99 }).pose, seeded.pose, "a seed ignores random");
   }
+  assert.equal(choosePose(catalog, { ...args, seed: null, random: () => 0 }).pose, choosePose(catalog, { ...args, random: () => 0 }).pose, "a null seed is no seed");
   assert.throws(() => choosePose(catalog, { ...args, random: () => 1 }), PlanError);
   assert.throws(() => choosePose(catalog, { ...args, recentPoses: "hand_at_collar" }), PlanError);
 });

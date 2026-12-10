@@ -5,7 +5,7 @@ versioned one by one (each file has its own `version` and `changelog`); this fil
 records repository releases. Format: [Keep a Changelog](https://keepachangelog.com/),
 versions: [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-09
 
 ### Changed
 
@@ -33,7 +33,9 @@ versions: [Semantic Versioning](https://semver.org/).
 - MCP contract 1.3: optional `defaultBackgroundHex` on `get_photo_plan_context`;
   clients treat a missing value as white.
 
-No recipe renders differently; the recipe's own default backdrop is unchanged.
+No recipe renders differently; the recipe's own default backdrop is unchanged. Callers
+of `choosePose` with a photo and no seed now get a random pick among equal poses; pass
+a seed to keep the old reproducible behaviour.
 
 ## [1.3.1] - 2026-12-09
 

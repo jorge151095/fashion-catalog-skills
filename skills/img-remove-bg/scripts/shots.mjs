@@ -427,8 +427,9 @@ export function photoKinds(catalog) {
  * product) wins, then the earlier tier, then the one used least in `recentPoses` (the
  * store's recent shots of other products). Equal candidates are settled by a hash of
  * the seed, so a seeded call is reproducible; without a seed the pick among them is
- * random (`random`, else Math.random). With no candidate left, the safe pose is used. Photos that cannot become a model shot
- * (`modelShot: false`) return `modelShot: false` and no pose.
+ * random (`random`, else Math.random). With no candidate left, the safe pose is used.
+ * Photos that cannot become a model shot (`modelShot: false`) return `modelShot: false`
+ * and no pose.
  *
  * Without `photo`, `view` (front, profile or back) is required and the pose is random
  * among the supported poses of that view that suit any garment (empty compatibleWith,
@@ -484,7 +485,7 @@ export function choosePose(catalog, options = {}) {
       else if (!anyMatches(pose.compatibleWith, context)) why = "incompatible";
       else if ((pose.requiresInput ?? []).some((input) => input !== photo)) why = "needs another input photo";
       if (why) rejected.push({ pose: id, why });
-      else candidates.push({ id, tier: tierIndex, uses: uses(id), recent: recent(id), tie: hash(`${seed}|${photo}|${id}`) });
+      else candidates.push({ id, tier: tierIndex, uses: uses(id), recent: recent(id), tie: hash(`${seed ?? ""}|${photo}|${id}`) });
     }
   });
   // Product repeats first, then the photo's preference tier, then the store's recent
@@ -494,7 +495,7 @@ export function choosePose(catalog, options = {}) {
 
   const fallback = candidates.length === 0;
   let id = fallback ? catalog.rules.safePose : candidates[0].id;
-  if (!fallback && seed === "") {
+  if (!fallback && (seed === null || seed === "")) {
     const best = candidates.filter((c) => rank(c, candidates[0]) === 0);
     const value = (random ?? Math.random)();
     if (typeof value !== "number" || !(value >= 0 && value < 1)) throw new PlanError("random must return a number in [0, 1).");
